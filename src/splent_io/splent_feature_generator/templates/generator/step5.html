@@ -323,7 +323,9 @@
         updateManualAttributesGlobalError();
     }
 
-    document.querySelector('form').addEventListener('submit', function (e) {
+    // The wizard's form, which the checkbox belongs to, and not the page's
+    // first: the shell may draw others above the wizard (a search box).
+    randomCheckbox.form.addEventListener('submit', function (e) {
         let valid = true;
         if (!randomCheckbox.checked) {
             document.querySelectorAll('.manual-attribute-card').forEach((card) => {

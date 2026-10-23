@@ -134,9 +134,11 @@
 
     // Persist the output options to the session every time the user changes
     // one of the three checkboxes — no need to click "next". This keeps the
-    // params-json endpoint (used by Pyodide) in sync with the UI.
+    // params-json endpoint (used by Pyodide) in sync with the UI. The form
+    // is the one the checkboxes belong to: the shell may draw others above
+    // the wizard (a search box), and the page's first form is then not it.
     async function syncOptions() {
-        const form = document.querySelector("form");
+        const form = ensureCb ? ensureCb.form : null;
         if (!form) return;
         const fd = new FormData(form);
         fd.set("nav", "stay");
