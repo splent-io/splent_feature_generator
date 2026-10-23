@@ -14,12 +14,14 @@ recursive-include src/splent_io/splent_feature_generator/assets *.woff *.woff2 *
 recursive-include src/splent_io/splent_feature_generator/assets *.mjs *.wasm *.zip *.whl *.py *.ts
 # The license of everything shipped vendored: <lib>.LICENSE.md next to each
 # library in assets/vendor, the LICENSE, license.md and notices.txt an npm
-# package brings, and the Pyodide notice with the CPython license. None of
-# them matches the patterns above, so the package carried the code without
-# the terms it comes under.
+# package brings, the Pyodide notice with the CPython license, and the
+# notice for the wheels that carry no license of their own. None of them
+# matches the patterns above, so the package carried the code without the
+# terms it comes under.
 recursive-include src/splent_io/splent_feature_generator/assets/vendor *.LICENSE* LICENSE* license.md notices.txt
 include src/splent_io/splent_feature_generator/assets/js/pyodide/LICENSE
 include src/splent_io/splent_feature_generator/assets/js/pyodide/LICENSE.CPython
+include src/splent_io/splent_feature_generator/assets/js/wheels.LICENSE
 
 # Build inputs, never shipped.
 prune src/splent_io/splent_feature_generator/assets/node_modules
