@@ -12,6 +12,12 @@ recursive-include src/splent_io/splent_feature_generator/assets *.woff *.woff2 *
 # The in-browser generator: Pyodide runtime, the wheels it installs and the
 # wrapper it runs, served by generator.js_asset.
 recursive-include src/splent_io/splent_feature_generator/assets *.mjs *.wasm *.zip *.whl *.py *.ts
+# The license of everything shipped vendored: <lib>.LICENSE.md next to each
+# library in assets/vendor, the LICENSE, license.md and notices.txt an npm
+# package brings, and the Pyodide notice. None of them matches the patterns
+# above, so the package carried the code without the terms it comes under.
+recursive-include src/splent_io/splent_feature_generator/assets/vendor *.LICENSE* LICENSE* license.md notices.txt
+include src/splent_io/splent_feature_generator/assets/js/pyodide/LICENSE
 
 # Build inputs, never shipped.
 prune src/splent_io/splent_feature_generator/assets/node_modules
