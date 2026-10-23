@@ -6,12 +6,10 @@ never imports it at runtime: the browser installs
 there. This source is what that wheel is built from, and what the engine
 and contract tests exercise.
 
-Install it in the development container to run those tests; without it they
-are skipped:
-
-```bash
-pip install -e ./vendor        # from the feature root
-```
+The tests need nothing installed for it: `tests/conftest.py` puts this
+directory first on the path whenever they run from a checkout, so
+`splent feature:test generator` and the release gate run them. Only an
+installed feature, which has no `vendor/`, skips them.
 
 After changing the source, rebuild the wheel the browser loads:
 
