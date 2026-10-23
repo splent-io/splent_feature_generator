@@ -54,7 +54,7 @@ signals  = []
 
 [tool.splent.contract.extensible]
 services  = []
-templates = ["generator/index.html", "generator/landing.html", "generator/llm.html", "generator/step1.html", "generator/step2.html", "generator/step3.html", "generator/step4.html", "generator/step5.html", "generator/step6.html", "generator/test_pyodide.html"]
+templates = ["generator/index.html", "generator/landing.html", "generator/llm.html", "generator/step1.html", "generator/step2.html", "generator/step3.html", "generator/step4.html", "generator/step5.html", "generator/step6.html"]
 models    = []
 hooks     = ["layout.sidebar.top"]
 routes    = true
