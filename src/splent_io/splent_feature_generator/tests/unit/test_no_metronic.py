@@ -12,7 +12,10 @@ The generator also wrote its pages with Metronic's own utility classes
 (text-gray-700, badge-light-success, form-control-solid, symbol-label, the
 stepper...), which AdminKit leaves unstyled, so the class lists are checked
 for those too, and for the Bootstrap 5.3 classes AdminKit's Bootstrap 5.2
-does not have.
+does not have. A script often picks a class in an expression rather than
+in the class list itself (`ok ? "text-bg-success" : "text-bg-danger"`, or
+a variable it adds later), so every string literal of the scripts and of
+the Jinja tags is checked as well.
 
 It reads templates/, assets/ and the Python modules, which drew the sidebar
 entry as markup, leaving out vendor/ (libraries the feature ships as they
@@ -60,6 +63,19 @@ CLASS_LISTS = (
     re.compile(r"""classList\.(?:add|remove|toggle)\((?P<classes>[^)]*)\)"""),
 )
 
+# The string literals of a script, comments left out so that an apostrophe
+# in one opens no string. A class picked in a ternary or kept in a variable
+# is in one of them, wherever it ends up.
+STRING_LITERALS = re.compile(
+    r"""//[^\n]*|/\*.*?\*/"""
+    r"""|"(?P<double>(?:\\.|[^"\\\n])*)\""""
+    r"""|'(?P<single>(?:\\.|[^'\\\n])*)'"""
+    r"""|`(?P<backtick>(?:\\.|[^`\\])*)`""",
+    re.S,
+)
+SCRIPTS = re.compile(r"<script\b[^>]*>(?P<code>.*?)</script>", re.S)
+JINJA_TAGS = re.compile(r"\{\{.*?\}\}|\{%.*?%\}", re.S)
+
 SKIPPED = {"tests", "vendor", "dist", "node_modules", "__pycache__", "pyodide"}
 SUFFIXES = {".html", ".js", ".css", ".py"}
 
@@ -79,6 +95,42 @@ def own_files():
 
 def _line(text, offset):
     return text.count("\n", 0, offset) + 1
+
+
+def _foreign_classes(classes):
+    """The tokens of ``classes`` the shell does not style, with what each is."""
+    for token in re.findall(r"[\w-]+", classes):
+        for what, pattern in FOREIGN_CLASSES.items():
+            if pattern.fullmatch(token):
+                yield what, token
+
+
+def _code(path, text):
+    """The script code of a file, with the offset where each piece starts."""
+    if path.suffix == ".js":
+        yield 0, text
+    elif path.suffix == ".html":
+        for match in SCRIPTS.finditer(text):
+            yield match.start("code"), match.group("code")
+        for match in JINJA_TAGS.finditer(text):
+            yield match.start(), match.group()
+
+
+def _foreign_in_literals(code):
+    """(offset, what, token) for each foreign class in the literals of ``code``."""
+    for match in STRING_LITERALS.finditer(code):
+        literal = next(
+            (
+                group
+                for group in match.group("double", "single", "backtick")
+                if group is not None
+            ),
+            None,
+        )
+        if literal is None:
+            continue
+        for what, token in _foreign_classes(literal):
+            yield match.start(), what, token
 
 
 def test_the_guard_reads_the_feature():
@@ -117,13 +169,38 @@ def test_class_lists_hold_bootstrap_5_2_and_the_features_own():
         text = path.read_text(encoding="utf-8")
         for class_list in CLASS_LISTS:
             for match in class_list.finditer(text):
-                tokens = re.findall(r"[\w-]+", match.group("classes"))
-                for token in tokens:
-                    for what, pattern in FOREIGN_CLASSES.items():
-                        if pattern.fullmatch(token):
-                            found.append(
-                                f"{path.relative_to(PACKAGE)}:"
-                                f"{_line(text, match.start())}: {what} ({token})"
-                            )
+                for what, token in _foreign_classes(match.group("classes")):
+                    found.append(
+                        f"{path.relative_to(PACKAGE)}:"
+                        f"{_line(text, match.start())}: {what} ({token})"
+                    )
+
+    assert not found, "Classes the shell does not style:\n" + "\n".join(found)
+
+
+def test_the_guard_reads_classes_picked_in_expressions():
+    code = """
+        // don't count 'badge-light-info' in a comment
+        badge.className = "badge " + (ok ? "badge-light-success" : "text-bg-danger");
+        const cls = r.organic ? 'text-bg-success' : 'bg-light-warning';
+        load.className = `btn btn-sm ${cached ? "btn-light-primary" : ""}`;
+        tile.classList.add(cls, "text-bg-secondary");
+    """
+
+    tokens = [token for _, _, token in _foreign_in_literals(code)]
+
+    assert tokens == ["badge-light-success", "bg-light-warning", "btn-light-primary"]
+
+
+def test_string_literals_of_scripts_hold_no_foreign_class():
+    found = []
+    for path in own_files():
+        text = path.read_text(encoding="utf-8")
+        for start, code in _code(path, text):
+            for offset, what, token in _foreign_in_literals(code):
+                found.append(
+                    f"{path.relative_to(PACKAGE)}:"
+                    f"{_line(text, start + offset)}: {what} ({token})"
+                )
 
     assert not found, "Classes the shell does not style:\n" + "\n".join(found)
