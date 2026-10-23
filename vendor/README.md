@@ -36,12 +36,12 @@ version 3 or (at your option) any later version (`GPL-3.0-or-later`).
 `COPYING` holds the text, and the wheel carries it in its
 `.dist-info/licenses`.
 
-It is under the GPL, not the LGPL the feature declares, because it cannot
-run without flamapy, whose wheels declare GPL-3.0-or-later (they ship the
+It is under the same license as the feature, because it cannot run
+without flamapy, whose wheels declare GPL-3.0-or-later (they ship the
 LGPL-3.0 text, an inconsistency of flamapy 2.5.0 itself), and because it
-belongs to the UVL layer, which the licensing proposal for uvlhub 3.0
-places under GPL-3.0-or-later. That proposal is not settled yet, and
-neither is who holds the copyright, so no holder is named here.
+belongs to the UVL layer, which the OpenHubs line licenses under
+GPL-3.0-or-later while the generic hub core stays LGPL-3.0-or-later. Who
+holds the copyright is not settled yet, so no holder is named here.
 
 ## Dependencies
 
