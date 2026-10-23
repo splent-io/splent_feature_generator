@@ -13,7 +13,11 @@ Its source code is available at:
     https://github.com/pyodide/pyodide/tree/0.27.7
 
 pyodide.asm.wasm and python_stdlib.zip also contain CPython 3.12.7, under the
-Python Software Foundation License Version 2:
+Python Software Foundation License Version 2. LICENSE.CPython, next to this
+file, is the LICENSE of CPython at the v3.12.7 tag: the PSF License
+Agreement with its copyright notice, and the history and earlier licenses
+it comes with. The licenses of the software CPython incorporates are listed
+at:
 
     https://docs.python.org/3.12/license.html
 
