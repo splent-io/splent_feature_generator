@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
 from flamapy.metamodels.fm_metamodel.models.feature_model import Attribute
 
+
 @dataclass
 class Params:
     # Paso 1: General
@@ -47,14 +48,12 @@ class Params:
     MIN_VARS_PER_CONSTRAINT: int = 1
     MAX_VARS_PER_CONSTRAINT: int = 3
 
-
     # NOT YET REFLECTED IN THE GENERATOR UI
     CTC_DIST_BOOLEAN: float = 0.7
     CTC_DIST_INTEGER: float = 0.2
     CTC_DIST_REAL: float = 0.1
     CTC_DIST_STRING: float = 0.0
     # NOT YET REFLECTED IN THE GENERATOR UI
-
 
     PROB_NOT: float = 0.1
     PROB_AND: float = 0.4
@@ -83,7 +82,6 @@ class Params:
     ATTRIBUTE_ATTACH_PROBS: list[float] = field(default_factory=list)
     ATTRIBUTE_IN_CONSTRAINTS: list[bool] = field(default_factory=list)
 
-
     def __post_init__(self):
         self.BOOLEAN_LEVEL = True  # always enabled
 
@@ -102,11 +100,11 @@ class Params:
 
         # --- Relation probability sum validation ---
         total = (
-            self.DIST_OPTIONAL +
-            self.DIST_MANDATORY +
-            self.DIST_ALTERNATIVE +
-            self.DIST_OR +
-            self.DIST_GROUP_CARDINALITY
+            self.DIST_OPTIONAL
+            + self.DIST_MANDATORY
+            + self.DIST_ALTERNATIVE
+            + self.DIST_OR
+            + self.DIST_GROUP_CARDINALITY
         )
         if abs(total - 1.0) > 1e-6:
             raise ValueError(
@@ -115,27 +113,34 @@ class Params:
 
             # --- Boolean constraint probability sum validation ---
         total_ctc = (
-            self.PROB_AND +
-            self.PROB_OR_CT +
-            self.PROB_IMPLICATION +
-            self.PROB_EQUIVALENCE
+            self.PROB_AND
+            + self.PROB_OR_CT
+            + self.PROB_IMPLICATION
+            + self.PROB_EQUIVALENCE
         )
         if abs(total_ctc - 1.0) > 1e-6:
             raise ValueError(
                 f"[ERROR] PROB_AND + PROB_OR_CT + PROB_IMPLICATION + PROB_EQUIVALENCE must sum to 1.0 (actual: {total_ctc})"
             )
 
-
         # --- Attribute validations ---
         if self.RANDOM_ATTRIBUTES:
             if self.MIN_ATTRIBUTES is None or self.MAX_ATTRIBUTES is None:
-                raise ValueError("[ERROR] MIN_ATTRIBUTES and MAX_ATTRIBUTES must be set when RANDOM_ATTRIBUTES is True.")
+                raise ValueError(
+                    "[ERROR] MIN_ATTRIBUTES and MAX_ATTRIBUTES must be set when RANDOM_ATTRIBUTES is True."
+                )
         else:
             if self.MIN_ATTRIBUTES is not None or self.MAX_ATTRIBUTES is not None:
-                raise ValueError("[ERROR] MIN_ATTRIBUTES and MAX_ATTRIBUTES must be None when RANDOM_ATTRIBUTES is False.")
+                raise ValueError(
+                    "[ERROR] MIN_ATTRIBUTES and MAX_ATTRIBUTES must be None when RANDOM_ATTRIBUTES is False."
+                )
 
-            if len(self.ATTRIBUTES_LIST) != len(self.ATTRIBUTE_ATTACH_PROBS) or len(self.ATTRIBUTES_LIST) != len(self.ATTRIBUTE_IN_CONSTRAINTS):
-                raise ValueError("[ERROR] ATTRIBUTES_LIST, ATTRIBUTE_ATTACH_PROBS and ATTRIBUTE_IN_CONSTRAINTS must have the same length.")
+            if len(self.ATTRIBUTES_LIST) != len(self.ATTRIBUTE_ATTACH_PROBS) or len(
+                self.ATTRIBUTES_LIST
+            ) != len(self.ATTRIBUTE_IN_CONSTRAINTS):
+                raise ValueError(
+                    "[ERROR] ATTRIBUTES_LIST, ATTRIBUTE_ATTACH_PROBS and ATTRIBUTE_IN_CONSTRAINTS must have the same length."
+                )
 
             for i, p in enumerate(self.ATTRIBUTE_ATTACH_PROBS):
                 if not (0.0 <= p <= 1.0):

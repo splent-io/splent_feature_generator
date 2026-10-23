@@ -135,7 +135,9 @@ def assign_manual_attributes(params: Params, features: list[Feature]) -> list[tu
         "MIN_ATTRIBUTES and MAX_ATTRIBUTES must be None in manual mode."
     )
     attrs = list(params.ATTRIBUTES_LIST)
-    probs = list(params.ATTRIBUTE_ATTACH_PROBS) + [0.0] * max(0, len(attrs) - len(params.ATTRIBUTE_ATTACH_PROBS))
+    probs = list(params.ATTRIBUTE_ATTACH_PROBS) + [0.0] * max(
+        0, len(attrs) - len(params.ATTRIBUTE_ATTACH_PROBS)
+    )
     flags = list(params.ATTRIBUTE_IN_CONSTRAINTS) + [False] * max(
         0, len(attrs) - len(params.ATTRIBUTE_IN_CONSTRAINTS)
     )
@@ -144,9 +146,13 @@ def assign_manual_attributes(params: Params, features: list[Feature]) -> list[tu
         kind = _infer_kind(attr)
         for feat in features:
             if random.random() < prob:
-                new_attr = Attribute(name=attr.name, domain=attr.domain, default_value=attr.default_value)
+                new_attr = Attribute(
+                    name=attr.name, domain=attr.domain, default_value=attr.default_value
+                )
                 _attach(new_attr, feat)
-                records.append((new_attr, feat, kind, _record_can_use(kind, params, bool(in_ctc))))
+                records.append(
+                    (new_attr, feat, kind, _record_can_use(kind, params, bool(in_ctc)))
+                )
     return records
 
 
@@ -158,7 +164,9 @@ def _infer_kind(attr: Attribute) -> str:
     if dom is None:
         return "boolean"
     ranges = getattr(dom, "range_list", None) or getattr(dom, "ranges", None) or []
-    elements = getattr(dom, "element_list", None) or getattr(dom, "elements", None) or []
+    elements = (
+        getattr(dom, "element_list", None) or getattr(dom, "elements", None) or []
+    )
     if ranges:
         return "integer" if isinstance(attr.default_value, int) else "real"
     if elements and all(isinstance(e, bool) for e in elements):
@@ -204,12 +212,19 @@ def _determine_group_size(pool_size: int, rel_kind: str, params: Params) -> int:
     return random.randint(lo, cap)
 
 
-def _create_relation(parent: Feature, children: list[Feature], rel_kind: str, params: Params) -> Relation:
+def _create_relation(
+    parent: Feature, children: list[Feature], rel_kind: str, params: Params
+) -> Relation:
     size = len(children)
     if rel_kind == "mand":
         return Relation(parent=parent, children=children, card_min=size, card_max=size)
     if rel_kind == "opt":
-        return Relation(parent=parent, children=children, card_min=0, card_max=1 if size == 1 else size)
+        return Relation(
+            parent=parent,
+            children=children,
+            card_min=0,
+            card_max=1 if size == 1 else size,
+        )
     if rel_kind == "alt":
         return Relation(parent=parent, children=children, card_min=1, card_max=1)
     if rel_kind == "or":
@@ -218,7 +233,9 @@ def _create_relation(parent: Feature, children: list[Feature], rel_kind: str, pa
     lo = max(1, min(int(params.GROUP_CARDINALITY_MIN), size))
     card_min = random.randint(lo, size)
     card_max = random.randint(card_min, size)
-    return Relation(parent=parent, children=children, card_min=card_min, card_max=card_max)
+    return Relation(
+        parent=parent, children=children, card_min=card_min, card_max=card_max
+    )
 
 
 def _apply_feature_cardinality(params: Params, features: list[Feature]) -> None:
@@ -246,7 +263,9 @@ def _apply_feature_cardinality(params: Params, features: list[Feature]) -> None:
             f.feature_cardinality = Cardinality(fmin, fmax)
 
 
-def _add_relations_to_level(parents: list[Feature], children: list[Feature], params: Params) -> None:
+def _add_relations_to_level(
+    parents: list[Feature], children: list[Feature], params: Params
+) -> None:
     total = len(children)
     rel_types = select_relation_types(params, total)
     random.shuffle(rel_types)
@@ -327,7 +346,11 @@ def _pick_features_for_ctc(features, params):
 
 
 def _maybe_negate(node, params):
-    return Node(ASTOperation.NOT, node) if random.random() < float(params.PROB_NOT or 0) else node
+    return (
+        Node(ASTOperation.NOT, node)
+        if random.random() < float(params.PROB_NOT or 0)
+        else node
+    )
 
 
 def _apply_extra_representativeness(chosen, params, pool):
@@ -344,7 +367,12 @@ def _apply_extra_representativeness(chosen, params, pool):
 def _make_boolean_ctc(features, params):
     conn_name = _weighted_choice(
         ["and", "or", "implies", "equiv"],
-        [params.PROB_AND, params.PROB_OR_CT, params.PROB_IMPLICATION, params.PROB_EQUIVALENCE],
+        [
+            params.PROB_AND,
+            params.PROB_OR_CT,
+            params.PROB_IMPLICATION,
+            params.PROB_EQUIVALENCE,
+        ],
     )
     conn_op = _BOOL_OPS[conn_name or "implies"]
     chosen = _pick_features_for_ctc(features, params)
@@ -366,26 +394,37 @@ def _ref_attr_node(attr_rec) -> Node:
 def _make_arith_ctc(numeric_records, params):
     if not numeric_records:
         return None
-    op = _weighted_choice(
-        [ASTOperation.ADD, ASTOperation.SUB, ASTOperation.MUL, ASTOperation.DIV],
-        [params.PROB_SUM, params.PROB_SUBSTRACT, params.PROB_MULTIPLY, params.PROB_DIVIDE],
-    ) or ASTOperation.ADD
-    cmp_op = _weighted_choice(
-        [
-            ASTOperation.EQUALS,
-            ASTOperation.LOWER,
-            ASTOperation.GREATER,
-            ASTOperation.LOWER_EQUALS,
-            ASTOperation.GREATER_EQUALS,
-        ],
-        [
-            params.PROB_EQUALS,
-            params.PROB_LESS,
-            params.PROB_GREATER,
-            params.PROB_LESS_EQUALS,
-            params.PROB_GREATER_EQUALS,
-        ],
-    ) or ASTOperation.GREATER
+    op = (
+        _weighted_choice(
+            [ASTOperation.ADD, ASTOperation.SUB, ASTOperation.MUL, ASTOperation.DIV],
+            [
+                params.PROB_SUM,
+                params.PROB_SUBSTRACT,
+                params.PROB_MULTIPLY,
+                params.PROB_DIVIDE,
+            ],
+        )
+        or ASTOperation.ADD
+    )
+    cmp_op = (
+        _weighted_choice(
+            [
+                ASTOperation.EQUALS,
+                ASTOperation.LOWER,
+                ASTOperation.GREATER,
+                ASTOperation.LOWER_EQUALS,
+                ASTOperation.GREATER_EQUALS,
+            ],
+            [
+                params.PROB_EQUALS,
+                params.PROB_LESS,
+                params.PROB_GREATER,
+                params.PROB_LESS_EQUALS,
+                params.PROB_GREATER_EQUALS,
+            ],
+        )
+        or ASTOperation.GREATER
+    )
     left = _ref_attr_node(random.choice(numeric_records))
     if random.random() < 0.5 and len(numeric_records) > 1:
         right = _ref_attr_node(random.choice(numeric_records))
@@ -398,26 +437,32 @@ def _make_arith_ctc(numeric_records, params):
 def _make_aggregate_ctc(numeric_records, params):
     if not numeric_records:
         return None
-    op = _weighted_choice(
-        [ASTOperation.SUM, ASTOperation.AVG],
-        [params.PROB_SUM_FUNCTION, params.PROB_AVG_FUNCTION],
-    ) or ASTOperation.SUM
-    cmp_op = _weighted_choice(
-        [
-            ASTOperation.EQUALS,
-            ASTOperation.LOWER,
-            ASTOperation.GREATER,
-            ASTOperation.LOWER_EQUALS,
-            ASTOperation.GREATER_EQUALS,
-        ],
-        [
-            params.PROB_EQUALS,
-            params.PROB_LESS,
-            params.PROB_GREATER,
-            params.PROB_LESS_EQUALS,
-            params.PROB_GREATER_EQUALS,
-        ],
-    ) or ASTOperation.LOWER
+    op = (
+        _weighted_choice(
+            [ASTOperation.SUM, ASTOperation.AVG],
+            [params.PROB_SUM_FUNCTION, params.PROB_AVG_FUNCTION],
+        )
+        or ASTOperation.SUM
+    )
+    cmp_op = (
+        _weighted_choice(
+            [
+                ASTOperation.EQUALS,
+                ASTOperation.LOWER,
+                ASTOperation.GREATER,
+                ASTOperation.LOWER_EQUALS,
+                ASTOperation.GREATER_EQUALS,
+            ],
+            [
+                params.PROB_EQUALS,
+                params.PROB_LESS,
+                params.PROB_GREATER,
+                params.PROB_LESS_EQUALS,
+                params.PROB_GREATER_EQUALS,
+            ],
+        )
+        or ASTOperation.LOWER
+    )
     attr, _feat, _, _ = random.choice(numeric_records)
     agg = Node(op, Node(attr.name))
     return Node(cmp_op, agg, Node(random.randint(10, 200)))
@@ -434,22 +479,25 @@ def _make_string_ctc(string_records, params):
     """
     if not string_records:
         return None
-    cmp_op = _weighted_choice(
-        [
-            ASTOperation.EQUALS,
-            ASTOperation.LOWER,
-            ASTOperation.GREATER,
-            ASTOperation.LOWER_EQUALS,
-            ASTOperation.GREATER_EQUALS,
-        ],
-        [
-            params.PROB_EQUALS,
-            params.PROB_LESS,
-            params.PROB_GREATER,
-            params.PROB_LESS_EQUALS,
-            params.PROB_GREATER_EQUALS,
-        ],
-    ) or ASTOperation.GREATER
+    cmp_op = (
+        _weighted_choice(
+            [
+                ASTOperation.EQUALS,
+                ASTOperation.LOWER,
+                ASTOperation.GREATER,
+                ASTOperation.LOWER_EQUALS,
+                ASTOperation.GREATER_EQUALS,
+            ],
+            [
+                params.PROB_EQUALS,
+                params.PROB_LESS,
+                params.PROB_GREATER,
+                params.PROB_LESS_EQUALS,
+                params.PROB_GREATER_EQUALS,
+            ],
+        )
+        or ASTOperation.GREATER
+    )
     attr, feat, _, _ = random.choice(string_records)
     if random.random() < float(params.PROB_LEN_FUNCTION or 0):
         lenf = Node(ASTOperation.LEN, Node(f"{feat.name}.{attr.name}"))
@@ -462,7 +510,9 @@ def _make_string_ctc(string_records, params):
         or ["x"]
     )
     literal = random.choice(list(elements))
-    return Node(ASTOperation.EQUALS, Node(f"{feat.name}.{attr.name}"), Node(str(literal)))
+    return Node(
+        ASTOperation.EQUALS, Node(f"{feat.name}.{attr.name}"), Node(str(literal))
+    )
 
 
 def _enabled_ctc_families(params, numeric, string):
@@ -480,9 +530,18 @@ def _enabled_ctc_families(params, numeric, string):
     positive weight so that a user who turned on a level but left the
     weight at 0 still sees the occasional constraint from it.
     """
-    families, weights = ["boolean"], [max(float(params.CTC_DIST_BOOLEAN or 0), 0.0) or 0.01]
+    families, weights = (
+        ["boolean"],
+        [max(float(params.CTC_DIST_BOOLEAN or 0), 0.0) or 0.01],
+    )
     if params.ARITHMETIC_LEVEL and numeric:
-        arith_w = max(float(params.CTC_DIST_INTEGER or 0) + float(params.CTC_DIST_REAL or 0), 0.0) or 0.01
+        arith_w = (
+            max(
+                float(params.CTC_DIST_INTEGER or 0) + float(params.CTC_DIST_REAL or 0),
+                0.0,
+            )
+            or 0.01
+        )
         if params.AGGREGATE_FUNCTIONS:
             # Half of the arithmetic budget goes to aggregates so both
             # families are represented when enabled.
@@ -499,7 +558,9 @@ def _enabled_ctc_families(params, numeric, string):
     return families, weights
 
 
-def add_constraints(fm: FeatureModel, features: list[Feature], attr_records: list[tuple], params: Params) -> None:
+def add_constraints(
+    fm: FeatureModel, features: list[Feature], attr_records: list[tuple], params: Params
+) -> None:
     count = random.randint(int(params.MIN_CONSTRAINTS), int(params.MAX_CONSTRAINTS))
     numeric = [r for r in attr_records if r[3] and r[2] in ("integer", "real")]
     string = [r for r in attr_records if r[3] and r[2] == "string"]

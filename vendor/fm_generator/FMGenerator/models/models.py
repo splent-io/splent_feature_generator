@@ -72,7 +72,9 @@ class FmgeneratorModel(VariabilityModel):
         the whole batch."""
         try:
             from flamapy.metamodels.pysat_metamodel.operations import PySATSatisfiable
-            from flamapy.metamodels.pysat_metamodel.transformations.fm_to_pysat import FmToPysat
+            from flamapy.metamodels.pysat_metamodel.transformations.fm_to_pysat import (
+                FmToPysat,
+            )
 
             sat_model = FmToPysat(fm).transform()
             return bool(PySATSatisfiable().execute(sat_model).get_result())
