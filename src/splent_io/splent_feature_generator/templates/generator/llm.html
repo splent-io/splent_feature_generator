@@ -242,6 +242,8 @@
 <script type="module" src="{{ url_for('generator.assets', subfolder='dist', filename='generator.bundle.js') }}"></script>
 {# CodeMirror + UVL mode — used by the "View" variant preview modal. #}
 {% include "generator/_codemirror_uvl.html" %}
+<!-- Tooltips, which the generator starts itself (see ui.js). -->
+<script src="{{ url_for('generator.assets', subfolder='js', filename='ui.js') }}"></script>
 <!-- LLM page controller: orchestrates UVLRepo seed picker, WebLLM worker,
      and reuses window.generatorRuntime for flamapy validation. -->
 <script src="{{ url_for('generator.assets', subfolder='js', filename='llm-page.js') }}"></script>

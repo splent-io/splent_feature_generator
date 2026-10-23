@@ -23,9 +23,10 @@
             old.replaceWith(replacement);
         });
 
-        // Re-init Metronic tooltips / menus inside the new content.
-        if (window.KTApp && typeof window.KTApp.init === "function") {
-            try { window.KTApp.init(); } catch (e) { /* noop */ }
+        // Start the tooltips of the new content (the info marks beside each
+        // field); ui.js says why the page has to.
+        if (window.generatorUi) {
+            window.generatorUi.startTooltips(root);
         }
 
         // Re-init wizard helpers (clamp, probability groups).
@@ -34,6 +35,13 @@
         }
 
         window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    // The step about to be replaced: its tooltips go with it.
+    function leave(root) {
+        if (window.generatorUi) {
+            window.generatorUi.disposeTooltips(root);
+        }
     }
 
     async function handleSubmit(event) {
@@ -89,6 +97,7 @@
             return;
         }
 
+        leave(root);
         root.replaceWith(incoming);
         if (response.url && response.url !== window.location.href) {
             history.pushState({}, "", response.url);
@@ -154,6 +163,7 @@
                     const incoming = doc.querySelector(ROOT_SELECTOR);
                     const root = document.querySelector(ROOT_SELECTOR);
                     if (incoming && root) {
+                        leave(root);
                         root.replaceWith(incoming);
                         reinit(incoming);
                     } else {

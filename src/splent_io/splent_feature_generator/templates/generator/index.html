@@ -148,6 +148,8 @@
 {% endblock %}
 
 {% block scripts %}
+<!-- Tooltips, which the generator starts itself (see ui.js). -->
+<script src="{{ url_for('generator.assets', subfolder='js', filename='ui.js') }}"></script>
 <!-- Wizard helpers (auto-clamp + probability groups). -->
 <script src="{{ url_for('generator.assets', subfolder='js', filename='wizard.js') }}"></script>
 <!-- SPA navigation: intercept step submits so Pyodide survives across steps. -->
