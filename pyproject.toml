@@ -11,7 +11,10 @@ license = "GPL-3.0-or-later"
 license-files = ["COPYING"]
 
 dependencies = [
-
+    # shell(), which the pages extend, lives in the framework since 1.20.0,
+    # and the site section the Generate models entry of the menu registry
+    # goes in arrived in 1.21.0.
+    "splent_framework>=1.21.0",
 ]
 
 [tool.setuptools]
@@ -41,7 +44,7 @@ routes     = ["/generator", "/generator/", "/generator/js/<path:filename>", "/ge
 blueprints = ["generator_bp"]
 models     = []
 commands   = []
-hooks      = ["layout.sidebar.top"]
+hooks      = []
 services   = []
 signals    = []
 translations = []
@@ -57,7 +60,7 @@ signals  = []
 services  = []
 templates = ["generator/index.html", "generator/landing.html", "generator/llm.html", "generator/step1.html", "generator/step2.html", "generator/step3.html", "generator/step4.html", "generator/step5.html", "generator/step6.html"]
 models    = []
-hooks     = ["layout.sidebar.top"]
+hooks     = []
 routes    = true
 
 # ── Configuration ─────────────────────────────────────────────────────────────

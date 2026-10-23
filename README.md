@@ -14,6 +14,23 @@ product starts. What this feature provides and requires is listed in the
 splent feature:add splent_feature_generator
 ```
 
+The pages (the landing, the six steps of the random generator and the LLM
+generator) extend `shell('app')`, so a product that points the application
+shell at another layout (`SPLENT_SHELL_APP`) moves them with it.
+
+## Menus
+
+generator registers one entry in the framework's menu registry.
+
+| Key | Section | Order | Icon | Opens | Shown to |
+|-----|---------|-------|------|-------|----------|
+| `generator` | `site` | 40 | `cpu` | `/generator`, and is current on every generator page | Everyone |
+
+A product hides or reorders it by key in its `[tool.splent.layout.menu]`.
+The generator has no sidebar hook any more: a shell that still fills its
+sidebar from `layout.sidebar.top` shows no Generate models entry until it
+draws the registry.
+
 ## Develop
 
 ```bash
