@@ -1,4 +1,4 @@
-// ui.js — what the generator's pages ask of the shell's Bootstrap and feather.
+// ui.js: what the generator's pages ask of the shell's Bootstrap and feather.
 //
 // The pages render inside whatever application shell the product draws,
 // and that shell brings Bootstrap's JavaScript as window.bootstrap and the
