@@ -84,33 +84,37 @@ window.copyUvlToClipboard = window.copyUvlToClipboard || async function (btn, te
 // inside their preview modal. Reuses a single editor instance per host
 // element so re-opening the modal with a different variant just swaps the
 // buffer instead of re-instantiating CodeMirror.
-window.createUvlPreviewEditor = window.createUvlPreviewEditor || function (host, content, cached) {
-    if (cached && cached.getDoc) {
-        cached.setValue(content || "");
-        // Reset scroll and refresh layout — the modal is display:none
-        // while hidden, so CodeMirror measures wrong until it becomes
-        // visible. Callers invoke .refresh() after Bootstrap's
-        // shown.bs.modal event too; this is a best-effort pre-paint.
-        cached.scrollTo(0, 0);
-        cached.refresh();
-        return cached;
-    }
-    // host is an empty <div class="uvl-preview"> — we create a textarea
-    // inside it and upgrade to CodeMirror.
-    host.innerHTML = "";
-    const ta = document.createElement("textarea");
-    ta.value = content || "";
-    host.appendChild(ta);
-    return CodeMirror.fromTextArea(ta, {
-        mode: "uvl",
-        lineNumbers: true,
-        readOnly: true,
-        tabSize: 2,
-        indentUnit: 2,
-        lineWrapping: false,
-        foldGutter: true,
-        gutters: ["CodeMirror-linenumbers", "CodeMirror-foldgutter"],
-        viewportMargin: Infinity
-    });
-};
+// Without CodeMirror (its files did not load) the helper stays undefined
+// and both pages draw the UVL in a plain <pre> instead.
+if (window.CodeMirror) {
+    window.createUvlPreviewEditor = window.createUvlPreviewEditor || function (host, content, cached) {
+        if (cached && cached.getDoc) {
+            cached.setValue(content || "");
+            // Reset scroll and refresh layout: the modal is display:none
+            // while hidden, so CodeMirror measures wrong until it becomes
+            // visible. Callers invoke .refresh() after Bootstrap's
+            // shown.bs.modal event too; this is a best-effort pre-paint.
+            cached.scrollTo(0, 0);
+            cached.refresh();
+            return cached;
+        }
+        // host is an empty <div class="uvl-preview">: we create a textarea
+        // inside it and upgrade to CodeMirror.
+        host.innerHTML = "";
+        const ta = document.createElement("textarea");
+        ta.value = content || "";
+        host.appendChild(ta);
+        return CodeMirror.fromTextArea(ta, {
+            mode: "uvl",
+            lineNumbers: true,
+            readOnly: true,
+            tabSize: 2,
+            indentUnit: 2,
+            lineWrapping: false,
+            foldGutter: true,
+            gutters: ["CodeMirror-linenumbers", "CodeMirror-foldgutter"],
+            viewportMargin: Infinity
+        });
+    };
+}
 </script>
