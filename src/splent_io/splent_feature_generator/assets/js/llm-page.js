@@ -2164,7 +2164,7 @@
                 '      <button type="button" class="btn btn-sm btn-outline-primary me-2" id="llm_uvl_modal_copy">' +
                 '        ' + icon("copy", "me-1") + "Copy" +
                 '      </button>' +
-                '      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' +
+                '      <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>' +
                 "    </div>" +
                 '    <div class="modal-body p-3">' +
                 '      <div id="llm_uvl_modal_host" class="uvl-preview"></div>' +
