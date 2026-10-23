@@ -3,10 +3,13 @@ Functional tests for splent_feature_generator.
 
 The wizard itself is covered by test_wizard_flow.py and the menu entry by
 test_menus.py; these check what the product sees around it: the CSRF token
-the wizard form needs now that SPLENT protects every POST, and the LLM
+the wizard form needs now that SPLENT protects every POST, the LLM
 page's hub search, which only exists when the product serves explore and
-hubfile.
+hubfile, and the CodeMirror of the View dialogs, which the feature serves
+itself.
 """
+
+import re
 
 import pytest
 
@@ -54,3 +57,21 @@ def test_llm_page_drops_hub_search_without_explore_or_hubfile(
     assert b'id="llm_search"' not in response.data
     assert b'id="llm_presets"' in response.data
     assert b'id="llm_seed"' in response.data
+
+
+_CODEMIRROR = re.compile(rb'(?:href|src)="(?P<url>[^"]*codemirror[^"]*)"')
+
+
+@pytest.mark.parametrize("page", ["/generator/random/step1", "/generator/llm"])
+def test_the_view_dialogs_codemirror_comes_from_the_feature(test_client, page):
+    """CodeMirror ships in assets/vendor with its licence: the page links
+    its two stylesheets and five scripts there, asks no other site for
+    them, and the feature serves every one."""
+    response = test_client.get(page)
+    assert response.status_code == 200
+    urls = [m.group("url").decode() for m in _CODEMIRROR.finditer(response.data)]
+
+    assert len(urls) == 7
+    for url in urls:
+        assert url.startswith("/generator/vendor/codemirror-5.65.16/"), url
+        assert test_client.get(url).status_code == 200, url

@@ -2193,8 +2193,8 @@
         if (typeof window.createUvlPreviewEditor === "function") {
             uvlPreviewEditor = window.createUvlPreviewEditor(host, content, uvlPreviewEditor);
         } else {
-            // CodeMirror failed to load (offline, CDN blocked) — fall back
-            // to a plain <pre> so View still works.
+            // CodeMirror failed to load: fall back to a plain <pre> so
+            // View still works.
             host.innerHTML = "";
             const pre = document.createElement("pre");
             pre.className = "small bg-light rounded p-3 m-0";

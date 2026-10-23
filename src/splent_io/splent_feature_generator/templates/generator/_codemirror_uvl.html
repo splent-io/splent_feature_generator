@@ -4,14 +4,17 @@
    don't share a template with it — but the UVL mode definition below
    mirrors app/features/dataset/templates/dataset/view_dataset.html and
    should stay in sync. Its styling (.uvl-preview) is in generator.css,
-   which both pages link. #}
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/fold/foldgutter.css">
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/mode/simple.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/fold/foldcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/fold/foldgutter.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/fold/indent-fold.min.js"></script>
+   which both pages link.
+
+   CodeMirror 5.65.16 (MIT) ships with the feature in assets/vendor, with
+   its licence, so the dialogs ask no other site for it. #}
+{% set codemirror = 'codemirror-5.65.16/' %}
+{% for sheet in ['lib/codemirror.css', 'addon/fold/foldgutter.css'] %}
+<link rel="stylesheet" href="{{ url_for('generator.assets', subfolder='vendor', filename=codemirror ~ sheet) }}">
+{% endfor %}
+{% for script in ['lib/codemirror.js', 'addon/mode/simple.js', 'addon/fold/foldcode.js', 'addon/fold/foldgutter.js', 'addon/fold/indent-fold.js'] %}
+<script src="{{ url_for('generator.assets', subfolder='vendor', filename=codemirror ~ script) }}"></script>
+{% endfor %}
 
 <script>
 (function defineUvlModeOnce() {

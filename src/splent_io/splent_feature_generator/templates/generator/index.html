@@ -122,7 +122,7 @@
 </script>
 <script type="module" src="{{ url_for('generator.assets', subfolder='dist', filename='generator.bundle.js') }}"></script>
 {# CodeMirror + UVL mode — loaded once here (outside the wizard swap area)
-   so SPA navigations between steps don't re-insert the CDN <link>/<script>
+   so SPA navigations between steps don't re-insert its <link>/<script>
    nodes on every step change. Needed by step6's "View" variant preview. #}
 {% include "generator/_codemirror_uvl.html" %}
 

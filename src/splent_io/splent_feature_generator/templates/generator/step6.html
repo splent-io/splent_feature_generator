@@ -188,7 +188,7 @@
     // UVL preview modal. Upgrades to CodeMirror (via the shared
     // createUvlPreviewEditor helper loaded by _codemirror_uvl.html) for
     // line numbers + syntax highlighting, and falls back to a plain <pre>
-    // if the CDN failed so "View" still works offline.
+    // if CodeMirror failed to load so "View" still works.
     let previewModalEl = null;
     let previewModalInst = null;
     let previewEditor = null;
