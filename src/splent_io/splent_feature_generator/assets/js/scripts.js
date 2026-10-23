@@ -177,7 +177,7 @@ async function diagnoseWheelUrl(url) {
 
 async function bootRuntime() {
     if (typeof window.loadPyodide !== "function") {
-        throw new Error("loadPyodide is not available. Make sure pyodide.js is loaded before scripts.js.");
+        throw new Error("loadPyodide is not available. Make sure the page imports pyodide/pyodide.mjs before the generator bundle.");
     }
 
     showModal();

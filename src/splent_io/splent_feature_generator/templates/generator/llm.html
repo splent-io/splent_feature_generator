@@ -235,7 +235,6 @@
     import { loadPyodide } from "{{ url_for('generator.assets', subfolder='js', filename='pyodide/pyodide.mjs') }}";
     window.loadPyodide = loadPyodide;
 </script>
-<script src="{{ url_for('generator.assets', subfolder='js', filename='pyodide/pyodide.js') }}"></script>
 <script type="module" src="{{ url_for('generator.assets', subfolder='dist', filename='generator.bundle.js') }}"></script>
 {# CodeMirror + UVL mode — used by the "View" variant preview modal. #}
 {% include "generator/_codemirror_uvl.html" %}
