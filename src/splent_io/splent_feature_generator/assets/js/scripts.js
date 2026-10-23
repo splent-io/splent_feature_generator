@@ -357,9 +357,13 @@ window.generatorRuntime = {
 // is how the templates gate off segments (e.g. "Integer" when Arithmetic
 // level is off). If fewer than two segments survive the filter, the
 // slider is hidden and a 100%-tag is displayed instead.
+//
+// noUiSlider is the copy imported at the top of this module, never a
+// global: the previous shell's bundle happened to put one on window, and
+// waiting for it left every slider undrawn under any other shell.
 function initDistributionControl({ sliderId, allSegments, labelPrefix = "label_" }) {
     const slider = document.getElementById(sliderId);
-    if (!slider || !window.noUiSlider) return;
+    if (!slider) return;
 
     const segments = allSegments.filter((s) => document.getElementById(s.id));
     if (segments.length === 0) return;

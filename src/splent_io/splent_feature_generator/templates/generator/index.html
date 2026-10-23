@@ -13,7 +13,8 @@
 
 {% block content %}
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.css">
+{# noUiSlider's own rules, from the copy the bundle imports (assets/vendor). #}
+<link rel="stylesheet" href="{{ url_for('generator.assets', subfolder='vendor', filename='nouislider-15.8.1.min.css') }}">
 <style>
   .rel-swatch {
       display: inline-block;
