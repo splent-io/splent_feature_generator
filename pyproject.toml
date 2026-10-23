@@ -49,6 +49,7 @@ docker     = []
 
 [tool.splent.contract.requires]
 features = []
+features_optional = ["explore", "hubfile"]
 env_vars = []
 signals  = []
 

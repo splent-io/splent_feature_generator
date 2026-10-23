@@ -64,14 +64,18 @@
             <div class="card-body">
                 <!-- ── Seed mode panel ────────────────────────────────── -->
                 <div id="llm_mode_seed_panel">
+                    {# Drawn only when the product serves explore's search API
+                       and hubfile's raw files (routes.llm). #}
+                    {% if hub_search %}
                     <div class="mb-4">
                         <label class="form-label fw-semibold">Search UVLHub</label>
                         <input type="search" id="llm_search" class="form-control"
                                placeholder='Search any UVL by name or content (e.g. "car", "linux", "smartwatch")…' autocomplete="off">
                         <div id="llm_search_results" class="list-group list-group-flush mt-2 border rounded"></div>
                     </div>
+                    {% endif %}
                     <div class="mb-4">
-                        <label class="form-label fw-semibold" for="llm_presets">Or pick a built-in preset</label>
+                        <label class="form-label fw-semibold" for="llm_presets">{% if hub_search %}Or pick{% else %}Pick{% endif %} a built-in preset</label>
                         <select id="llm_presets" class="form-select">
                             <option value="">— choose a preset —</option>
                         </select>

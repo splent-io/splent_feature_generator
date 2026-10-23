@@ -15,6 +15,7 @@ is independent of the others.
 import os
 
 from flask import (
+    current_app,
     jsonify,
     redirect,
     render_template,
@@ -60,10 +61,20 @@ def random_entry():
     return redirect(url_for("generator.step1"))
 
 
+# The LLM page's seed picker searches the hub through explore's public
+# search API and loads the chosen file from hubfile's raw endpoint. Both are
+# optional for the generator, so the picker is only drawn when the product
+# serves both endpoints; the presets and a pasted seed work without them.
+_HUB_SEARCH_ENDPOINTS = ("explore.api_search", "hubfile.raw_uvl")
+
+
 @generator_bp.route("/generator/llm", methods=["GET"])
 @generator_bp.route("/generator/llm/", methods=["GET"])
 def llm():
-    return render_template("generator/llm.html")
+    hub_search = all(
+        endpoint in current_app.view_functions for endpoint in _HUB_SEARCH_ENDPOINTS
+    )
+    return render_template("generator/llm.html", hub_search=hub_search)
 
 
 # ─── Browser assets (Pyodide runtime + wheels) ───────────────────────────

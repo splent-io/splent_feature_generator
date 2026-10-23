@@ -4,9 +4,12 @@
 // models in the browser:
 //
 //   1. UVLHub   — provides the SEED in seed mode. Uses the public
-//                 /api/v1/search endpoint and /doi/<doi>/files/raw/<filename>
-//                 to pull real UVL files from the hub. No API key needed;
-//                 these endpoints are public.
+//                 /api/v1/search endpoint (explore) and
+//                 /hubfiles/raw/<id>/<filename> (hubfile) to pull real UVL
+//                 files from the hub. No API key needed; these endpoints are
+//                 public. The template only draws the search box when the
+//                 product serves both, and everything below tolerates its
+//                 absence.
 //
 //   2. WebLLM   — lives in llm-worker.js. A Web Worker loads a small coder
 //                 model (Qwen 2.5 Coder 0.5B / 1.5B / 3B / 7B) from esm.run,
@@ -182,7 +185,7 @@
     //
     // Hits the public /api/v1/search endpoint. That index mixes dataset-level
     // and hubfile-level documents; only hubfile hits carry a `filename`, and
-    // those are the ones we can feed directly into /doi/<doi>/files/raw.
+    // those are the ones we can feed directly into /hubfiles/raw.
 
     let searchTimer = null;
     async function runSearch(q) {
