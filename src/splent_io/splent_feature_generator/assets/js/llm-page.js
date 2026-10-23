@@ -154,6 +154,9 @@
 
     // ─── DOM helpers ─────────────────────────────────────────────────────────
     const $ = (id) => document.getElementById(id);
+    // A feather icon as SVG for the markup this script writes (see ui.js).
+    const icon = (name, className) =>
+        (window.generatorUi ? window.generatorUi.icon(name, className) : "");
     function log(msg, kind) {
         const el = $("llm_log");
         if (!el) return;
@@ -225,12 +228,12 @@
                     const first = allHits[0];
                     console.log("[llm-search] all %d hits filtered out as non-UVL. First hit:", allHits.length, first);
                     results.innerHTML =
-                        '<div class="text-muted fs-7 p-3">' +
+                        '<div class="text-muted small p-3">' +
                         allHits.length + " hit(s) returned, but none look like UVL files. " +
                         "Open DevTools console for a sample hit." +
                         "</div>";
                 } else {
-                    results.innerHTML = '<div class="text-muted fs-7 p-3">No UVL files matched in the hub. Use a preset below or paste your own.</div>';
+                    results.innerHTML = '<div class="text-muted small p-3">No UVL files matched in the hub. Use a preset below or paste your own.</div>';
                 }
                 return;
             }
@@ -254,11 +257,11 @@
 
                 let inner =
                     '<span class="fw-semibold">' + escapeHtml(h.filename) + "</span>" +
-                    '<span class="text-muted fs-7">' +
+                    '<span class="text-muted small">' +
                         escapeHtml(h.dataset_title || h.title || "") +
                         ' · <span class="font-monospace">' + escapeHtml(doiDisplay) + "</span></span>";
                 if (snippet) {
-                    inner += '<span class="text-gray-700 fs-8 mt-1 font-monospace text-truncate">' +
+                    inner += '<span class="text-body small mt-1 font-monospace text-truncate">' +
                              snippet +  // already HTML-safe (sanitized in helper)
                              "</span>";
                 }
@@ -267,7 +270,7 @@
                 results.appendChild(row);
             });
         } catch (err) {
-            results.innerHTML = '<div class="text-danger fs-7 p-3">Search failed: ' + escapeHtml(err.message || String(err)) + "</div>";
+            results.innerHTML = '<div class="text-danger small p-3">Search failed: ' + escapeHtml(err.message || String(err)) + "</div>";
         }
     }
 
@@ -319,7 +322,7 @@
         // the visual jump on success/error is contained.
         if (results) {
             results.innerHTML =
-                '<div class="list-group-item d-flex align-items-center gap-2 fs-7">' +
+                '<div class="list-group-item d-flex align-items-center gap-2 small">' +
                 '  <span class="spinner-border spinner-border-sm text-primary" role="status"></span>' +
                 '  <span>Loading <span class="font-monospace">' + escapeHtml(filename) + '</span>…</span>' +
                 '</div>';
@@ -343,16 +346,16 @@
             // state — the input still has their query, so it re-runs).
             if (results) {
                 results.innerHTML =
-                    '<div class="list-group-item d-flex align-items-center gap-3 bg-light-success">' +
-                    '  <i class="ki-duotone ki-check-circle fs-2 text-success"><span class="path1"></span><span class="path2"></span></i>' +
-                    '  <div class="flex-grow-1 min-w-0">' +
-                    '    <div class="fw-semibold text-gray-900">Seed loaded into the editor below</div>' +
-                    '    <div class="text-muted fs-7 text-truncate">' +
+                    '<div class="list-group-item list-group-item-success d-flex align-items-center gap-3">' +
+                    '  ' + icon("check-circle", "text-success flex-shrink-0") +
+                    '  <div class="flex-grow-1 gen-min-w-0">' +
+                    '    <div class="fw-semibold text-dark">Seed loaded into the editor below</div>' +
+                    '    <div class="text-muted small text-truncate">' +
                          '<span class="font-monospace">' + escapeHtml(filename) + '</span>' +
                          ' · ' + escapeHtml(title) +
                     '    </div>' +
                     '  </div>' +
-                    '  <button type="button" class="btn btn-sm btn-light-primary flex-shrink-0" id="llm_search_change">Change</button>' +
+                    '  <button type="button" class="btn btn-sm btn-outline-primary flex-shrink-0" id="llm_search_change">Change</button>' +
                     '</div>';
                 const changeBtn = document.getElementById("llm_search_change");
                 if (changeBtn) {
@@ -375,8 +378,8 @@
             log("Could not load seed: " + (err.message || err), "error");
             if (results) {
                 results.innerHTML =
-                    '<div class="list-group-item text-danger fs-7">' +
-                    '  <i class="ki-duotone ki-cross-circle fs-4 me-2"><span class="path1"></span><span class="path2"></span></i>' +
+                    '<div class="list-group-item text-danger small">' +
+                    '  ' + icon("x-circle", "me-2") +
                     '  Could not load ' + escapeHtml(filename) + ': ' + escapeHtml(err.message || String(err)) +
                     '</div>';
             }
@@ -385,22 +388,11 @@
 
     // Short green border flash on the seed textarea after a successful load
     // from the hub, so the user's attention lands on the freshly-populated
-    // editor even if they were looking at the search results.
+    // editor even if they were looking at the search results. The animation
+    // (.llm-seed-flash) is in generator.css.
     function flashSeedTextarea() {
         const seed = $("llm_seed");
         if (!seed) return;
-        if (!document.getElementById("llm_seed_flash_style")) {
-            const st = document.createElement("style");
-            st.id = "llm_seed_flash_style";
-            st.textContent =
-                "@keyframes llmSeedFlash {" +
-                "  0%   { box-shadow: 0 0 0 0 rgba(80,205,137,0.6); border-color: #50cd89; }" +
-                "  60%  { box-shadow: 0 0 0 6px rgba(80,205,137,0); border-color: #50cd89; }" +
-                "  100% { box-shadow: 0 0 0 0 rgba(80,205,137,0); }" +
-                "}" +
-                ".llm-seed-flash { animation: llmSeedFlash 900ms ease-out; }";
-            document.head.appendChild(st);
-        }
         seed.classList.remove("llm-seed-flash");
         // Re-add on next frame so the animation restarts on consecutive loads.
         requestAnimationFrame(() => seed.classList.add("llm-seed-flash"));
@@ -480,14 +472,14 @@
             return;
         }
         const r = organicCheckFromText(text);
-        const cls = r.organic ? "badge-light-success" : "badge-light-warning";
+        const cls = r.organic ? "text-bg-success" : "text-bg-warning";
         const label = r.organic ? "organic" : "non-organic";
         const detail = r.organic
             ? r.informative + "/" + r.total + " informative names"
             : (r.reason || "low informative ratio");
         host.innerHTML =
             '<span class="badge ' + cls + ' me-2">' + label + "</span>" +
-            '<span class="text-muted fs-7">' + escapeHtml(detail) + "</span>";
+            '<span class="text-muted small">' + escapeHtml(detail) + "</span>";
     }
 
     // ─── Structural UVL infill (legacy; kept for line-level indentation helpers)
@@ -1185,10 +1177,10 @@
             tr.dataset.modelId = m.id;
 
             const tdName = document.createElement("td");
-            tdName.className = "ps-5";
+            tdName.className = "ps-3";
             tdName.innerHTML =
-                '<div class="fw-semibold text-gray-900">' + escapeHtml(m.name) + "</div>" +
-                '<div class="text-muted fs-8">' + escapeHtml(m.note || "") + "</div>";
+                '<div class="fw-semibold text-dark">' + escapeHtml(m.name) + "</div>" +
+                '<div class="text-muted small">' + escapeHtml(m.note || "") + "</div>";
             tr.appendChild(tdName);
 
             const tdSize = document.createElement("td");
@@ -1200,7 +1192,7 @@
             tr.appendChild(tdStatus);
 
             const tdActions = document.createElement("td");
-            tdActions.className = "text-end pe-5 llm-model-actions";
+            tdActions.className = "text-end pe-3 llm-model-actions";
             tr.appendChild(tdActions);
 
             tbody.appendChild(tr);
@@ -1225,13 +1217,13 @@
         if (statusEl) {
             let badge;
             if (active) {
-                badge = '<span class="badge badge-light-success">Active</span>';
+                badge = '<span class="badge text-bg-success">Active</span>';
             } else if (thisBusy) {
-                badge = '<span class="badge badge-light-primary">Working…</span>';
+                badge = '<span class="badge text-bg-primary">Working…</span>';
             } else if (cached) {
-                badge = '<span class="badge badge-light-info">Cached</span>';
+                badge = '<span class="badge text-bg-info">Cached</span>';
             } else {
-                badge = '<span class="badge badge-light-secondary">Not cached</span>';
+                badge = '<span class="badge text-bg-secondary">Not cached</span>';
             }
             statusEl.innerHTML = badge;
         }
@@ -1241,7 +1233,7 @@
         actionsEl.innerHTML = "";
 
         if (thisBusy) {
-            actionsEl.innerHTML = '<span class="text-muted fs-7">busy…</span>';
+            actionsEl.innerHTML = '<span class="text-muted small">busy…</span>';
             return;
         }
 
@@ -1252,13 +1244,11 @@
         if (!active) {
             const load = document.createElement("button");
             load.type = "button";
-            load.className = "btn btn-sm btn-icon " + (cached ? "btn-light-primary" : "btn-primary");
+            load.className = "btn btn-sm " + (cached ? "btn-outline-primary" : "btn-primary");
             const loadLabel = cached ? "Load" : "Download + load";
             load.title = loadLabel;
             load.setAttribute("aria-label", loadLabel);
-            load.innerHTML = cached
-                ? '<i class="ki-duotone ki-check fs-3"><span class="path1"></span><span class="path2"></span></i>'
-                : '<i class="ki-duotone ki-cloud-download fs-3"><span class="path1"></span><span class="path2"></span></i>';
+            load.innerHTML = icon(cached ? "check" : "download-cloud");
             load.disabled = anyBusy || webGpuReady === false;
             load.addEventListener("click", () => loadModel(id));
             actionsEl.appendChild(load);
@@ -1267,10 +1257,10 @@
         if (cached || active) {
             const del = document.createElement("button");
             del.type = "button";
-            del.className = "btn btn-sm btn-icon btn-light-danger ms-2";
+            del.className = "btn btn-sm btn-outline-danger ms-2";
             del.title = "Delete cached weights";
             del.setAttribute("aria-label", "Delete cached weights");
-            del.innerHTML = '<i class="ki-duotone ki-trash fs-3"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span></i>';
+            del.innerHTML = icon("trash-2");
             del.disabled = anyBusy;
             del.addEventListener("click", () => deleteModel(id));
             actionsEl.appendChild(del);
@@ -1686,23 +1676,23 @@
     function setGenButtonMode(mode) {
         const btn = $("llm_generate_btn");
         if (!btn) return;
-        btn.classList.remove("btn-primary", "btn-light-danger");
+        btn.classList.remove("btn-primary", "btn-outline-danger");
         btn.disabled = false;
         if (mode === "generating") {
-            btn.classList.add("btn-light-danger");
+            btn.classList.add("btn-outline-danger");
             btn.innerHTML =
-                '<i class="ki-duotone ki-cross-square fs-2 me-2"><span class="path1"></span><span class="path2"></span></i>' +
-                "Stop generation";
+                icon("stop-circle", "align-middle me-1") +
+                '<span class="align-middle">Stop generation</span>';
         } else if (mode === "stopping") {
-            btn.classList.add("btn-light-danger");
+            btn.classList.add("btn-outline-danger");
             btn.disabled = true;
             btn.innerHTML =
                 '<span class="spinner-border spinner-border-sm me-2"></span>Stopping…';
         } else {
             btn.classList.add("btn-primary");
             btn.innerHTML =
-                '<i class="ki-duotone ki-rocket fs-2 me-2"><span class="path1"></span><span class="path2"></span></i>' +
-                "Generate variants";
+                icon("zap", "align-middle me-1") +
+                '<span class="align-middle">Generate variants</span>';
         }
     }
 
@@ -2069,15 +2059,15 @@
         const row = document.createElement("div");
         row.className = "d-flex align-items-center justify-content-between py-2 border-bottom";
         const left = document.createElement("div");
-        left.className = "d-flex align-items-center flex-grow-1 min-w-0";
+        left.className = "d-flex align-items-center flex-grow-1 gen-min-w-0";
         const badge = document.createElement("span");
-        badge.className = "badge " + (verdict.ok ? "badge-light-success" : "badge-light-danger") + " me-3";
+        badge.className = "badge " + (verdict.ok ? "text-bg-success" : "text-bg-danger") + " me-3";
         badge.textContent = verdict.ok ? "valid" : "invalid";
         const name = document.createElement("span");
         name.className = "fw-semibold text-truncate me-3";
         name.textContent = filename;
         const meta = document.createElement("span");
-        meta.className = "text-muted fs-7 me-3";
+        meta.className = "text-muted small me-3";
         meta.textContent = verdict.ok
             ? verdict.features + "f / " + verdict.constraints + "c"
             : (verdict.error || "").split("\n")[0].slice(0, 80);
@@ -2089,7 +2079,7 @@
         if (verdict.ok && verdict.organic) {
             const org = verdict.organic;
             const orgBadge = document.createElement("span");
-            orgBadge.className = "badge " + (org.organic ? "badge-light-primary" : "badge-light-warning");
+            orgBadge.className = "badge " + (org.organic ? "text-bg-primary" : "text-bg-warning");
             orgBadge.title = org.organic
                 ? org.informative + "/" + org.total + " informative names"
                 : (org.reason || "non-organic vocabulary");
@@ -2104,10 +2094,10 @@
         // title + aria-label for hover and screen readers.
         const viewBtn = document.createElement("button");
         viewBtn.type = "button";
-        viewBtn.className = "btn btn-sm btn-icon btn-light-primary";
+        viewBtn.className = "btn btn-sm btn-outline-primary";
         viewBtn.title = "View UVL";
         viewBtn.setAttribute("aria-label", "View UVL");
-        viewBtn.innerHTML = '<i class="ki-duotone ki-eye fs-3"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>';
+        viewBtn.innerHTML = icon("eye");
         viewBtn.addEventListener("click", () => showUvlModal(filename, content));
         actions.appendChild(viewBtn);
 
@@ -2118,22 +2108,22 @@
         // the page's "nothing leaves your machine" promise intact.
         if (verdict.ok) {
             const ideBtn = document.createElement("a");
-            ideBtn.className = "btn btn-sm btn-icon btn-light-info";
+            ideBtn.className = "btn btn-sm btn-outline-info";
             ideBtn.target = "_blank";
             ideBtn.rel = "noopener";
             ideBtn.href = flamapyIdeUrlForContent(content);
             ideBtn.title = "Open in flamapy IDE (ide.flamapy.org)";
             ideBtn.setAttribute("aria-label", "Open in flamapy IDE");
-            ideBtn.innerHTML = '<i class="ki-duotone ki-rocket fs-3"><span class="path1"></span><span class="path2"></span></i>';
+            ideBtn.innerHTML = icon("external-link");
             actions.appendChild(ideBtn);
         }
 
         const dlBtn = document.createElement("button");
         dlBtn.type = "button";
-        dlBtn.className = "btn btn-sm btn-icon btn-light-success";
+        dlBtn.className = "btn btn-sm btn-outline-success";
         dlBtn.title = "Download UVL";
         dlBtn.setAttribute("aria-label", "Download UVL");
-        dlBtn.innerHTML = '<i class="ki-duotone ki-download fs-3"><span class="path1"></span><span class="path2"></span></i>';
+        dlBtn.innerHTML = icon("download");
         dlBtn.addEventListener("click", () => downloadSingleVariant(filename, content));
         actions.appendChild(dlBtn);
 
@@ -2171,8 +2161,8 @@
                 '  <div class="modal-content">' +
                 '    <div class="modal-header">' +
                 '      <h5 class="modal-title font-monospace me-auto" id="llm_uvl_modal_title">UVL</h5>' +
-                '      <button type="button" class="btn btn-sm btn-light-primary me-2" id="llm_uvl_modal_copy">' +
-                '        <i class="ki-duotone ki-copy fs-5 me-1"><span class="path1"></span><span class="path2"></span></i>Copy' +
+                '      <button type="button" class="btn btn-sm btn-outline-primary me-2" id="llm_uvl_modal_copy">' +
+                '        ' + icon("copy", "me-1") + "Copy" +
                 '      </button>' +
                 '      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' +
                 "    </div>" +
@@ -2207,7 +2197,7 @@
             // to a plain <pre> so View still works.
             host.innerHTML = "";
             const pre = document.createElement("pre");
-            pre.className = "fs-7 bg-light-secondary rounded p-4 m-0";
+            pre.className = "small bg-light rounded p-3 m-0";
             pre.style.cssText = "max-height: 60vh; overflow: auto; tab-size: 2; -moz-tab-size: 2; white-space: pre;";
             pre.textContent = content;
             host.appendChild(pre);

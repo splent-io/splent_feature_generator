@@ -4,14 +4,14 @@
 {% block title %}Generate random feature models{% endblock %}
 
 {% block wizard_content %}
-<div class="notice d-flex bg-light-primary rounded border-primary border border-dashed p-5 mb-8">
-    <i class="ki-duotone ki-information fs-2x text-primary me-4 mt-1"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
-    <div class="fs-7 text-gray-700 fw-semibold">
+<div class="alert alert-primary d-flex align-items-start mb-4">
+    <i class="gen-alert-icon" data-feather="info"></i>
+    <div class="small fw-semibold">
         This first step is just the basics of the batch — how many models to produce, a seed for reproducibility, and a name prefix for the output files. Advanced options (language levels, tree shape, constraints, attributes, ensure-satisfiable, filename suffixes) come in later steps.
     </div>
 </div>
 
-<div class="row g-8">
+<div class="row g-4">
     <div class="col-xl-8">
 
         {{ number_field('num_models_val', 'Number of models',
@@ -22,7 +22,7 @@
             'Random seed used to make runs reproducible. Same seed + same parameters = same models.',
             values, errors, default=42, min=1) }}
 
-        <div class="mb-7">
+        <div class="mb-4">
             <label for="name_prefix" class="form-label d-flex align-items-center">
                 Name prefix
                 {{ info("Prefix used when naming the generated UVL files (e.g. 'fm' produces fm0.uvl, fm1.uvl…).") }}
@@ -30,11 +30,11 @@
             <input type="text" id="name_prefix" name="name_prefix"
                    placeholder="fm"
                    value="{{ values.get('name_prefix', '') }}"
-                   class="form-control form-control-solid">
+                   class="form-control">
         </div>
 
         {% if errors.get('global') %}
-            <div class="alert alert-danger mt-7">{{ errors['global'] }}</div>
+            <div class="alert alert-danger mt-4">{{ errors['global'] }}</div>
         {% endif %}
 
     </div>

@@ -2,54 +2,25 @@
 
 {% block title %}Generate random feature models{% endblock %}
 
+{% block head %}
+{# noUiSlider's own rules, from the copy the bundle imports (assets/vendor),
+   and the generator's (the stepper, the sliders, the result list). #}
+<link rel="stylesheet" href="{{ url_for('generator.assets', subfolder='vendor', filename='nouislider-15.8.1.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('generator.assets', subfolder='css', filename='generator.css') }}">
+{% endblock %}
+
 {% block breadcrumb %}
-<ol class="breadcrumb text-muted fs-6 fw-semibold">
-    <li class="breadcrumb-item"><a href="/" class="">Home</a></li>
-    <li class="breadcrumb-item text-muted">Generate random models</li>
-</ol>
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Generate random models</li>
+    </ol>
+</nav>
 {% endblock %}
 
 {% from "generator/_macros.html" import summary_panel %}
 
 {% block content %}
-
-{# noUiSlider's own rules, from the copy the bundle imports (assets/vendor). #}
-<link rel="stylesheet" href="{{ url_for('generator.assets', subfolder='vendor', filename='nouislider-15.8.1.min.css') }}">
-<style>
-  .rel-swatch {
-      display: inline-block;
-      width: 14px;
-      height: 14px;
-      border-radius: 3px;
-      flex-shrink: 0;
-  }
-  .rel-slider.noUi-target.noUi-horizontal {
-      height: 18px !important;
-      border: none !important;
-      box-shadow: none !important;
-      border-radius: 9px !important;
-      padding: 0 !important;
-  }
-  .rel-slider.noUi-target .noUi-base,
-  .rel-slider.noUi-target .noUi-connects {
-      height: 100% !important;
-      border-radius: 9px !important;
-  }
-  .rel-slider.noUi-horizontal .noUi-handle {
-      width: 22px !important;
-      height: 22px !important;
-      border-radius: 50% !important;
-      border: 2px solid #fff !important;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.25) !important;
-      background: #3f4254 !important;
-      cursor: ew-resize !important;
-      top: -3px !important;
-      right: -11px !important;
-  }
-  .rel-slider .noUi-handle::before,
-  .rel-slider .noUi-handle::after { display: none !important; }
-</style>
-
 
 {% set steps = [
     ('Batch', 'Models, seed, name'),
@@ -60,68 +31,59 @@
     ('Output', 'Final options & download')
 ] %}
 
-<div class="stepper stepper-pills stepper-column d-flex flex-column flex-xl-row flex-row-fluid gap-10" id="stepper_generator">
+{#- The whole wizard, the subtree wizard-spa.js swaps on every step. The
+    steps are drawn here, by the server, from current_step: a step done
+    shows a check, the current one is filled, the rest wait. -#}
+<div class="gen-wizard" id="stepper_generator">
 
-    <!--begin::Aside-->
-    <div class="card d-flex justify-content-center justify-content-xl-start flex-row-auto w-100 w-xl-300px w-xxl-400px">
-        <div class="card-body px-6 px-lg-10 px-xxl-15 py-20">
-            <div class="stepper-nav">
+    <div class="card gen-wizard-aside">
+        <div class="card-body p-4">
+            <ol class="gen-stepper">
                 {% for step in steps %}
                     {% set i = loop.index %}
                     {% set state = 'current' if i == current_step else ('completed' if i < current_step else 'pending') %}
-                    <div class="stepper-item {{ state }}" data-kt-stepper-element="nav">
-                        <div class="stepper-wrapper">
-                            <div class="stepper-icon w-40px h-40px">
-                                <i class="ki-duotone ki-check fs-2 stepper-check"></i>
-                                <span class="stepper-number">{{ i }}</span>
-                            </div>
-                            <div class="stepper-label">
-                                <h3 class="stepper-title">{{ step[0] }}</h3>
-                                <div class="stepper-desc fw-semibold">{{ step[1] }}</div>
-                            </div>
-                        </div>
-                        {% if not loop.last %}
-                            <div class="stepper-line h-40px"></div>
-                        {% endif %}
-                    </div>
+                    <li class="gen-stepper-item is-{{ state }}"{% if state == 'current' %} aria-current="step"{% endif %}>
+                        <span class="gen-stepper-icon" aria-hidden="true">
+                            {%- if state == 'completed' %}<i data-feather="check"></i>{% else %}{{ i }}{% endif -%}
+                        </span>
+                        <span class="gen-stepper-label">
+                            <span class="visually-hidden">Step {{ i }}{% if state == 'completed' %}, done{% endif %}:</span>
+                            <span class="gen-stepper-title">{{ step[0] }}</span>
+                            <span class="gen-stepper-desc">{{ step[1] }}</span>
+                        </span>
+                    </li>
                 {% endfor %}
-            </div>
+            </ol>
 
             <div id="wizard_summary">
                 {{ summary_panel(session.get('params', {})) }}
             </div>
         </div>
     </div>
-    <!--end::Aside-->
 
-    <!--begin::Content-->
-    <div class="card d-flex flex-row-fluid flex-center">
-        <div class="card-body py-10 w-100 mw-xl-900px px-9">
+    <div class="card gen-wizard-main">
+        <div class="card-body p-4">
 
             <form method="POST" action="{{ url_for('generator.step' ~ current_step) }}" novalidate>
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" id="nav_action" name="nav" value="next">
 
-                <div class="current" data-kt-stepper-element="content">
-                    <div class="w-100">
-                        <div class="pb-8 pb-lg-10">
-                            <h2 class="fw-bold text-gray-900">{{ steps[current_step - 1][0] }}</h2>
-                            <div class="text-gray-600 fw-semibold fs-6">{{ steps[current_step - 1][1] }}</div>
-                        </div>
-
-                        {% block wizard_content %}{% endblock %}
-                    </div>
+                <div class="pb-4">
+                    <h2 class="fw-bold text-dark mb-1">{{ steps[current_step - 1][0] }}</h2>
+                    <div class="text-muted fw-semibold fs-6">{{ steps[current_step - 1][1] }}</div>
                 </div>
 
-                <div class="d-flex flex-stack pt-10">
-                    <div class="mr-2">
+                {% block wizard_content %}{% endblock %}
+
+                <div class="d-flex justify-content-between align-items-center pt-4">
+                    <div>
                         {% if current_step > 1 %}
                         <button type="submit"
                                 name="nav"
                                 value="prev"
-                                class="btn btn-lg btn-light-primary me-3">
-                            <i class="ki-duotone ki-arrow-left fs-3 me-1"><span class="path1"></span><span class="path2"></span></i>
-                            Previous
+                                class="btn btn-lg btn-outline-primary">
+                            <i class="align-middle" data-feather="arrow-left"></i>
+                            <span class="align-middle">Previous</span>
                         </button>
                         {% endif %}
                     </div>
@@ -131,8 +93,8 @@
                                 name="nav"
                                 value="next"
                                 class="btn btn-lg btn-primary">
-                            Next
-                            <i class="ki-duotone ki-arrow-right fs-3 ms-1"><span class="path1"></span><span class="path2"></span></i>
+                            <span class="align-middle">Next</span>
+                            <i class="align-middle" data-feather="arrow-right"></i>
                         </button>
                         {% endif %}
                     </div>
@@ -141,14 +103,13 @@
 
         </div>
     </div>
-    <!--end::Content-->
 
 </div>
 
 {% endblock %}
 
 {% block scripts %}
-<!-- Tooltips, which the generator starts itself (see ui.js). -->
+<!-- Icons and tooltips, which the generator draws and starts itself (see ui.js). -->
 <script src="{{ url_for('generator.assets', subfolder='js', filename='ui.js') }}"></script>
 <!-- Wizard helpers (auto-clamp + probability groups). -->
 <script src="{{ url_for('generator.assets', subfolder='js', filename='wizard.js') }}"></script>

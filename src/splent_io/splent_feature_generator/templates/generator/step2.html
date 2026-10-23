@@ -8,25 +8,25 @@
     <div class="alert alert-danger">{{ errors['global'] }}</div>
 {% endif %}
 
-<div class="notice d-flex bg-light-primary rounded border-primary border border-dashed p-5 mb-8">
-    <i class="ki-duotone ki-abstract-26 fs-2x text-primary me-4 mt-1"><span class="path1"></span><span class="path2"></span></i>
-    <div class="fs-7 text-gray-700 fw-semibold">
+<div class="alert alert-primary d-flex align-items-start mb-4">
+    <i class="gen-alert-icon" data-feather="layers"></i>
+    <div class="small fw-semibold">
         Pick the UVL levels your models need. <strong>Boolean</strong> is always on — it's the base. <strong>Arithmetic</strong> unlocks numeric attributes, arithmetic constraints, feature cardinality and aggregates. <strong>Type</strong> unlocks typed attributes and string constraints. The later steps only show sections that apply to the levels you pick here.
     </div>
 </div>
 
-<div class="row g-8">
+<div class="row g-4">
     <div class="col-xl-12">
 
         {{ section('Language levels',
             'Scope of expressivity. Minor levels depend on their major — turning a minor on automatically requires its major.') }}
 
-        <div class="card card-bordered mb-5">
+        <div class="card border mb-3">
             <div class="card-body">
-                <div class="row g-6">
+                <div class="row g-4">
                     <div class="col-md-6">
-                        <div class="text-uppercase fw-bold fs-8 text-gray-600 mb-4">Major levels</div>
-                        <div class="d-flex flex-column gap-4">
+                        <div class="text-uppercase fw-bold small text-muted mb-3">Major levels</div>
+                        <div class="d-flex flex-column gap-3">
                             {{ check_field('boolean_level', 'Boolean',
                                 'Always active. Core UVL level for Boolean features and relations.',
                                 values, default=True, disabled=True, hidden_fallback=True) }}
@@ -39,8 +39,8 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="text-uppercase fw-bold fs-8 text-gray-600 mb-4">Minor levels</div>
-                        <div class="d-flex flex-column gap-4">
+                        <div class="text-uppercase fw-bold small text-muted mb-3">Minor levels</div>
+                        <div class="d-flex flex-column gap-3">
                             {{ check_field('group_cardinality', 'Group cardinality',
                                 'Allows groups with arbitrary cardinality bounds (not just or/alt).',
                                 values) }}
@@ -59,8 +59,8 @@
             </div>
         </div>
 
-        <div class="text-gray-600 fs-7 mt-3">
-            <i class="ki-duotone ki-information-5 fs-5 me-1"></i>
+        <div class="text-muted small mt-3">
+            <i class="gen-icon-sm align-text-bottom me-1" data-feather="info"></i>
             You can always come back and change these — the wizard shows only the sections that apply.
         </div>
 

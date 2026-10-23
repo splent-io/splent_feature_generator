@@ -23,9 +23,10 @@
             old.replaceWith(replacement);
         });
 
-        // Start the tooltips of the new content (the info marks beside each
-        // field); ui.js says why the page has to.
+        // Draw the icons of the new content and start its tooltips (the info
+        // marks beside each field); ui.js says why the page has to.
         if (window.generatorUi) {
+            window.generatorUi.drawIcons();
             window.generatorUi.startTooltips(root);
         }
 

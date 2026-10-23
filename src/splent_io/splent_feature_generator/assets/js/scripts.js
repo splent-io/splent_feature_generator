@@ -46,18 +46,18 @@ function ensureModal() {
     modalEl.innerHTML = `
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="modal-body text-center py-12 px-10">
-                    <div id="genRuntimeIcon" class="mb-6">
+                <div class="modal-body text-center py-5 px-4">
+                    <div id="genRuntimeIcon" class="mb-4">
                         <div class="spinner-border text-primary" role="status" style="width: 3.5rem; height: 3.5rem;">
                             <span class="visually-hidden">Loading…</span>
                         </div>
                     </div>
-                    <h3 id="genRuntimeTitle" class="fw-bold text-gray-900 mb-2">Preparing generator</h3>
-                    <div id="genRuntimeMsg" class="text-gray-600 fw-semibold fs-6 mb-6">Warming up the Python runtime…</div>
-                    <div class="progress h-8px rounded-pill">
+                    <h3 id="genRuntimeTitle" class="fw-bold text-dark mb-2">Preparing generator</h3>
+                    <div id="genRuntimeMsg" class="text-muted fw-semibold fs-6 mb-4">Warming up the Python runtime…</div>
+                    <div class="progress gen-progress rounded-pill">
                         <div id="genRuntimeBar" class="progress-bar bg-primary rounded-pill" role="progressbar" style="width: 0%;"></div>
                     </div>
-                    <div id="genRuntimeSubtle" class="text-gray-500 fs-7 fw-semibold mt-4">&nbsp;</div>
+                    <div id="genRuntimeSubtle" class="text-muted small fw-semibold mt-3">&nbsp;</div>
                 </div>
             </div>
         </div>
@@ -91,6 +91,12 @@ function createModalInstance(el) {
     };
 }
 
+// The page's ui.js draws feather icons as SVG (see there). The bundle may
+// boot on a page without it, and then the dialog shows its text alone.
+function featherIcon(name) {
+    return window.generatorUi ? window.generatorUi.icon(name) : "";
+}
+
 function setModal({ title, msg, subtle, percent, state }) {
     ensureModal();
     if (title !== undefined) modalEl.querySelector("#genRuntimeTitle").innerText = title;
@@ -107,19 +113,11 @@ function setModal({ title, msg, subtle, percent, state }) {
         if (state === "success") {
             bar.classList.add("bg-success");
             icon.innerHTML = `
-                <div class="symbol symbol-70px">
-                    <span class="symbol-label bg-light-success">
-                        <i class="ki-duotone ki-check-circle fs-3x text-success"><span class="path1"></span><span class="path2"></span></i>
-                    </span>
-                </div>`;
+                <span class="gen-icon-tile gen-icon-tile-lg gen-icon-tile-success">${featherIcon("check-circle")}</span>`;
         } else if (state === "error") {
             bar.classList.add("bg-danger");
             icon.innerHTML = `
-                <div class="symbol symbol-70px">
-                    <span class="symbol-label bg-light-danger">
-                        <i class="ki-duotone ki-cross-circle fs-3x text-danger"><span class="path1"></span><span class="path2"></span></i>
-                    </span>
-                </div>`;
+                <span class="gen-icon-tile gen-icon-tile-lg gen-icon-tile-danger">${featherIcon("x-circle")}</span>`;
         } else {
             bar.classList.add("bg-primary");
             icon.innerHTML = `

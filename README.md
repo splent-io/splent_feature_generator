@@ -18,6 +18,14 @@ The pages (the landing, the six steps of the random generator and the LLM
 generator) extend `shell('app')`, so a product that points the application
 shell at another layout (`SPLENT_SHELL_APP`) moves them with it.
 
+They are written in Bootstrap 5.2 and draw their icons with feather, and
+take both from the shell: its stylesheet, `window.bootstrap` and
+`window.feather`, as AdminKit brings them. The generator starts its own
+tooltips and draws the icons of each step the wizard swaps in. What
+Bootstrap has no class for (the list of steps, the sliders, the result
+list, the UVL preview) is in `assets/css/generator.css`, which the pages
+link themselves.
+
 ## Menus
 
 generator registers one entry in the framework's menu registry.

@@ -78,9 +78,9 @@
     function paintBadge(badge, sum) {
         if (!badge) return;
         badge.innerText = sum.toFixed(4);
-        badge.classList.remove("badge-light-success", "badge-light-danger");
+        badge.classList.remove("text-bg-success", "text-bg-danger");
         badge.classList.add(
-            Math.abs(sum - 1.0) < 0.001 ? "badge-light-success" : "badge-light-danger"
+            Math.abs(sum - 1.0) < 0.001 ? "text-bg-success" : "text-bg-danger"
         );
     }
 
