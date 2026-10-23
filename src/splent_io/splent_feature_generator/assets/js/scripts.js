@@ -19,7 +19,7 @@ const WHEELS = [
     "flamapy_sat-2.5.0-py3-none-any.whl",
     "flamapy-2.5.0-py3-none-any.whl",
     "flask-3.1.0-py3-none-any.whl",
-    "fm_generator-0.0.1-py3-none-any.whl",
+    "fm_generator-0.0.2-py3-none-any.whl",
     "graphviz-0.20-py3-none-any.whl",
     "itsdangerous-2.2.0-py3-none-any.whl",
     "networkx-3.4.2-py3-none-any.whl",

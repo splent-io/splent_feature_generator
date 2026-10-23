@@ -4,15 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fm_generator"
-version = "0.0.1"
+version = "0.0.2"
 description = "Random UVL feature-model generator, kept in-tree by splent_feature_generator, which runs it in the browser through Pyodide."
 requires-python = ">=3.12"
-license = "LGPL-3.0-or-later"
-license-files = ["COPYING", "COPYING.LESSER"]
-authors = [
-    { name = "DiversoLab", email = "diversolab@us.es" },
-    { name = "Universidad de Sevilla" },
-]
+# It imports flamapy, which declares GPL-3.0-or-later. vendor/README.md
+# explains the choice, and why no copyright holder is named yet.
+license = "GPL-3.0-or-later"
+license-files = ["COPYING"]
 # The browser installs every wheel with deps=False (assets/js/scripts.js),
 # so this is metadata there and fetches nothing: flamapy 2.5.0 comes from
 # the wheels served next to this one. vendor/README.md explains why.

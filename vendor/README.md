@@ -1,34 +1,47 @@
 # fm_generator (vendored)
 
-DiversoLab's random UVL feature-model generator, kept in-tree. The feature
-never imports it at runtime: the browser installs
-`assets/js/fm_generator-0.0.1-py3-none-any.whl` into Pyodide and runs it
-there. This source is what that wheel is built from, and what the engine
-and contract tests exercise.
+uvlhub's random UVL feature-model generator, kept in-tree. It came into
+uvlhub with the random wizard (monolith commit 1da2fce) and was rewritten
+there (7a58a6f). The feature never imports it at runtime: the browser
+installs `assets/js/fm_generator-<version>-py3-none-any.whl` into Pyodide
+and runs it there. This source is what that wheel is built from, and what
+the engine and contract tests exercise.
 
 The tests need nothing installed for it: `tests/conftest.py` puts this
 directory first on the path whenever they run from a checkout, so
 `splent feature:test generator` and the release gate run them. Only an
 installed feature, which has no `vendor/`, skips them.
 
-After changing the source, rebuild the wheel the browser loads:
+## Rebuilding the wheel
+
+A change to the source, or to anything the wheel carries (its metadata,
+its license), needs a new version in `pyproject.toml`, so that one file
+name always names one build. 0.0.1 is the build uvlhub 2.12.1 serves;
+0.0.2 is the first one built here. With the version bumped, from the
+feature root:
 
 ```bash
+git rm src/splent_io/splent_feature_generator/assets/js/fm_generator-*.whl
 pip wheel ./vendor --no-deps -w src/splent_io/splent_feature_generator/assets/js
 ```
 
-The wheel's file name carries the version in `pyproject.toml`, and
-`assets/js/scripts.js` lists that file name in `WHEELS`, so a new version
-means updating that list and recompiling the bundle.
+Then put the new file name in `WHEELS` in `assets/js/scripts.js` and
+recompile the bundle. `tests/unit/test_vendor_wheel.py` fails until the
+wheel, its name in `WHEELS` and the source agree.
 
 ## License
 
-Copyright (C) DiversoLab, Universidad de Sevilla.
+fm_generator is free software under the GNU General Public License,
+version 3 or (at your option) any later version (`GPL-3.0-or-later`).
+`COPYING` holds the text, and the wheel carries it in its
+`.dist-info/licenses`.
 
-fm_generator is free software, licensed like the feature under the GNU
-Lesser General Public License, version 3 or (at your option) any later
-version (`LGPL-3.0-or-later`). `COPYING` and `COPYING.LESSER` hold the
-texts, and the wheel carries both in its `.dist-info/licenses`.
+It is under the GPL, not the LGPL the feature declares, because it cannot
+run without flamapy, whose wheels declare GPL-3.0-or-later (they ship the
+LGPL-3.0 text, an inconsistency of flamapy 2.5.0 itself), and because it
+belongs to the UVL layer, which the licensing proposal for uvlhub 3.0
+places under GPL-3.0-or-later. That proposal is not settled yet, and
+neither is who holds the copyright, so no holder is named here.
 
 ## Dependencies
 
