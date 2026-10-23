@@ -63,8 +63,32 @@ function ensureModal() {
         </div>
     `;
     document.body.appendChild(modalEl);
-    modalInstance = new window.bootstrap.Modal(modalEl, { backdrop: "static", keyboard: false });
+    modalInstance = createModalInstance(modalEl);
     return modalEl;
+}
+
+// The shell is expected to provide Bootstrap's Modal as window.bootstrap.
+// When it does not (a shell without the global, a bundle that failed to
+// load), the dialog is shown and hidden by hand instead. It only reports
+// progress, so a missing global must not stop the runtime from booting.
+function createModalInstance(el) {
+    const Modal = window.bootstrap && window.bootstrap.Modal;
+    if (Modal) return new Modal(el, { backdrop: "static", keyboard: false });
+    console.warn("window.bootstrap.Modal is missing; showing the generator status without it.");
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    return {
+        show() {
+            el.style.display = "block";
+            el.classList.add("show");
+            el.removeAttribute("aria-hidden");
+        },
+        hide() {
+            el.classList.remove("show");
+            el.style.display = "none";
+            el.setAttribute("aria-hidden", "true");
+        },
+    };
 }
 
 function setModal({ title, msg, subtle, percent, state }) {
