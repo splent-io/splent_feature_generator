@@ -1,0 +1,770 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:3a320c0c-e582-4e42-901f-14de9d684771",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-10-25T19:10:12+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "splent_cli",
+          "version": "1.48.2"
+        }
+      ]
+    },
+    "component": {
+      "type": "library",
+      "bom-ref": "pkg:pypi/splent_feature_generator@0.3.0",
+      "name": "splent_feature_generator",
+      "version": "0.3.0",
+      "purl": "pkg:pypi/splent_feature_generator@0.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40mlc-ai/web-llm@0.2.86",
+      "name": "@mlc-ai/web-llm",
+      "version": "0.2.86",
+      "purl": "pkg:npm/%40mlc-ai/web-llm@0.2.86",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "feature"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/codemirror@5.65.16",
+      "name": "codemirror",
+      "version": "5.65.16",
+      "purl": "pkg:npm/codemirror@5.65.16",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "feature"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/file-saver@2.0.5",
+      "name": "file-saver",
+      "version": "2.0.5",
+      "purl": "pkg:npm/file-saver@2.0.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "feature"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/jszip@3.10.1",
+      "name": "jszip",
+      "version": "3.10.1",
+      "purl": "pkg:npm/jszip@3.10.1",
+      "licenses": [
+        {
+          "expression": "(MIT OR GPL-3.0-or-later)"
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "feature"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/nouislider@15.8.1",
+      "name": "nouislider",
+      "version": "15.8.1",
+      "purl": "pkg:npm/nouislider@15.8.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "feature"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/pyodide@0.27.7",
+      "name": "pyodide",
+      "version": "0.27.7",
+      "purl": "pkg:npm/pyodide@0.27.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "feature"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/webpack@5.112.2",
+      "name": "webpack",
+      "version": "5.112.2",
+      "purl": "pkg:npm/webpack@5.112.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "toolchain"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:afmparser@1.0.3",
+      "name": "afmparser",
+      "version": "1.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f5cc98f7e8c66525aaee3cad172af14067ae2e91c0291c6c86d265272b9ed4b8"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:antlr4-python3-runtime@4.13.1",
+      "name": "antlr4-python3-runtime",
+      "version": "4.13.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "78ec57aad12c97ac039ca27403ad61cb98aaec8a3f9bb8144f889aa0fa28b943"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:astutils@0.0.6",
+      "name": "astutils",
+      "version": "0.0.6",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ed2faf6728ea823e9ebfef45f4b09dc4665b27889013921fb574db22a545d37e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:blinker@1.9.0",
+      "name": "blinker",
+      "version": "1.9.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:dd@0.5.7",
+      "name": "dd",
+      "version": "0.5.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ceb2b53c009b1a107617fe700db0f4d41bb9fa24380932669e5631b0e1806aa3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:flamapy-bdd@2.5.0",
+      "name": "flamapy-bdd",
+      "version": "2.5.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "17be1fb726c799f448fea74124aeda2d6cfb0a7988ea1d56a5ba6555a031393e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:flamapy-fm@2.5.0",
+      "name": "flamapy-fm",
+      "version": "2.5.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "58d8a2031e8399620b19d0c0d2a0b124624912feed6127146771d81f479aabe4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:flamapy-fw@2.5.0",
+      "name": "flamapy-fw",
+      "version": "2.5.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "367768ea83594ade32f3c31fdd4526bc5dbae354ea71614e231548bb75550e8a"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:flamapy-sat@2.5.0",
+      "name": "flamapy-sat",
+      "version": "2.5.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "895175d13cf3d86efcb5193e5f9b19253974852cd6050040a4f9b3f45b6dda67"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:flamapy@2.5.0",
+      "name": "flamapy",
+      "version": "2.5.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2450a95a721d83f1ead5cec1f45c6d5b06651b5968e09a488f9692be0f1af522"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:flask@3.1.0",
+      "name": "flask",
+      "version": "3.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d667207822eb83f1c4b50949b1623c8fc8d51f2341d65f72e1a1815397551136"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:fm_generator@0.0.3",
+      "name": "fm_generator",
+      "version": "0.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3e41a0218241b903cdeea80c9b85db71c12a2ad88125cfcab4f550c1d5e42936"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:graphviz@0.20",
+      "name": "graphviz",
+      "version": "0.20",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "62c5f48bcc534a45b4588c548ff75e419c1f1f3a33d31a91796ae80a7f581e4a"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:itsdangerous@2.2.0",
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:networkx@3.4.2",
+      "name": "networkx",
+      "version": "3.4.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:ply@3.11",
+      "name": "ply",
+      "version": "3.11",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "096f9b8350b65ebd2fd1346b12452efe5b9607f7482813ffca50c22722a807ce"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:pydot@4.0.0",
+      "name": "pydot",
+      "version": "4.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cf86e13a6cfe2a96758a9702537f77e0ac1368db8ef277b4d3b34473ea425c97"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:python-sat@1.8.dev17",
+      "name": "python-sat",
+      "version": "1.8.dev17",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "32594022aef9c142209a28527351575f091c0d0e573bda3c296461e2699f40c0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:setuptools@80.9.0",
+      "name": "setuptools",
+      "version": "80.9.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:six@1.17.0",
+      "name": "six",
+      "version": "1.17.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:uvlparser@2.5.0",
+      "name": "uvlparser",
+      "version": "2.5.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "783391510eb9379a5a7d4a8c1d1df2f0f90060e1c2480819855966667d93c502"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:werkzeug@3.1.3",
+      "name": "werkzeug",
+      "version": "3.1.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "54b78bf3716d19a65be4fceccc0d1d7b89e608834989dfae50ea87564639213e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:micropip@0.9.0",
+      "name": "micropip",
+      "version": "0.9.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "034f22763607744f982d2911170c50b496a38b8ba0535e5a09618475b1d7b051"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "vendored:packaging@24.2",
+      "name": "packaging",
+      "version": "24.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "splent:origin",
+          "value": "vendored"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fbf6a5ace596eb8e28fe0089ecfc0bca2eb3930563e9ca06acb98ea5302b99f7"
+        }
+      ]
+    }
+  ]
+}

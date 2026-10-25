@@ -1,0 +1,327 @@
+{
+  "schema": 1,
+  "feature": "splent_feature_generator",
+  "mode": "production",
+  "entries": {
+    "generator": {
+      "type": "module",
+      "js": [
+        "generator.bundle.js"
+      ],
+      "css": [
+        "generator.css"
+      ]
+    },
+    "ui": {
+      "type": "module",
+      "js": [
+        "ui.bundle.js"
+      ],
+      "css": []
+    },
+    "wizard": {
+      "type": "module",
+      "js": [
+        "wizard.bundle.js"
+      ],
+      "css": []
+    },
+    "wizard_spa": {
+      "type": "module",
+      "js": [
+        "wizard_spa.bundle.js"
+      ],
+      "css": []
+    },
+    "uvl_editor": {
+      "type": "module",
+      "js": [
+        "uvl_editor.bundle.js"
+      ],
+      "css": [
+        "uvl_editor.css"
+      ]
+    },
+    "llm_page": {
+      "type": "module",
+      "js": [
+        "llm_page.bundle.js"
+      ],
+      "css": []
+    }
+  },
+  "files": {
+    "generator.bundle.js": {
+      "size": 138503,
+      "sha256": "8fb79c359d3fa9109b0f2526e7fe5e2ba3dc3938b9446753020ee3e35574abac",
+      "sha384": "rWORkqnSTHZhlzH/NHDFZ2ta0b2V5zT2HaxFztMitV/0GiL8QZomrVj1bIbMHVuU"
+    },
+    "generator.bundle.js.LICENSE.txt": {
+      "size": 383,
+      "sha256": "73fae11242ef45ac94fd11e6ec88513f6a6fcee06c8bc319f3e163a0c7f29aa3",
+      "sha384": "4R8Ptr+azJbNE3ON4bmgAzsy0qMxXuHnuA3tfxUK2qN9Ubl9XxBxdUB8OXsaf0sm"
+    },
+    "generator.css": {
+      "size": 5717,
+      "sha256": "b1f9a964be2061791229f6c53e2e173fcdbac69793e33a52ec773fbeb368fb69",
+      "sha384": "0JhInHzfjZFyBYyZ1PWnlKc9iCQbdS/ysGlTsmUt/4utp1wwjf1gSoiDn/WxmPAF"
+    },
+    "llm_page.bundle.js": {
+      "size": 40712,
+      "sha256": "956644734118837c8ab402166c54afd0b2e4a14f6c721a167653d43e0be93799",
+      "sha384": "A97u1ufkcAAIy8jDM8zyZKxaE6SrRJGI+Ajl6BJKQQIgoB0L0iBadwF+wFUgzJkg"
+    },
+    "llm_worker.610a8aafcf20bf61bcc8.js": {
+      "size": 6158498,
+      "sha256": "aaed4392f6a8335131ffbacdfe9fab52661ab337c28002ac7fb35c205798396e",
+      "sha384": "XQTdk6Wbulm6V1SOARPlEi1upy9gzwA5ZXIgU98XZakMthWXFOr/LThJD1wCaVH1"
+    },
+    "pyodide/afmparser-1.0.3-py3-none-any.whl": {
+      "size": 30240,
+      "sha256": "f5cc98f7e8c66525aaee3cad172af14067ae2e91c0291c6c86d265272b9ed4b8",
+      "sha384": "VF+MjbV4i2POn+0Wl9iQT6FQvss57Urg0+KkMw8uwfMbLnKrrSsv8Am6Q2DgJx/Y"
+    },
+    "pyodide/antlr4_python3_runtime-4.13.1-py3-none-any.whl": {
+      "size": 144460,
+      "sha256": "78ec57aad12c97ac039ca27403ad61cb98aaec8a3f9bb8144f889aa0fa28b943",
+      "sha384": "vUEMAoZj21eEq/f2WAsZ5Y58UDJWtap1SMilYaux/p9sWLY60hUDY5jxA9YGaPfc"
+    },
+    "pyodide/astutils-0.0.6-py3-none-any.whl": {
+      "size": 6551,
+      "sha256": "ed2faf6728ea823e9ebfef45f4b09dc4665b27889013921fb574db22a545d37e",
+      "sha384": "M83AZMdb294DqtN/YB2oAZAKAeEtoqROZ1ubatOcFbDh0BG421sdhXgty7gHAnMH"
+    },
+    "pyodide/blinker-1.9.0-py3-none-any.whl": {
+      "size": 8458,
+      "sha256": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc",
+      "sha384": "Kna5PyAXlcVfC74Yn7Q8Lis3P1nIPHIK+UiljC2YWTnSPr1mA9IXFVzLsHyTt4Ad"
+    },
+    "pyodide/dd-0.5.7-py3-none-any.whl": {
+      "size": 678730,
+      "sha256": "ceb2b53c009b1a107617fe700db0f4d41bb9fa24380932669e5631b0e1806aa3",
+      "sha384": "2034juqRE3WGMgJ1sekeWyH+fg9es7Qu0c2zg+zGwAUBNBV89GT1yfIsXYrr5b7n"
+    },
+    "pyodide/flamapy-2.5.0-py3-none-any.whl": {
+      "size": 12256,
+      "sha256": "2450a95a721d83f1ead5cec1f45c6d5b06651b5968e09a488f9692be0f1af522",
+      "sha384": "JchCQl70iM2ogsgIwto9DFPLAoU4inoBmocJg1n8UxmE6cOOcLQC68owSBTx0X4G"
+    },
+    "pyodide/flamapy_bdd-2.5.0-py3-none-any.whl": {
+      "size": 48310,
+      "sha256": "17be1fb726c799f448fea74124aeda2d6cfb0a7988ea1d56a5ba6555a031393e",
+      "sha384": "SBa8NG2dgFN9fE7tHoI+0Z7pL7klSYV/rHRAAJ09o3ZIi6PzPDyDSKjdj6PDKsTd"
+    },
+    "pyodide/flamapy_fm-2.5.0-py3-none-any.whl": {
+      "size": 77401,
+      "sha256": "58d8a2031e8399620b19d0c0d2a0b124624912feed6127146771d81f479aabe4",
+      "sha384": "cRTqr2MfSmJbFO5+7nMjPnXPmOhtkh/iKaLQRzdG3EbaRUlmpnDer2ZaQpTIzl4X"
+    },
+    "pyodide/flamapy_fw-2.5.0-py3-none-any.whl": {
+      "size": 33002,
+      "sha256": "367768ea83594ade32f3c31fdd4526bc5dbae354ea71614e231548bb75550e8a",
+      "sha384": "hf4M9SBYFvcnnyVdZericvM3jH4twdgFzTrTnpV58EcTRMvqWjTcTTtiqz/QLQ61"
+    },
+    "pyodide/flamapy_sat-2.5.0-py3-none-any.whl": {
+      "size": 44180,
+      "sha256": "895175d13cf3d86efcb5193e5f9b19253974852cd6050040a4f9b3f45b6dda67",
+      "sha384": "0CB/JELA/jEGQNbkiN45hR7luq5uZCZdBWFsjNNqLyzaLXTpIn0gtsl1uLgGL2xg"
+    },
+    "pyodide/flask-3.1.0-py3-none-any.whl": {
+      "size": 102979,
+      "sha256": "d667207822eb83f1c4b50949b1623c8fc8d51f2341d65f72e1a1815397551136",
+      "sha384": "PSYHhjepPTLG4vkUTiFkRdgtgZ0ftluVzCe0Gag8kbyzmsRU+aSU0YZqoSRplMlp"
+    },
+    "pyodide/fm_generator-0.0.3-py3-none-any.whl": {
+      "size": 24687,
+      "sha256": "3e41a0218241b903cdeea80c9b85db71c12a2ad88125cfcab4f550c1d5e42936",
+      "sha384": "3De7+8D9T6nv5xv+Jvzc8i4GWLjp3rJnjy0+c/4qvX2WkMU+Q+AaaJNGjXFCkh5Q"
+    },
+    "pyodide/fmgen_wrapper.py": {
+      "size": 3129,
+      "sha256": "bc272043eb22e20c112f47cd095f1a60d3b1c475fd7f5172b51acabe762afaf0",
+      "sha384": "xDy39XubSJ28O/MS4OwKxGkItIW6iCnXNAJt3VbBmG03Grgo4F7iUdDqCK8oQSKR"
+    },
+    "pyodide/graphviz-0.20-py3-none-any.whl": {
+      "size": 46997,
+      "sha256": "62c5f48bcc534a45b4588c548ff75e419c1f1f3a33d31a91796ae80a7f581e4a",
+      "sha384": "u3ttRdKmk9VFNaIcqKkci140zKmbm8K5CslKgga3AQC06iAswKjppp+l6g+V5T2f"
+    },
+    "pyodide/itsdangerous-2.2.0-py3-none-any.whl": {
+      "size": 16234,
+      "sha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef",
+      "sha384": "9BX3O9iaHtMGNhHuC2xlJQIi8rg8i+wPCd9l9EoryNxNoZj2GrOpRkGj72kA5OSW"
+    },
+    "pyodide/micropip-0.9.0-py3-none-any.whl": {
+      "size": 114896,
+      "sha256": "034f22763607744f982d2911170c50b496a38b8ba0535e5a09618475b1d7b051",
+      "sha384": "qYvAdgiQq6Pl3vVs1qAOih/SF55rfnc1i68hDkjtaak/gv0ZpXkY8q90O03OKz3Q"
+    },
+    "pyodide/networkx-3.4.2-py3-none-any.whl": {
+      "size": 1723263,
+      "sha256": "df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f",
+      "sha384": "AgREbGLl0xX2bdqKED9LyqdSegM6qIeqO0g/jElmP1VRsoBRVAOLJy35bUN8h+EK"
+    },
+    "pyodide/packaging-24.2-py3-none-any.whl": {
+      "size": 71930,
+      "sha256": "fbf6a5ace596eb8e28fe0089ecfc0bca2eb3930563e9ca06acb98ea5302b99f7",
+      "sha384": "d1ST9u4zJ1ngyJb87x0Pu49rQhu4MXXvQxTU37lHb09bVSwb8ZCQtKo3V7n935rK"
+    },
+    "pyodide/ply-3.11-py2.py3-none-any.whl": {
+      "size": 49567,
+      "sha256": "096f9b8350b65ebd2fd1346b12452efe5b9607f7482813ffca50c22722a807ce",
+      "sha384": "L1V/LXOEKDi5c4SkDbZJ1FW7ou605J57vwY7maMz4ZJEFpxVQZpgyo7yPQoN2oKF"
+    },
+    "pyodide/pydot-4.0.0-py3-none-any.whl": {
+      "size": 37535,
+      "sha256": "cf86e13a6cfe2a96758a9702537f77e0ac1368db8ef277b4d3b34473ea425c97",
+      "sha384": "wGk9/1R2+Q/9O/FjL61f1MQGGGdCMRTn4VNuefrV5eS9mJit/7nWxxZ0e++oizub"
+    },
+    "pyodide/pyodide-lock.json": {
+      "size": 112205,
+      "sha256": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c",
+      "sha384": "1cFE0bj3+mm1a83kcqiWxoaBhrf6jPPJJORlx1TComnZ0WaHwE4znlohwPXL5tUL"
+    },
+    "pyodide/pyodide.asm.js": {
+      "size": 1255688,
+      "sha256": "6b4c90de5b7172873f04f21884d0e9d2274e305fe32116558fe3e4fbe3618d51",
+      "sha384": "J3SxzZJh4tkb2bgoUc72zArF45FJ+ngsbiqNsmxqkkecNVpZ/bUHAM0JMp+YPVpx"
+    },
+    "pyodide/pyodide.asm.wasm": {
+      "size": 10105545,
+      "sha256": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f",
+      "sha384": "wDap6JvXxf3C8g5beY3kd1xMIjAtw/oTKjTqGltdxc+B9VXnYyYBoM7hveNKilxM"
+    },
+    "pyodide/pyodide.mjs": {
+      "size": 13931,
+      "sha256": "04c052c815abb0bf2981fa38c2dfa58e3120ee5288c956df2b2a15e301782c5f",
+      "sha384": "z8L8kZDaddEtk+VNtmPcXLY83XSVlBjlabpCtT6GghMW3jSyzOEzNsL9BiKsfjcL"
+    },
+    "pyodide/python_sat-1.8.dev17-cp312-cp312-pyodide_2024_0_wasm32.whl": {
+      "size": 832805,
+      "sha256": "32594022aef9c142209a28527351575f091c0d0e573bda3c296461e2699f40c0",
+      "sha384": "tE8l33P7QNy5GpP32VlP1V/KsPTGmin75Jd3DgzHCw2ITqddSUMXKcRQWek86hjQ"
+    },
+    "pyodide/python_stdlib.zip": {
+      "size": 2360737,
+      "sha256": "16611534726e5d8ac2bd8f926410b2dcb8d6f49aa24913463533b457a2115c16",
+      "sha384": "VLeJs79hxVEBNt1hRU5Wo7VmBcyb4sdW564EJAvEWDin3Aa3QXLHm3E5mOg2GiFH"
+    },
+    "pyodide/setuptools-80.9.0-py3-none-any.whl": {
+      "size": 1201486,
+      "sha256": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922",
+      "sha384": "1aioPN/MBgtITysuqbde9dQuGNJVGzma1TaAtrKJAcv0YlExfpqLD+i4oyS1jY4d"
+    },
+    "pyodide/six-1.17.0-py2.py3-none-any.whl": {
+      "size": 11050,
+      "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "sha384": "Gb0iJ8xCFfVLrWSIVSiAkw6hMWFoWBjTkCqRFAS2nocSae5zMmT98CtDLycvZHIR"
+    },
+    "pyodide/uvlparser-2.5.0-py3-none-any.whl": {
+      "size": 29901,
+      "sha256": "783391510eb9379a5a7d4a8c1d1df2f0f90060e1c2480819855966667d93c502",
+      "sha384": "rVFhJFCNMh9vkhl6NfERdgLSvT+KvpNhYDMAtla6+YumVkmbF7zOxaeSgX48BZSv"
+    },
+    "pyodide/werkzeug-3.1.3-py3-none-any.whl": {
+      "size": 224498,
+      "sha256": "54b78bf3716d19a65be4fceccc0d1d7b89e608834989dfae50ea87564639213e",
+      "sha384": "kWG7Doo5C/gbtiEXf5YvIfaYAdTwG4pg2RuTBq2rutJfq2farQZlRvyPRRmvKxlk"
+    },
+    "ui.bundle.js": {
+      "size": 710,
+      "sha256": "50e0d96ff740782a34f9f2f4bf0c3d93d84f079eddb0367af084487209f9f27a",
+      "sha384": "qZppENbg7VxHV4Vp8ue4y+T4/hcW8t5uCcMSaQOvMFC/Je18SHaDxhhmS774jdVX"
+    },
+    "uvl_editor.bundle.js": {
+      "size": 185124,
+      "sha256": "8acae66542e43fabf323fcc1177e4bf2a62ec04c11b3c96a0059301cd2575e82",
+      "sha384": "a8c00TBmOqDEdrOg3QYNIL4/BuQzn/S7jcmA6zKC4BcTyCyq1vKc3CX8LiGkIt4f"
+    },
+    "uvl_editor.css": {
+      "size": 9157,
+      "sha256": "c057bfe6d17783f116a1b0d9e24b580513ce1a81fbd224896ffb3e68f05aa417",
+      "sha384": "pidbVrNkbMQ4HLT3fSygW7mfI+Z1/FJSVDeWPwSkXy+d1XBP5HxC8z8HbcbDLQqL"
+    },
+    "wizard.bundle.js": {
+      "size": 3336,
+      "sha256": "199706e0a6656970ab0ba239b275f6d2680757588ac5889484ee1b4181364827",
+      "sha384": "I2RY+ada5R4gNNTu/16LjBtPArCgC2dhCnIcq8kJJAD08IIb1M29igYP34ENGB6r"
+    },
+    "wizard_spa.bundle.js": {
+      "size": 2785,
+      "sha256": "3ec49dc49c2bac9e26b6f5366dd863f14484f2462e39e9b37934f8801e7dfd78",
+      "sha384": "xjM/J53lmePgilKQa0fsZ1KWmtGp6QsCAgJT0rnqbUxLsagdc2yPvBLHe0Fix9xR"
+    }
+  },
+  "bundled": [
+    {
+      "name": "@mlc-ai/web-llm",
+      "version": "0.2.86",
+      "license": "Apache-2.0",
+      "origin": "feature"
+    },
+    {
+      "name": "codemirror",
+      "version": "5.65.16",
+      "license": "MIT",
+      "origin": "feature"
+    },
+    {
+      "name": "file-saver",
+      "version": "2.0.5",
+      "license": "MIT",
+      "origin": "feature"
+    },
+    {
+      "name": "jszip",
+      "version": "3.10.1",
+      "license": "(MIT OR GPL-3.0-or-later)",
+      "origin": "feature"
+    },
+    {
+      "name": "nouislider",
+      "version": "15.8.1",
+      "license": "MIT",
+      "origin": "feature"
+    },
+    {
+      "name": "pyodide",
+      "version": "0.27.7",
+      "license": "MPL-2.0",
+      "origin": "feature"
+    },
+    {
+      "name": "webpack",
+      "version": "5.112.2",
+      "license": "MIT",
+      "origin": "toolchain"
+    }
+  ],
+  "peers": {},
+  "shell": {
+    "bootstrap": "^5.2.0",
+    "bootstrap-css": "^5.2.0",
+    "icons": "feather"
+  },
+  "provides": {},
+  "consumes": {},
+  "csp": {
+    "script-src": [
+      "'wasm-unsafe-eval'"
+    ],
+    "connect-src": [
+      "https://huggingface.co",
+      "https://*.huggingface.co",
+      "https://*.hf.co",
+      "https://raw.githubusercontent.com"
+    ]
+  },
+  "globals": {},
+  "toolchain": {
+    "image": "splent-frontend:2512a81640b5a8ea",
+    "context": "2512a81640b5a8ea1c02ca5c7235e885155c374d80ab86a3b338b6f268a9bf8b",
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "webpack": "5.112.2"
+  },
+  "lock_sha256": "c0b73c77840033aadb84183a373676a8785dde68bf3a91c4b8ef0e256e89a84a"
+}
