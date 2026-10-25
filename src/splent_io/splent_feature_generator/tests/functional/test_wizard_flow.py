@@ -254,7 +254,9 @@ def test_back_nav_from_step2_preserves_level_flags(client):
     )
     r = client.post("/generator/random/step3", data={**STEP3, "nav": "prev"})
     assert r.status_code == 302
-    params = json.loads(client.get("/generator/random/params-json").data)
+    # params-json waits for steps 3 to 5, so the session says it.
+    with client.session_transaction() as session:
+        params = session["params"]
     assert params["ARITHMETIC_LEVEL"] is True
     assert params["TYPE_LEVEL"] is True
     assert params["AGGREGATE_FUNCTIONS"] is True

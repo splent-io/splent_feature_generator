@@ -130,6 +130,9 @@
                                class="form-control"
                                min="1" data-clamp data-clamp-max-from="max_feature_cardinality"
                                value="{{ values.get('min_feature_cardinality', 2) }}">
+                        {% if errors.get('min_feature_cardinality') %}
+                            <div class="text-danger small mt-1">{{ errors['min_feature_cardinality'] }}</div>
+                        {% endif %}
                     </div>
                     <div class="col-md-6">
                         <label for="max_feature_cardinality" class="form-label">Max instances</label>
@@ -137,6 +140,9 @@
                                class="form-control"
                                min="1" data-clamp data-clamp-min-from="min_feature_cardinality"
                                value="{{ values.get('max_feature_cardinality', 5) }}">
+                        {% if errors.get('max_feature_cardinality') %}
+                            <div class="text-danger small mt-1">{{ errors['max_feature_cardinality'] }}</div>
+                        {% endif %}
                     </div>
                 </div>
                 <div class="text-muted small mt-2">Min must be ≤ Max.</div>

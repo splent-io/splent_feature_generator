@@ -10,6 +10,13 @@
 Each step only writes the fields it owns into ``session["params"]`` so
 back-nav can't silently lose state from later steps, and every validator
 is independent of the others.
+
+Every write goes through wizard.store_params, which keeps what params.py's
+schema allows and marks the step done, and only once the step's validator
+passed, Previous included: a Previous with a value the step refuses keeps
+what was stored and the form as typed, for when the visitor comes back. A
+step opens once every step before it is done, so step 6 and params-json
+see only values a validator accepted.
 """
 
 import os
@@ -26,6 +33,7 @@ from flask import (
 )
 
 from splent_io.splent_feature_generator import generator_bp
+from splent_io.splent_feature_generator.params import clean_params
 from splent_io.splent_feature_generator.wizard import (
     STEP4_UI_DEFAULTS,
     _apply_step2_levels,
@@ -35,7 +43,10 @@ from splent_io.splent_feature_generator.wizard import (
     _apply_step6_output,
     clear_step_state,
     load_step_state,
+    reset_wizard,
     save_step_state,
+    steps_missing,
+    store_params,
     validate_step1_form,
     validate_step2_form,
     validate_step3_form,
@@ -50,8 +61,7 @@ from splent_io.splent_feature_generator.wizard import (
 @generator_bp.route("/generator/", methods=["GET"])
 def landing():
     """Reset wizard state on every visit so a new run starts fresh."""
-    session.pop("params", None)
-    session.pop("wizard", None)
+    reset_wizard()
     return render_template("generator/landing.html")
 
 
@@ -107,6 +117,19 @@ def js_asset(filename):
     return response
 
 
+def _earlier_step_missing(step: int):
+    """A redirect to the first step before ``step`` not done yet, or None."""
+    missing = steps_missing(step)
+    if missing:
+        return redirect(url_for(f"generator.step{missing[0]}"))
+    return None
+
+
+def _params() -> dict:
+    """A copy of the session's params, for a step to change and store."""
+    return dict(session.get("params") or {})
+
+
 # ─── Step 1 · Batch ──────────────────────────────────────────────────────
 
 
@@ -124,11 +147,11 @@ def step1():
         # "defaults" for steps the user hadn't reached yet. The wrapper
         # reconstructs Params(**dict) on the fly using its own defaults,
         # so the downstream flow doesn't need this pre-fill.
-        p = session.get("params", {}) or {}
+        p = _params()
         try:
             p["NUM_MODELS"] = int(request.form.get("num_models_val"))
             p["SEED"] = int(request.form.get("seed"))
-            p["NAME_PREFIX"] = request.form.get("name_prefix", "")
+            p["NAME_PREFIX"] = request.form.get("name_prefix", "").strip()
         except (TypeError, ValueError) as e:
             errors["global"] = str(e)
             return render_template(
@@ -137,7 +160,7 @@ def step1():
                 errors=errors,
                 values=request.form,
             )
-        session["params"] = p
+        store_params(p, 1)
         clear_step_state(1)
         return redirect(url_for("generator.step2"))
 
@@ -157,6 +180,10 @@ def step1():
 
 @generator_bp.route("/generator/random/step2", methods=["GET", "POST"])
 def step2():
+    earlier = _earlier_step_missing(2)
+    if earlier:
+        return earlier
+
     if request.method == "POST":
         nav = request.form.get("nav", "next")
         save_step_state(
@@ -172,20 +199,19 @@ def step2():
                 "group_cardinality",
             ],
         )
-        params_dict = session.get("params", {}) or {}
-        _apply_step2_levels(params_dict, request.form)
-        session["params"] = params_dict
+        errors, values = validate_step2_form(request.form)
+        if not errors:
+            params_dict = _params()
+            _apply_step2_levels(params_dict, request.form)
+            store_params(params_dict, 2)
+            clear_step_state(2)
 
         if nav == "prev":
-            clear_step_state(2)
             return redirect(url_for("generator.step1"))
-
-        errors, values = validate_step2_form(request.form)
         if errors:
             return render_template(
                 "generator/step2.html", current_step=2, errors=errors, values=values
             )
-        clear_step_state(2)
         return redirect(url_for("generator.step3"))
 
     params_dict = session.get("params", {})
@@ -209,21 +235,23 @@ def step2():
 
 @generator_bp.route("/generator/random/step3", methods=["GET", "POST"])
 def step3():
-    params_dict = session.get("params")
-    if not params_dict:
-        return redirect(url_for("generator.landing"))
+    earlier = _earlier_step_missing(3)
+    if earlier:
+        return earlier
+    params_dict = _params()
 
     if request.method == "POST":
         nav = request.form.get("nav", "next")
         save_step_state(3, request.form, checkbox_fields=[])
 
-        if nav == "prev":
+        errors, values = validate_step3_form(request.form, params_dict)
+        if not errors:
             _apply_step3_tree(params_dict, request.form)
-            session["params"] = params_dict
+            store_params(params_dict, 3)
             clear_step_state(3)
+        if nav == "prev":
             return redirect(url_for("generator.step2"))
 
-        errors, values = validate_step3_form(request.form, params_dict)
         values.update(
             {
                 "arithmetic_level": params_dict.get("ARITHMETIC_LEVEL", False),
@@ -238,9 +266,6 @@ def step3():
             return render_template(
                 "generator/step3.html", current_step=3, errors=errors, values=values
             )
-        _apply_step3_tree(params_dict, request.form)
-        session["params"] = params_dict
-        clear_step_state(3)
         return redirect(url_for("generator.step4"))
 
     values = {
@@ -281,22 +306,23 @@ def step3():
 
 @generator_bp.route("/generator/random/step4", methods=["GET", "POST"])
 def step4():
-    params_dict = session.get("params")
-    if not params_dict:
-        return redirect(url_for("generator.landing"))
+    earlier = _earlier_step_missing(4)
+    if earlier:
+        return earlier
+    params_dict = _params()
 
     if request.method == "POST":
         nav = request.form.get("nav", "next")
         save_step_state(4, request.form, checkbox_fields=[])
 
-        if nav == "prev":
-            _apply_step4_constraints(params_dict, request.form)
-            session["params"] = params_dict
-            clear_step_state(4)
-            return redirect(url_for("generator.step3"))
-
         max_feats = int(params_dict.get("MAX_FEATURES", 10000))
         errors, values = validate_step4_form(request.form, max_feats, params_dict)
+        if not errors:
+            _apply_step4_constraints(params_dict, request.form)
+            store_params(params_dict, 4)
+            clear_step_state(4)
+        if nav == "prev":
+            return redirect(url_for("generator.step3"))
         values["arithmetic_level"] = params_dict.get("ARITHMETIC_LEVEL", False)
         values["aggregate_functions"] = params_dict.get("AGGREGATE_FUNCTIONS", False)
         values["type_level"] = params_dict.get("TYPE_LEVEL", False)
@@ -305,9 +331,6 @@ def step4():
             return render_template(
                 "generator/step4.html", current_step=4, errors=errors, values=values
             )
-        _apply_step4_constraints(params_dict, request.form)
-        session["params"] = params_dict
-        clear_step_state(4)
         return redirect(url_for("generator.step5"))
 
     wizard = session.get("wizard", {})
@@ -418,21 +441,22 @@ def step4():
 
 @generator_bp.route("/generator/random/step5", methods=["GET", "POST"])
 def step5():
-    params_dict = session.get("params")
-    if not params_dict:
-        return redirect(url_for("generator.landing"))
+    earlier = _earlier_step_missing(5)
+    if earlier:
+        return earlier
+    params_dict = _params()
 
     if request.method == "POST":
         nav = request.form.get("nav", "next")
         save_step_state(5, request.form, checkbox_fields=["random_attributes"])
 
-        if nav == "prev":
-            _apply_step5_attributes(params_dict, request.form)
-            session["params"] = params_dict
-            clear_step_state(5)
-            return redirect(url_for("generator.step4"))
-
         errors, values = validate_step5_form(request.form, params_dict)
+        if not errors:
+            _apply_step5_attributes(params_dict, request.form)
+            store_params(params_dict, 5)
+            clear_step_state(5)
+        if nav == "prev":
+            return redirect(url_for("generator.step4"))
         if errors:
             return render_template(
                 "generator/step5.html",
@@ -443,9 +467,6 @@ def step5():
                 type_level=params_dict.get("TYPE_LEVEL", False),
                 string_constraints=params_dict.get("STRING_CONSTRAINTS", False),
             )
-        _apply_step5_attributes(params_dict, request.form)
-        session["params"] = params_dict
-        clear_step_state(5)
         return redirect(url_for("generator.step6"))
 
     defaults = {
@@ -476,9 +497,15 @@ def step5():
 
 @generator_bp.route("/generator/random/step6", methods=["GET", "POST"])
 def step6():
-    params_dict = session.get("params")
-    if not params_dict:
-        return redirect(url_for("generator.landing"))
+    """The output options and the button that generates.
+
+    It opens once steps 1 to 5 are done: the browser generates from the
+    session's params, and a step that never passed its validator would hand
+    Params values it refuses, or that make no sense together."""
+    earlier = _earlier_step_missing(6)
+    if earlier:
+        return earlier
+    params_dict = _params()
 
     if request.method == "POST":
         nav = request.form.get("nav", "next")
@@ -492,7 +519,7 @@ def step6():
             ],
         )
         _apply_step6_output(params_dict, request.form)
-        session["params"] = params_dict
+        store_params(params_dict, 6)
         if nav == "prev":
             clear_step_state(6)
             return redirect(url_for("generator.step5"))
@@ -523,10 +550,17 @@ def step6():
 
 @generator_bp.route("/generator/random/params-json", methods=["GET"])
 def get_params_json():
-    params = session.get("params")
-    if not params:
-        return jsonify({"error": "Params missing"}), 400
-    return jsonify(params)
+    """What the browser generates from, once steps 1 to 5 are done. Step
+    6's options are optional: Params' defaults stand in for them."""
+    missing = steps_missing(6)
+    if missing:
+        return jsonify(
+            {
+                "error": "Go through every step of the wizard first.",
+                "missing": missing,
+            }
+        ), 400
+    return jsonify(clean_params(session.get("params")))
 
 
 # Dispatch table for the live-summary endpoint so it stays in sync with
@@ -543,16 +577,21 @@ _DRAFT_PERSISTERS = {
 
 @generator_bp.route("/generator/random/summary-refresh/<int:step>", methods=["POST"])
 def refresh_summary(step: int):
-    """Best-effort draft save + re-rendered summary panel.
+    """The summary panel, drawn from the step's form as it is being typed.
 
     The wizard sidebar re-renders after every Next, which feels laggy when
     the user is still filling the current step. This endpoint accepts the
-    in-progress form data, applies the step-specific persister (wrapped in
-    try/except so garbage input can't break navigation), and returns just
-    the re-rendered summary panel HTML. The client swaps ``#wizard_summary``
-    in place, so the sidebar mirrors what the user is typing.
+    in-progress form data, applies the step-specific persister to a copy of
+    the params (wrapped in try/except so garbage input can't break
+    navigation), cleans it with the schema, and returns just the re-rendered
+    summary panel HTML. The client swaps ``#wizard_summary`` in place, so
+    the sidebar mirrors what the user is typing.
+
+    The draft is never stored: only a step that passed its validator writes
+    the session (store_params). It used to be, so a half-typed value no
+    validator had seen reached the browser's Params.
     """
-    params_dict = session.get("params", {}) or {}
+    params_dict = _params()
 
     # Step 1's fields are a special case: they map 1:1 onto Params but
     # there is no ``_apply_step1`` (the route builds Params directly).
@@ -571,7 +610,7 @@ def refresh_summary(step: int):
         except (TypeError, ValueError):
             pass
         if form.get("name_prefix") is not None:
-            params_dict["NAME_PREFIX"] = form.get("name_prefix", "")
+            params_dict["NAME_PREFIX"] = form.get("name_prefix", "").strip()
     elif step in _DRAFT_PERSISTERS:
         try:
             _DRAFT_PERSISTERS[step](params_dict, request.form)
@@ -579,5 +618,6 @@ def refresh_summary(step: int):
             # Swallow — a half-filled form shouldn't break the summary.
             pass
 
-    session["params"] = params_dict
-    return render_template("generator/_summary_partial.html", params=params_dict)
+    return render_template(
+        "generator/_summary_partial.html", params=clean_params(params_dict)
+    )

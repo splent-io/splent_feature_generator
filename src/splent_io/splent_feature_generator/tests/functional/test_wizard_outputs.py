@@ -691,12 +691,14 @@ def test_every_level_combo_walks_the_wizard(client, combo):
         r = client.post("/generator/random/step2", data=step2_data)
     assert r.status_code == 302
 
-    # Complete the rest with level-appropriate defaults.
+    # Complete the rest with level-appropriate defaults. Type level turns
+    # arithmetic on, so step 4 asks for the arithmetic mix then too, and
+    # params-json answers only once every step passed its validator.
     client.post("/generator/random/step3", data=_step3(group_card=gc, feat_card=fc))
     client.post(
         "/generator/random/step4",
         data=_step4(
-            arithmetic=effective_arith,
+            arithmetic=effective_arith or effective_type,
             aggregate=ag,
             string=st and effective_type,
         ),

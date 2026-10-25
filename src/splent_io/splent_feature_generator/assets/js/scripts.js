@@ -6,6 +6,12 @@ import noUiSlider from "nouislider";
 // Loaded ONCE per tab (cached on window.__generatorRuntime) and reused for every
 // generation. Started on import, so by the time the user reaches step 5 it is
 // usually ready. A modal gives the user visible feedback about what's happening.
+//
+// python-sat is the one wheel with compiled code: the build Pyodide's own
+// package index lists for this runtime (pyodide/pyodide-lock.json names the
+// same file and digest), installed like the rest. It is what "Ensure
+// satisfiable" asks, through flamapy's pysat metamodel; wheels.LICENSE has
+// the terms of the solvers compiled into it.
 
 const WHEELS = [
     "afmparser-1.0.3-py3-none-any.whl",
@@ -19,12 +25,13 @@ const WHEELS = [
     "flamapy_sat-2.5.0-py3-none-any.whl",
     "flamapy-2.5.0-py3-none-any.whl",
     "flask-3.1.0-py3-none-any.whl",
-    "fm_generator-0.0.2-py3-none-any.whl",
+    "fm_generator-0.0.3-py3-none-any.whl",
     "graphviz-0.20-py3-none-any.whl",
     "itsdangerous-2.2.0-py3-none-any.whl",
     "networkx-3.4.2-py3-none-any.whl",
     "ply-3.11-py2.py3-none-any.whl",
     "pydot-4.0.0-py3-none-any.whl",
+    "python_sat-1.8.dev17-cp312-cp312-pyodide_2024_0_wasm32.whl",
     "setuptools-80.9.0-py3-none-any.whl",
     "six-1.17.0-py2.py3-none-any.whl",
     "uvlparser-2.5.0-py3-none-any.whl",
@@ -247,7 +254,8 @@ async function bootRuntime() {
         }
         const done = i + 1;
         setModal({
-            subtle: `${done} / ${WHEELS.length} · ${wheel.replace(/-py3-none-any\.whl$/, "")}`,
+            // The name and version, without the three tags of the file name.
+            subtle: `${done} / ${WHEELS.length} · ${wheel.replace(/(-[^-]+){3}\.whl$/, "")}`,
             percent: 15 + (done / WHEELS.length) * 70,
         });
     }
@@ -308,7 +316,11 @@ export function getRuntime() {
 
 export async function fetchParams() {
     const resp = await fetch("/generator/random/params-json");
-    if (!resp.ok) throw new Error("Failed to fetch params-json: " + resp.status);
+    if (!resp.ok) {
+        // A 400 says which steps still have to pass their validation.
+        const body = await resp.json().catch(() => ({}));
+        throw new Error(body.error || "Failed to fetch params-json: " + resp.status);
+    }
     return resp.json();
 }
 

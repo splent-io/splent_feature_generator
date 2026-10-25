@@ -26,6 +26,22 @@ Bootstrap has no class for (the list of steps, the sliders, the result
 list, the UVL preview) is in `assets/css/generator.css`, which the pages
 link themselves.
 
+## In the browser
+
+Both generators run in the visitor's browser, on the Pyodide runtime in
+`assets/js/pyodide/` and the wheels next to it (`WHEELS` in
+`assets/js/scripts.js`), so a batch of models costs the server nothing.
+python-sat is among them, the build Pyodide's own index lists for the
+runtime shipped: it is what "Ensure satisfiable" asks, and each model then
+says whether the solver found it satisfiable, found it not to be after 20
+tries, or could not check it. `assets/js/wheels.LICENSE` has the terms of
+the wheels that carry none of their own, and of the SAT solvers compiled
+into python-sat.
+
+The random wizard keeps its parameters in the session, only the keys and
+limits `params.py` declares, and opens step 6 once every step before it
+passed its validator.
+
 ## Menus
 
 generator registers one entry in the framework's menu registry.

@@ -4,6 +4,12 @@ Owns the multi-model loop: for each index, produce one FeatureModel (retrying
 under ENSURE_SATISFIABLE until pysat says the model is satisfiable), pick a
 filename that honours the INCLUDE_*_COUNT_SUFFIX toggles, and serialise via
 UVLWriter.
+
+What the SAT solver said about the last model built is kept in
+``last_satisfiable``: True or False when it was asked, None when it was not
+(the option is off) or could not answer (pysat is missing, or the model did
+not translate to CNF). A model that could not be checked is never reported
+as satisfiable.
 """
 
 import os
@@ -29,6 +35,7 @@ class FmgeneratorModel(VariabilityModel):
 
     def __init__(self, params: Params) -> None:
         self.params = params
+        self.last_satisfiable: bool | None = None
 
     def generate_models(self, output_dir: str) -> list[FeatureModel]:
         fms: list[FeatureModel] = []
@@ -42,6 +49,7 @@ class FmgeneratorModel(VariabilityModel):
     # ─── Internals ────────────────────────────────────────────────────
 
     def _build_one(self, index: int) -> FeatureModel:
+        self.last_satisfiable = None
         if not getattr(self.params, "ENSURE_SATISFIABLE", False):
             return generate_single_model(self.params, index)
 
@@ -57,29 +65,42 @@ class FmgeneratorModel(VariabilityModel):
                 continue
             finally:
                 self.params.SEED = base_seed
-            if self._is_satisfiable(fm):
+            verdict = self._is_satisfiable(fm)
+            if verdict is None:
+                # No solver to ask: retrying cannot do better, and the model
+                # goes out reported as unchecked.
+                return fm
+            self.last_satisfiable = verdict
+            if verdict:
                 return fm
             last = fm
-        return last if last is not None else generate_single_model(self.params, index)
+        if last is None:
+            self.last_satisfiable = None
+            return generate_single_model(self.params, index)
+        return last
 
     @staticmethod
-    def _is_satisfiable(fm: FeatureModel) -> bool:
-        """Best-effort Boolean satisfiability via pysat. Arithmetic/string
-        constraints fall outside SAT, so a True result only certifies the
-        Boolean skeleton — which is still a useful filter against trivially
-        broken hierarchies. Swallow transformation errors (some pysat builds
-        trip on empty CNFs etc.) and assume satisfiable rather than blocking
-        the whole batch."""
+    def _is_satisfiable(fm: FeatureModel) -> bool | None:
+        """Boolean satisfiability via pysat: True or False, or None when it
+        cannot be told (pysat is not installed, or the model does not
+        translate to CNF). Arithmetic/string constraints fall outside SAT, so
+        a True result only certifies the Boolean skeleton, which is still a
+        useful filter against trivially broken hierarchies.
+
+        None used to be True: in a browser without python-sat every model
+        was reported satisfiable, and the option did nothing."""
         try:
             from flamapy.metamodels.pysat_metamodel.operations import PySATSatisfiable
             from flamapy.metamodels.pysat_metamodel.transformations.fm_to_pysat import (
                 FmToPysat,
             )
-
+        except ImportError:
+            return None
+        try:
             sat_model = FmToPysat(fm).transform()
             return bool(PySATSatisfiable().execute(sat_model).get_result())
         except Exception:
-            return True
+            return None
 
     def _filename_for(self, fm: FeatureModel, index: int) -> str:
         stem = f"{self.params.NAME_PREFIX}{index}"

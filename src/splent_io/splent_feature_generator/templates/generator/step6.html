@@ -20,7 +20,7 @@
             <div class="card-body">
                 <div class="d-flex flex-column gap-3">
                     {{ check_field('ensure_satisfiable', 'Ensure satisfiable',
-                        'Retry up to 20 times per model until pysat certifies the Boolean skeleton is satisfiable. Arithmetic/string constraints are outside SAT, so this guarantees only the Boolean tree is consistent.',
+                        'Retry up to 20 times per model until a SAT solver (PySAT with Glucose 3, in your browser) certifies the Boolean skeleton is satisfiable. Arithmetic/string constraints are outside SAT, so this guarantees only the Boolean tree is consistent. Each model says what the solver found.',
                         values) }}
                     {#- d-none, not style="display: none": d-flex carries !important
                         and would keep the warning on screen whatever the inline
@@ -28,7 +28,7 @@
                     <div id="ensure_sat_warning" class="alert alert-warning d-flex d-none align-items-start py-3 mb-0">
                         <i class="gen-alert-icon" data-feather="alert-triangle"></i>
                         <div class="small">
-                            <strong>Heads up:</strong> with large configurations this can take significantly longer — every model may retry up to 20&times; until pysat certifies it. For a quick smoke-test, leave it off.
+                            <strong>Heads up:</strong> with large configurations this can take significantly longer — every model may retry up to 20&times; until the solver certifies it. A model still unsatisfiable after 20 tries is kept, and marked so. For a quick smoke-test, leave it off.
                         </div>
                     </div>
                     {{ check_field('feature_count_suffix', 'Append feature count to filename',
@@ -241,6 +241,22 @@
         previewModalInst.show();
     }
 
+    // What the SAT solver said about a model under "Ensure satisfiable":
+    // true, false (none of the 20 tries was satisfiable), or null when it
+    // was not asked or could not answer (python-sat did not load).
+    function satisfiabilityBadge(result) {
+        if (!generatedParams || !generatedParams.ENSURE_SATISFIABLE) {
+            return '<span class="badge text-bg-success me-3">ok</span>';
+        }
+        if (result.satisfiable === true) {
+            return '<span class="badge text-bg-success me-3" title="The solver found a configuration of its Boolean skeleton">satisfiable</span>';
+        }
+        if (result.satisfiable === false) {
+            return '<span class="badge text-bg-warning me-3" title="None of the 20 tries was satisfiable; this is the last one">unsatisfiable</span>';
+        }
+        return '<span class="badge text-bg-secondary me-3" title="The SAT solver could not check this model">not checked</span>';
+    }
+
     function appendVariantRow(result) {
         const row = document.createElement("div");
         row.className = "gen-row new d-flex align-items-center justify-content-between py-2 border-bottom";
@@ -248,7 +264,7 @@
         const left = document.createElement("div");
         left.className = "d-flex align-items-center flex-grow-1 gen-min-w-0";
         left.innerHTML =
-            '<span class="badge text-bg-success me-3">ok</span>' +
+            satisfiabilityBadge(result) +
             '<span class="fw-semibold text-truncate me-3" title="' + escapeHtml(result.filename) + '">' +
             escapeHtml(result.filename) + '</span>' +
             '<span class="text-muted small me-3">' + result.features + 'f / ' + result.constraints + 'c</span>';
@@ -326,9 +342,21 @@
         generatedFiles = [];
     }
 
+    // "3 of 4 satisfiable" under "Ensure satisfiable", with the models the
+    // solver could not check counted apart, so a solver that did not load
+    // never reads as a guarantee.
+    function satisfiabilitySummary() {
+        if (!generatedParams || !generatedParams.ENSURE_SATISFIABLE) return "";
+        const sat = generatedFiles.filter((f) => f.satisfiable === true).length;
+        const unchecked = generatedFiles.filter((f) => f.satisfiable !== true && f.satisfiable !== false).length;
+        let text = ` · ${sat} of ${generatedFiles.length} satisfiable`;
+        if (unchecked) text += `, ${unchecked} not checked`;
+        return text;
+    }
+
     function markDone(n, elapsedS) {
         panelTitle.textContent = `Done — ${n} model${n === 1 ? "" : "s"} generated`;
-        statusEl.textContent = `finished in ${elapsedS.toFixed(1)}s`;
+        statusEl.textContent = `finished in ${elapsedS.toFixed(1)}s${satisfiabilitySummary()}`;
         counter.textContent = `${n} / ${n}`;
         bar.style.width = "100%";
         bar.classList.remove("bg-primary");

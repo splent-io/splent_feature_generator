@@ -1068,10 +1068,10 @@
     // Mirrors the JS organic heuristic so we can compute it over parsed
     // feature names instead of regex-extracting from raw text. Thresholds are
     // the exact ones from llm_splc'26v2.py.
-    // Avoid DiscoverMetamodels: it imports every flamapy plugin, including
-    // pysat_metamodel which needs python-sat (not loaded in Pyodide). Using
+    // Avoid DiscoverMetamodels: it imports every flamapy plugin, the
+    // SAT-based ones too, which only "Ensure satisfiable" needs. Using
     // UVLReader directly transforms a .uvl file into a FeatureModel without
-    // touching the SAT-based plugins.
+    // touching them.
     const VALIDATION_PY = [
         "import tempfile, os, json, re",
         "from flamapy.metamodels.fm_metamodel.transformations.uvl_reader import UVLReader as _UVLReader",

@@ -6,10 +6,15 @@
 #       One-shot generation; used by the backend tests. Not great for UIs
 #       because the caller gets no progress updates until everything is done.
 #
-#   generate_one_model(params_json, index)     -> JSON object {filename, content}
+#   generate_one_model(params_json, index)     -> JSON object {filename, content,
+#                                                 features, constraints,
+#                                                 satisfiable}
 #       Generate a single model at the given index. The JS side loops over
 #       0..NUM_MODELS-1 and updates the progress bar between iterations, so
 #       the user sees "Generating N / M" instead of a frozen modal.
+#       satisfiable is what the SAT solver said under ENSURE_SATISFIABLE:
+#       true, false (no satisfiable model in the retries), or null when it
+#       was not asked or could not answer.
 
 import json
 import os
@@ -67,6 +72,7 @@ def generate_one_model(params_json: str, index: int) -> str:
                 "content": content,
                 "features": len(list(fm.get_features())),
                 "constraints": len(fm.ctcs),
+                "satisfiable": gen.last_satisfiable,
             }
         )
     finally:

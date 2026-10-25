@@ -17,7 +17,10 @@ installed feature, which has no `vendor/`, skips them.
 A change to the source, or to anything the wheel carries (its metadata,
 its license), needs a new version in `pyproject.toml`, so that one file
 name always names one build. 0.0.1 is the build uvlhub 2.12.1 serves;
-0.0.2 is the first one built here. With the version bumped, from the
+0.0.2 is the first one built here. 0.0.3 says what the SAT solver found
+(`FmgeneratorModel.last_satisfiable`: True, False, or None when it was not
+asked or could not answer, where 0.0.2 counted a missing solver as
+satisfiable), and builds the manual attributes the wizard keeps as dicts. With the version bumped, from the
 feature root:
 
 ```bash
@@ -46,6 +49,10 @@ holds the copyright is not settled yet, so no holder is named here.
 ## Dependencies
 
 The wheel declares `Requires-Dist: flamapy~=2.5.0`, the library it imports.
+"Ensure satisfiable" also needs python-sat, which flamapy's pysat metamodel
+imports: the browser installs the build Pyodide publishes for its runtime,
+served next to this one, and the engine tests that ask a solver skip where
+it is not installed.
 In the browser that is metadata only: `scripts.js` installs every wheel
 with `micropip.install(url, deps=False)`, so micropip never reads the
 requirement and downloads nothing for it. flamapy 2.5.0 comes from the

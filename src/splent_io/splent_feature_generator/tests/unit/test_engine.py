@@ -530,6 +530,73 @@ def test_ensure_satisfiable_runs_without_crashing():
         assert len(fms) == 2
 
 
+@pytest.fixture
+def without_pysat(monkeypatch):
+    """A runtime without python-sat, as the browser was until D16: flamapy's
+    SAT plugin is there, the library it imports is not."""
+    import builtins
+
+    real_import = builtins.__import__
+
+    def refuse_pysat(name, *args, **kwargs):
+        if name.startswith("pysat") or name.startswith(
+            "flamapy.metamodels.pysat_metamodel"
+        ):
+            raise ImportError(f"No module named {name!r}")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", refuse_pysat)
+
+
+def test_without_a_solver_a_model_is_not_reported_satisfiable(without_pysat):
+    """The ImportError used to count as satisfiable, so the option did
+    nothing and said it had."""
+    fm = generate_single_model(_base_params(), 0)
+    assert FmgeneratorModel._is_satisfiable(fm) is None
+
+
+def test_without_a_solver_ensure_satisfiable_reports_unchecked(without_pysat):
+    gen = FmgeneratorModel(_base_params(ENSURE_SATISFIABLE=True))
+    gen._build_one(0)
+    assert gen.last_satisfiable is None
+
+
+def test_without_the_option_nothing_is_reported():
+    gen = FmgeneratorModel(_base_params(ENSURE_SATISFIABLE=False))
+    gen._build_one(0)
+    assert gen.last_satisfiable is None
+
+
+def test_with_a_solver_the_verdict_is_reported():
+    pytest.importorskip("pysat")
+    gen = FmgeneratorModel(_base_params(ENSURE_SATISFIABLE=True))
+    gen._build_one(0)
+    assert gen.last_satisfiable is True
+
+
+def test_with_a_solver_an_unsatisfiable_batch_says_so():
+    """A tree of mandatory features and constraints that only negate them:
+    no try is satisfiable, the last one goes out marked so."""
+    pytest.importorskip("pysat")
+    p = _base_params(
+        ENSURE_SATISFIABLE=True,
+        MIN_FEATURES=4,
+        MAX_FEATURES=5,
+        DIST_MANDATORY=1.0,
+        DIST_OPTIONAL=0.0,
+        DIST_ALTERNATIVE=0.0,
+        DIST_OR=0.0,
+        MIN_CONSTRAINTS=40,
+        MAX_CONSTRAINTS=40,
+        MIN_VARS_PER_CONSTRAINT=1,
+        MAX_VARS_PER_CONSTRAINT=1,
+        PROB_NOT=1.0,
+    )
+    gen = FmgeneratorModel(p)
+    gen._build_one(0)
+    assert gen.last_satisfiable is False
+
+
 # ── Manual attribute mode ────────────────────────────────────────────────
 
 
@@ -554,6 +621,56 @@ def test_manual_mode_uses_attribute_in_constraints_flag():
     text = _run(p, n=2)
     for line in _iter_constraint_lines(text):
         assert "SecretSize" not in line, f"attr leaked into constraint: {line}"
+
+
+def test_manual_attributes_as_the_wizard_stores_them_become_attributes():
+    """The wizard keeps manual attributes as dicts, which is what reaches the
+    browser as JSON; the engine reads them as Attributes."""
+    p = _base_params(
+        ARITHMETIC_LEVEL=True,
+        TYPE_LEVEL=True,
+        RANDOM_ATTRIBUTES=False,
+        MIN_ATTRIBUTES=None,
+        MAX_ATTRIBUTES=None,
+        ATTRIBUTES_LIST=[
+            {"name": "cost", "type": "Integer", "min_value": "1", "max_value": "9"},
+            {"name": "weight", "type": "Real", "min_value": "0.5", "max_value": "2"},
+            {"name": "on", "type": "Boolean", "value": [True]},
+            {"name": "label", "type": "String", "min_value": "2", "max_value": "5"},
+        ],
+        ATTRIBUTE_ATTACH_PROBS=[1.0, 1.0, 1.0, 1.0],
+        ATTRIBUTE_IN_CONSTRAINTS=[True, True, True, True],
+    )
+    cost, weight, on, label = p.ATTRIBUTES_LIST
+    assert all(isinstance(a, Attribute) for a in p.ATTRIBUTES_LIST)
+    assert (cost.domain.range_list[0].min_value, cost.default_value) == (1, 1)
+    assert isinstance(weight.default_value, float)
+    assert (on.domain.element_list, on.default_value) == ([True], True)
+    assert label.default_value == "xx"
+    text = _run(p, n=2)
+    for name in ("cost", "weight", "on", "label"):
+        assert name in text
+
+
+@pytest.mark.parametrize(
+    "attribute",
+    [
+        {"name": "", "type": "Boolean"},
+        {"name": "x", "type": "Vector"},
+        {"name": "x", "type": "Integer", "min_value": "a", "max_value": "2"},
+        {"name": "x", "type": "Integer", "min_value": "5", "max_value": "2"},
+    ],
+)
+def test_a_manual_attribute_the_engine_cannot_build_is_refused(attribute):
+    with pytest.raises(ValueError):
+        _base_params(
+            RANDOM_ATTRIBUTES=False,
+            MIN_ATTRIBUTES=None,
+            MAX_ATTRIBUTES=None,
+            ATTRIBUTES_LIST=[attribute],
+            ATTRIBUTE_ATTACH_PROBS=[1.0],
+            ATTRIBUTE_IN_CONSTRAINTS=[False],
+        )
 
 
 def test_constant_seed_and_index_determinism():

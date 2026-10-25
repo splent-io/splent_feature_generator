@@ -1,5 +1,55 @@
 from dataclasses import dataclass, field
-from flamapy.metamodels.fm_metamodel.models.feature_model import Attribute
+from flamapy.metamodels.fm_metamodel.models.feature_model import (
+    Attribute,
+    Domain,
+    Range,
+)
+
+
+def attribute_from_dict(data: dict) -> Attribute:
+    """The Attribute a manual attribute of the wizard describes.
+
+    The wizard keeps them as plain dicts, which is what travels as JSON to
+    the browser: ``name``, ``type`` (Boolean, Integer, Real or String) and
+    either ``value`` (the booleans it may take) or ``min_value`` and
+    ``max_value`` (the range of a number, the lengths of a string). The
+    engine reads ``name``, ``domain`` and ``default_value``, so a dict
+    reached it as an AttributeError until this turned it into one.
+    """
+    name = str(data.get("name") or "").strip()
+    if not name:
+        raise ValueError("[ERROR] A manual attribute needs a name.")
+    kind = str(data.get("type") or "").strip().capitalize()
+    if kind == "Boolean":
+        values = [bool(v) for v in (data.get("value") or [True, False])]
+        return Attribute(
+            name=name,
+            domain=Domain(ranges=None, elements=values),
+            default_value=values[0],
+        )
+    if kind not in ("Integer", "Real", "String"):
+        raise ValueError(f"[ERROR] Attribute {name!r} has no type the engine knows.")
+    number = float if kind == "Real" else int
+    try:
+        low = number(data.get("min_value"))
+        high = number(data.get("max_value"))
+    except (TypeError, ValueError):
+        raise ValueError(f"[ERROR] Attribute {name!r} needs a numeric min and max.")
+    if low > high:
+        raise ValueError(f"[ERROR] Attribute {name!r} has min above max.")
+    if kind == "String":
+        # The range is the lengths it may have; a string domain lists no
+        # range, so the engine tells it from a number.
+        return Attribute(
+            name=name,
+            domain=Domain(ranges=None, elements=None),
+            default_value="x" * low,
+        )
+    return Attribute(
+        name=name,
+        domain=Domain(ranges=[Range(low, high)], elements=None),
+        default_value=low,
+    )
 
 
 @dataclass
@@ -97,6 +147,11 @@ class Params:
 
         if not self.TYPE_LEVEL:
             self.STRING_CONSTRAINTS = False
+
+        self.ATTRIBUTES_LIST = [
+            attribute_from_dict(a) if isinstance(a, dict) else a
+            for a in self.ATTRIBUTES_LIST
+        ]
 
         # --- Relation probability sum validation ---
         total = (

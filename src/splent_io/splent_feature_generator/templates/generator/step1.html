@@ -28,9 +28,13 @@
                 {{ info("Prefix used when naming the generated UVL files (e.g. 'fm' produces fm0.uvl, fm1.uvl…).") }}
             </label>
             <input type="text" id="name_prefix" name="name_prefix"
-                   placeholder="fm"
+                   placeholder="fm" maxlength="64" pattern="[A-Za-z0-9_\-]*"
                    value="{{ values.get('name_prefix', '') }}"
                    class="form-control">
+            <div class="form-text">Letters, digits, '-' and '_', up to 64.</div>
+            {% if errors.get('name_prefix') %}
+                <div class="text-danger small mt-1">{{ errors['name_prefix'] }}</div>
+            {% endif %}
         </div>
 
         {% if errors.get('global') %}

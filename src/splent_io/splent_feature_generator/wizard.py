@@ -3,11 +3,111 @@
 Per-step form validators, session-state (de)serialisation and the param-dict
 builders. Pure functions plus Flask-session helpers, kept out of the route
 handlers so the routes stay thin.
+
+Three things live in the session. ``params`` is what the browser generates
+from, written only through store_params (params.clean_params decides what
+it may hold). ``wizard`` keeps a step's form as typed, so a page that failed
+its validation draws the visitor's values again: only the fields that step
+has, each cut to MAX_FORM_VALUE characters. ``wizard_done`` lists the steps
+whose values passed their validator, and step 6 and params-json ask for all
+of them (steps_missing).
 """
+
+import re
 
 from flask import session
 
+from splent_io.splent_feature_generator.params import (
+    MAX_FEATURES,
+    MAX_MANUAL_ATTRIBUTES,
+    MAX_PREFIX,
+    MAX_SEED,
+    PREFIX_SHAPE,
+    clean_params,
+)
+
 TOTAL_STEPS = 6
+
+#: The fields each step's form has, the only ones its saved state keeps.
+STEP_FIELDS = {
+    1: ("num_models_val", "seed", "name_prefix"),
+    2: (
+        "boolean_level",
+        "arithmetic_level",
+        "type_level",
+        "feature_cardinality",
+        "aggregate_functions",
+        "string_constraints",
+        "group_cardinality",
+    ),
+    3: (
+        "num_features_min",
+        "num_features_max",
+        "max_tree_depth",
+        "dist_optional",
+        "dist_mandatory",
+        "dist_alternative",
+        "dist_or",
+        "dist_group_cardinality",
+        "group_cardinality_min",
+        "group_cardinality_max",
+        "prob_fc",
+        "min_feature_cardinality",
+        "max_feature_cardinality",
+    ),
+    4: (
+        "num_constraints_min",
+        "num_constraints_max",
+        "extra_constraint_repr",
+        "vars_per_ctc_min",
+        "vars_per_ctc_max",
+        "prob_not",
+        "prob_and",
+        "prob_or",
+        "prob_implies",
+        "prob_equiv",
+        "prob_plus",
+        "prob_minus",
+        "prob_times",
+        "prob_div",
+        "prob_sum",
+        "prob_avg",
+        "prob_eq",
+        "prob_lt",
+        "prob_gt",
+        "prob_leq",
+        "prob_geq",
+        "prob_len",
+        "ctc_dist_boolean",
+        "ctc_dist_integer",
+        "ctc_dist_real",
+        "ctc_dist_string",
+        # Mirrors of step 2's levels the page posts back.
+        "arithmetic_level",
+        "aggregate_functions",
+        "type_level",
+        "string_constraints",
+    ),
+    5: (
+        "random_attributes",
+        "min_attributes",
+        "max_attributes",
+        "dist_boolean",
+        "dist_integer",
+        "dist_real",
+        "dist_string",
+    ),
+    6: ("ensure_satisfiable", "feature_count_suffix", "constraint_count_suffix"),
+}
+
+#: The fields of a manual attribute card on step 5, numbered from 0.
+MANUAL_ATTRIBUTE_FIELD = re.compile(
+    r"^attr_(name|type|attach_prob|use_in_constraints|value|value_true"
+    r"|value_false|min_value|max_value)_(\d{1,3})$"
+)
+
+#: The longest value a saved form keeps.
+MAX_FORM_VALUE = 64
 
 STEP4_UI_DEFAULTS = {
     # Arithmetic (without aggregates)
@@ -51,13 +151,31 @@ def _safe_float(value, default=0.0):
         return fallback
 
 
+def _step_field(step: int, key: str) -> bool:
+    if key in STEP_FIELDS.get(step, ()):
+        return True
+    if step != 5:
+        return False
+    match = MANUAL_ATTRIBUTE_FIELD.match(key)
+    return bool(match) and int(match.group(2)) < MAX_MANUAL_ATTRIBUTES
+
+
 def save_step_state(step: int, form, checkbox_fields=None):
-    """Cache raw form values so we can repaint the page if validation fails."""
+    """Cache raw form values so we can repaint the page if validation fails.
+
+    Only the fields the step's form has (STEP_FIELDS, and step 5's attribute
+    cards), each cut to MAX_FORM_VALUE characters: the routes are public,
+    and the whole posted form used to be kept, any key and any size."""
     checkbox_fields = checkbox_fields or []
     wizard = session.get("wizard", {})
-    data = dict(form)
+    data = {
+        key: str(value)[:MAX_FORM_VALUE]
+        for key, value in form.items()
+        if _step_field(step, key)
+    }
     for cb in checkbox_fields:
-        data[cb] = cb in form
+        if _step_field(step, cb):
+            data[cb] = cb in form
     wizard[str(step)] = data
     session["wizard"] = wizard
 
@@ -74,6 +192,46 @@ def load_step_state(step: int, defaults: dict):
     out = defaults.copy()
     out.update(saved)
     return out
+
+
+# ─── What the browser generates from, and which steps it went through ────
+
+
+def store_params(params_dict: dict, step: int) -> None:
+    """Keep ``params_dict`` as the session's params, after step ``step``
+    passed its validator, and mark the step done.
+
+    A step that changes what was stored makes the later steps go through
+    their validators again (forget_step): they were validated against what
+    this one said before, and a feature tree with fewer features, say, may
+    not hold the constraints step 4 accepted.
+    """
+    cleaned = clean_params(params_dict)
+    if cleaned != clean_params(session.get("params")):
+        for later in range(step + 1, TOTAL_STEPS + 1):
+            forget_step(later)
+    session["params"] = cleaned
+    done = set(session.get("wizard_done") or ())
+    done.add(step)
+    session["wizard_done"] = sorted(done)
+
+
+def forget_step(step: int) -> None:
+    """Step ``step`` has to pass its validator again."""
+    done = [s for s in (session.get("wizard_done") or ()) if s != step]
+    session["wizard_done"] = done
+
+
+def steps_missing(before: int) -> list[int]:
+    """The steps before ``before`` that have not passed their validator."""
+    done = set(session.get("wizard_done") or ())
+    return [step for step in range(1, before) if step not in done]
+
+
+def reset_wizard() -> None:
+    """Start a new run: no params, no saved forms, no step done."""
+    for key in ("params", "wizard", "wizard_done"):
+        session.pop(key, None)
 
 
 # ─── Validators ───────────────────────────────────────────────────────────
@@ -98,8 +256,19 @@ def validate_step1_form(form):
         seed = int(seed_val)
         if seed <= 0:
             errors["seed"] = "Seed must be a positive integer."
+        elif seed > MAX_SEED:
+            errors["seed"] = f"Seed cannot exceed {MAX_SEED}."
     except Exception:
         errors["seed"] = "Seed must be a positive integer."
+
+    # It starts every file name in the ZIP.
+    prefix = form.get("name_prefix", "").strip()
+    if len(prefix) > MAX_PREFIX:
+        errors["name_prefix"] = f"Name prefix has at most {MAX_PREFIX} characters."
+    elif not PREFIX_SHAPE.match(prefix):
+        errors["name_prefix"] = (
+            "Name prefix may only have letters, digits, '-' and '_'."
+        )
 
     for k in form:
         values[k] = form[k]
@@ -161,6 +330,8 @@ def validate_step3_form(form, params_dict=None):
         max_features = int(form.get("num_features_max", "").strip())
         if max_features < 1:
             errors["num_features_max"] = "Max. features must be at least 1."
+        elif max_features > MAX_FEATURES:
+            errors["num_features_max"] = f"Max. features cannot exceed {MAX_FEATURES}."
     except Exception:
         max_features = None
         errors["num_features_max"] = "Max. features must be an integer."
@@ -271,6 +442,28 @@ def validate_step3_form(form, params_dict=None):
                 errors["prob_fc"] = (
                     "Attach probability must be a number between 0 and 1."
                 )
+        # Read as whole numbers when the step is stored, so a word here
+        # answered 500.
+        bounds = {}
+        for key in ("min_feature_cardinality", "max_feature_cardinality"):
+            raw = form.get(key)
+            if raw is None or not str(raw).strip():
+                continue
+            try:
+                bounds[key] = int(str(raw).strip())
+            except ValueError:
+                errors[key] = "Feature cardinality must be a whole number."
+                continue
+            if not (0 <= bounds[key] <= MAX_FEATURES):
+                errors[key] = (
+                    f"Feature cardinality must be between 0 and {MAX_FEATURES}."
+                )
+        if (
+            len(bounds) == 2
+            and not errors.get("max_feature_cardinality")
+            and bounds["min_feature_cardinality"] > bounds["max_feature_cardinality"]
+        ):
+            errors["max_feature_cardinality"] = "Feature cardinality max must be ≥ min."
 
     for k in form:
         values[k] = form[k]
@@ -299,6 +492,10 @@ def validate_step4_form(form, max_features: int = 10000, params_dict=None):
         max_constraints = int(form.get("num_constraints_max", "").strip())
         if max_constraints < 1:
             errors["num_constraints_max"] = "Max. constraints must be at least 1."
+        elif max_constraints > MAX_FEATURES:
+            errors["num_constraints_max"] = (
+                f"Max. constraints cannot exceed {MAX_FEATURES}."
+            )
     except Exception:
         max_constraints = None
         errors["num_constraints_max"] = "Max. constraints must be an integer."
