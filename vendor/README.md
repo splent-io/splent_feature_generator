@@ -3,7 +3,8 @@
 uvlhub's random UVL feature-model generator, kept in-tree. It came into
 uvlhub with the random wizard (monolith commit 1da2fce) and was rewritten
 there (7a58a6f). The feature never imports it at runtime: the browser
-installs `assets/js/fm_generator-<version>-py3-none-any.whl` into Pyodide
+installs `fm_generator-<version>-py3-none-any.whl`, which the feature keeps
+in `frontend/wheels/` and serves from `assets/dist/pyodide/`, into Pyodide
 and runs it there. This source is what that wheel is built from, and what
 the engine and contract tests exercise.
 
@@ -24,13 +25,16 @@ satisfiable), and builds the manual attributes the wizard keeps as dicts. With t
 feature root:
 
 ```bash
-git rm src/splent_io/splent_feature_generator/assets/js/fm_generator-*.whl
-pip wheel ./vendor --no-deps -w src/splent_io/splent_feature_generator/assets/js
+git rm frontend/wheels/fm_generator-*.whl
+pip wheel ./vendor --no-deps -w frontend/wheels
+sha256sum frontend/wheels/fm_generator-*.whl
 ```
 
-Then put the new file name in `WHEELS` in `assets/js/scripts.js` and
-recompile the bundle. `tests/unit/test_vendor_wheel.py` fails until the
-wheel, its name in `WHEELS` and the source agree.
+Then put the new file name in `WHEELS` in `assets/js/scripts.js`, and the
+new version, file name and sha256 in its entry of `splent.vendored` in
+`frontend/package.json`, and recompile the bundle.
+`tests/unit/test_vendor_wheel.py` fails until the wheel, its declaration,
+its name in `WHEELS` and the source agree.
 
 ## License
 

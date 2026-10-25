@@ -75,6 +75,6 @@
 {% endblock %}
 
 {% block scripts %}
-<!-- Icons, which the generator draws itself (see ui.js). -->
-<script src="{{ url_for('generator.assets', subfolder='js', filename='ui.js') }}"></script>
+{# Icons, which the generator draws itself (see ui.js). #}
+{{ feature_script('generator', 'ui') }}
 {% endblock %}

@@ -11,11 +11,12 @@
 //                 product serves both, and everything below tolerates its
 //                 absence.
 //
-//   2. WebLLM   — lives in llm-worker.js. A Web Worker loads a small coder
-//                 model (Qwen 2.5 Coder 0.5B / 1.5B / 3B / 7B) from esm.run,
-//                 keeps weights in IndexedDB for next visits, and runs
-//                 inference through WebGPU. The user's machine does all
-//                 the compute; uvlhub.io serves zero tokens.
+//   2. WebLLM   — lives in llm-worker.js, a module worker the build
+//                 bundles with WebLLM. It loads a small coder model
+//                 (Qwen 2.5 Coder 0.5B / 1.5B / 3B / 7B) from the hosts
+//                 its config names, keeps weights in IndexedDB for next
+//                 visits, and runs inference through WebGPU. The user's
+//                 machine does all the compute; the hub serves zero tokens.
 //
 //   3. Pyodide  — reuses the runtime already booted by scripts.js and exposed
 //                 on window.generatorRuntime (flamapy wheels are already
@@ -23,9 +24,9 @@
 //                 UVLReader to separate syntactically valid variants from
 //                 broken ones.
 //
-// The script does not use ES modules or npm imports on its own so we can
-// avoid touching the webpack config — it loads as a classic <script> from
-// the llm.html template.
+// It is an entry of the feature's build (llm_page), a classic script the
+// llm.html template draws with feature_script. The worker's URL is the one
+// the build gives its chunk, which new URL(..., import.meta.url) names.
 
 (function () {
     "use strict";
@@ -1617,11 +1618,11 @@
 
     function ensureWorker() {
         if (worker) return worker;
-        // Module worker: enables `import` inside the worker file itself so
-        // it can pull WebLLM from esm.run on demand.
+        // A module worker, in a chunk of its own the build writes beside
+        // this bundle, with WebLLM inside: nothing of it loads until here.
         worker = new Worker(
-            "/generator/js/llm-worker.js",
-            { type: "module" }
+            new URL("./llm-worker.js", import.meta.url),
+            { type: "module", name: "llm_worker" }
         );
         worker.onmessage = (ev) => {
             const data = ev.data || {};

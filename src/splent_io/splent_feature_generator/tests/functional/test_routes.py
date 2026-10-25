@@ -59,19 +59,23 @@ def test_llm_page_drops_hub_search_without_explore_or_hubfile(
     assert b'id="llm_seed"' in response.data
 
 
-_CODEMIRROR = re.compile(rb'(?:href|src)="(?P<url>[^"]*codemirror[^"]*)"')
+_FROM_THE_PAGE = re.compile(rb'<(?:script|link)\b[^>]*(?:href|src)="(?P<url>[^"]+)"')
 
 
 @pytest.mark.parametrize("page", ["/generator/random/step1", "/generator/llm"])
 def test_the_view_dialogs_codemirror_comes_from_the_feature(test_client, page):
-    """CodeMirror ships in assets/vendor with its licence: the page links
-    its two stylesheets and five scripts there, asks no other site for
-    them, and the feature serves every one."""
+    """CodeMirror comes from npm, in the feature's uvl_editor bundle: the
+    page links its stylesheet and its script from the feature's dist/,
+    asks no other site for anything, and the feature serves both."""
     response = test_client.get(page)
     assert response.status_code == 200
-    urls = [m.group("url").decode() for m in _CODEMIRROR.finditer(response.data)]
+    urls = [m.group("url").decode() for m in _FROM_THE_PAGE.finditer(response.data)]
 
-    assert len(urls) == 7
-    for url in urls:
-        assert url.startswith("/generator/vendor/codemirror-5.65.16/"), url
+    editor = [url for url in urls if "uvl_editor" in url]
+    assert sorted(url.split("?")[0] for url in editor) == [
+        "/generator/dist/uvl_editor.bundle.js",
+        "/generator/dist/uvl_editor.css",
+    ]
+    for url in editor:
         assert test_client.get(url).status_code == 200, url
+    assert not [url for url in urls if url.startswith(("http:", "https:", "//"))]

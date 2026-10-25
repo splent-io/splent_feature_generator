@@ -1,14 +1,18 @@
 """The wheel the browser installs is the vendored source, built.
 
-Pyodide installs assets/js/fm_generator-<version>-py3-none-any.whl and never
-sees vendor/, so a source change that skips the rebuild in vendor/README.md
-passes the engine tests and never reaches a user. The wheel served before
+Pyodide installs fm_generator-<version>-py3-none-any.whl, which the feature
+keeps in frontend/wheels/ and the build serves from assets/dist/pyodide/
+(splent.vendored in frontend/package.json), and never sees vendor/, so a
+source change that skips the rebuild in vendor/README.md passes the engine
+tests and never reaches a user. The wheel served before
 0.1.0 was such a build: its error messages were the Spanish ones the source
 had already replaced. These tests read the wheel as a zip, so they need
 neither flamapy nor fm_generator installed, except the import check.
 """
 
+import hashlib
 import importlib
+import json
 import pkgutil
 import re
 import tomllib
@@ -20,13 +24,14 @@ import pytest
 _HERE = Path(__file__).resolve()
 _FEATURE = _HERE.parents[2]
 _VENDOR = _HERE.parents[5] / "vendor"
+_FRONTEND = _HERE.parents[5] / "frontend"
 
 if not (_VENDOR / "pyproject.toml").is_file():
     pytest.skip("vendor/ lives in the repository only", allow_module_level=True)
 
 _PROJECT = tomllib.loads((_VENDOR / "pyproject.toml").read_text())["project"]
 _WHEEL_NAME = f"fm_generator-{_PROJECT['version']}-py3-none-any.whl"
-_WHEEL = _FEATURE / "assets" / "js" / _WHEEL_NAME
+_WHEEL = _FRONTEND / "wheels" / _WHEEL_NAME
 _DIST_INFO = f"fm_generator-{_PROJECT['version']}.dist-info"
 
 
@@ -54,6 +59,18 @@ def test_wheel_is_the_one_scripts_js_installs():
     wheels = re.search(r"const WHEELS = \[(.*?)\];", scripts, re.S).group(1)
     assert f'"{_WHEEL_NAME}"' in wheels
     assert _metadata()["Version"] == [_PROJECT["version"]]
+
+
+def test_the_feature_declares_the_wheel_it_keeps():
+    """splent.vendored names this file, where it is served, and its sha256,
+    which the release checks it against."""
+    pkg = json.loads((_FRONTEND / "package.json").read_text())
+    (entry,) = [e for e in pkg["splent"]["vendored"] if e["name"] == _PROJECT["name"]]
+    assert entry["version"] == _PROJECT["version"]
+    assert entry["license"] == _PROJECT["license"]
+    assert entry["from"] == f"wheels/{_WHEEL_NAME}"
+    assert entry["path"] == f"dist/pyodide/{_WHEEL_NAME}"
+    assert entry["sha256"] == hashlib.sha256(_WHEEL.read_bytes()).hexdigest()
 
 
 def test_wheel_modules_are_the_vendored_source():

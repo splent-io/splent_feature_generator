@@ -1,0 +1,269 @@
+{
+  "name": "@splent-io/splent_feature_generator",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": "^24.22.1",
+    "npm": "^11.19.1"
+  },
+  "dependencies": {
+    "@mlc-ai/web-llm": "0.2.86",
+    "codemirror": "5.65.16",
+    "file-saver": "2.0.5",
+    "jszip": "3.10.1",
+    "nouislider": "15.8.1",
+    "pyodide": "0.27.7"
+  },
+  "splent": {
+    "schema": 1,
+    "entries": {
+      "generator": {
+        "import": "./js/scripts.js",
+        "type": "module"
+      },
+      "ui": {
+        "import": "./js/ui.js",
+        "type": "module"
+      },
+      "wizard": {
+        "import": "./js/wizard.js",
+        "type": "module"
+      },
+      "wizard_spa": {
+        "import": "./js/wizard-spa.js",
+        "type": "module"
+      },
+      "uvl_editor": {
+        "import": "./js/uvl-editor.js",
+        "type": "module"
+      },
+      "llm_page": {
+        "import": "./js/llm-page.js",
+        "type": "module"
+      }
+    },
+    "shell": {
+      "bootstrap": "^5.2.0",
+      "bootstrap-css": "^5.2.0",
+      "icons": "feather"
+    },
+    "csp": {
+      "script-src": [
+        "'wasm-unsafe-eval'"
+      ],
+      "connect-src": [
+        "https://huggingface.co",
+        "https://*.huggingface.co",
+        "https://*.hf.co",
+        "https://raw.githubusercontent.com"
+      ]
+    },
+    "vendored": [
+      {
+        "name": "afmparser",
+        "version": "1.0.3",
+        "license": "GPL-3.0-only",
+        "source": "pypi",
+        "path": "dist/pyodide/afmparser-1.0.3-py3-none-any.whl",
+        "sha256": "f5cc98f7e8c66525aaee3cad172af14067ae2e91c0291c6c86d265272b9ed4b8"
+      },
+      {
+        "name": "antlr4-python3-runtime",
+        "version": "4.13.1",
+        "license": "BSD-3-Clause",
+        "source": "pypi",
+        "path": "dist/pyodide/antlr4_python3_runtime-4.13.1-py3-none-any.whl",
+        "sha256": "78ec57aad12c97ac039ca27403ad61cb98aaec8a3f9bb8144f889aa0fa28b943"
+      },
+      {
+        "name": "astutils",
+        "version": "0.0.6",
+        "license": "BSD-3-Clause",
+        "source": "https://pypi.org/project/astutils/0.0.6/ (built from its sdist, the only file PyPI has)",
+        "from": "wheels/astutils-0.0.6-py3-none-any.whl",
+        "path": "dist/pyodide/astutils-0.0.6-py3-none-any.whl",
+        "sha256": "ed2faf6728ea823e9ebfef45f4b09dc4665b27889013921fb574db22a545d37e"
+      },
+      {
+        "name": "blinker",
+        "version": "1.9.0",
+        "license": "MIT",
+        "source": "pypi",
+        "path": "dist/pyodide/blinker-1.9.0-py3-none-any.whl",
+        "sha256": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc"
+      },
+      {
+        "name": "dd",
+        "version": "0.5.7",
+        "license": "BSD-3-Clause",
+        "source": "https://pypi.org/project/dd/0.5.7/ (built from its sdist: PyPI has no pure wheel)",
+        "from": "wheels/dd-0.5.7-py3-none-any.whl",
+        "path": "dist/pyodide/dd-0.5.7-py3-none-any.whl",
+        "sha256": "ceb2b53c009b1a107617fe700db0f4d41bb9fa24380932669e5631b0e1806aa3"
+      },
+      {
+        "name": "flamapy-bdd",
+        "version": "2.5.0",
+        "license": "GPL-3.0-or-later",
+        "source": "pypi",
+        "path": "dist/pyodide/flamapy_bdd-2.5.0-py3-none-any.whl",
+        "sha256": "17be1fb726c799f448fea74124aeda2d6cfb0a7988ea1d56a5ba6555a031393e"
+      },
+      {
+        "name": "flamapy-fm",
+        "version": "2.5.0",
+        "license": "GPL-3.0-or-later",
+        "source": "pypi",
+        "path": "dist/pyodide/flamapy_fm-2.5.0-py3-none-any.whl",
+        "sha256": "58d8a2031e8399620b19d0c0d2a0b124624912feed6127146771d81f479aabe4"
+      },
+      {
+        "name": "flamapy-fw",
+        "version": "2.5.0",
+        "license": "GPL-3.0-or-later",
+        "source": "pypi",
+        "path": "dist/pyodide/flamapy_fw-2.5.0-py3-none-any.whl",
+        "sha256": "367768ea83594ade32f3c31fdd4526bc5dbae354ea71614e231548bb75550e8a"
+      },
+      {
+        "name": "flamapy-sat",
+        "version": "2.5.0",
+        "license": "GPL-3.0-or-later",
+        "source": "pypi",
+        "path": "dist/pyodide/flamapy_sat-2.5.0-py3-none-any.whl",
+        "sha256": "895175d13cf3d86efcb5193e5f9b19253974852cd6050040a4f9b3f45b6dda67"
+      },
+      {
+        "name": "flamapy",
+        "version": "2.5.0",
+        "license": "GPL-3.0-or-later",
+        "source": "pypi",
+        "path": "dist/pyodide/flamapy-2.5.0-py3-none-any.whl",
+        "sha256": "2450a95a721d83f1ead5cec1f45c6d5b06651b5968e09a488f9692be0f1af522"
+      },
+      {
+        "name": "flask",
+        "version": "3.1.0",
+        "license": "BSD-3-Clause",
+        "source": "pypi",
+        "path": "dist/pyodide/flask-3.1.0-py3-none-any.whl",
+        "sha256": "d667207822eb83f1c4b50949b1623c8fc8d51f2341d65f72e1a1815397551136"
+      },
+      {
+        "name": "fm_generator",
+        "version": "0.0.3",
+        "license": "GPL-3.0-or-later",
+        "source": "vendor/ of this repository (vendor/README.md)",
+        "from": "wheels/fm_generator-0.0.3-py3-none-any.whl",
+        "path": "dist/pyodide/fm_generator-0.0.3-py3-none-any.whl",
+        "sha256": "3e41a0218241b903cdeea80c9b85db71c12a2ad88125cfcab4f550c1d5e42936"
+      },
+      {
+        "name": "graphviz",
+        "version": "0.20",
+        "license": "MIT",
+        "source": "pypi",
+        "path": "dist/pyodide/graphviz-0.20-py3-none-any.whl",
+        "sha256": "62c5f48bcc534a45b4588c548ff75e419c1f1f3a33d31a91796ae80a7f581e4a"
+      },
+      {
+        "name": "itsdangerous",
+        "version": "2.2.0",
+        "license": "BSD-3-Clause",
+        "source": "pypi",
+        "path": "dist/pyodide/itsdangerous-2.2.0-py3-none-any.whl",
+        "sha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef"
+      },
+      {
+        "name": "networkx",
+        "version": "3.4.2",
+        "license": "BSD-3-Clause",
+        "source": "pypi",
+        "path": "dist/pyodide/networkx-3.4.2-py3-none-any.whl",
+        "sha256": "df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f"
+      },
+      {
+        "name": "ply",
+        "version": "3.11",
+        "license": "BSD-3-Clause",
+        "source": "pypi",
+        "path": "dist/pyodide/ply-3.11-py2.py3-none-any.whl",
+        "sha256": "096f9b8350b65ebd2fd1346b12452efe5b9607f7482813ffca50c22722a807ce"
+      },
+      {
+        "name": "pydot",
+        "version": "4.0.0",
+        "license": "MIT",
+        "source": "pypi",
+        "path": "dist/pyodide/pydot-4.0.0-py3-none-any.whl",
+        "sha256": "cf86e13a6cfe2a96758a9702537f77e0ac1368db8ef277b4d3b34473ea425c97"
+      },
+      {
+        "name": "python-sat",
+        "version": "1.8.dev17",
+        "license": "MIT",
+        "source": "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/python_sat-1.8.dev17-cp312-cp312-pyodide_2024_0_wasm32.whl",
+        "path": "dist/pyodide/python_sat-1.8.dev17-cp312-cp312-pyodide_2024_0_wasm32.whl",
+        "sha256": "32594022aef9c142209a28527351575f091c0d0e573bda3c296461e2699f40c0"
+      },
+      {
+        "name": "setuptools",
+        "version": "80.9.0",
+        "license": "MIT",
+        "source": "pypi",
+        "path": "dist/pyodide/setuptools-80.9.0-py3-none-any.whl",
+        "sha256": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922"
+      },
+      {
+        "name": "six",
+        "version": "1.17.0",
+        "license": "MIT",
+        "source": "pypi",
+        "path": "dist/pyodide/six-1.17.0-py2.py3-none-any.whl",
+        "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+      },
+      {
+        "name": "uvlparser",
+        "version": "2.5.0",
+        "license": "GPL-3.0-only",
+        "source": "pypi",
+        "path": "dist/pyodide/uvlparser-2.5.0-py3-none-any.whl",
+        "sha256": "783391510eb9379a5a7d4a8c1d1df2f0f90060e1c2480819855966667d93c502"
+      },
+      {
+        "name": "werkzeug",
+        "version": "3.1.3",
+        "license": "BSD-3-Clause",
+        "source": "pypi",
+        "path": "dist/pyodide/werkzeug-3.1.3-py3-none-any.whl",
+        "sha256": "54b78bf3716d19a65be4fceccc0d1d7b89e608834989dfae50ea87564639213e"
+      },
+      {
+        "name": "micropip",
+        "version": "0.9.0",
+        "license": "MPL-2.0",
+        "source": "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/micropip-0.9.0-py3-none-any.whl",
+        "path": "dist/pyodide/micropip-0.9.0-py3-none-any.whl",
+        "sha256": "034f22763607744f982d2911170c50b496a38b8ba0535e5a09618475b1d7b051"
+      },
+      {
+        "name": "packaging",
+        "version": "24.2",
+        "license": "Apache-2.0 OR BSD-2-Clause",
+        "source": "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/packaging-24.2-py3-none-any.whl",
+        "path": "dist/pyodide/packaging-24.2-py3-none-any.whl",
+        "sha256": "fbf6a5ace596eb8e28fe0089ecfc0bca2eb3930563e9ca06acb98ea5302b99f7"
+      }
+    ],
+    "licenseTexts": {
+      "pyodide": [
+        "licenses/pyodide.LICENSE",
+        "licenses/pyodide-CPython.LICENSE"
+      ],
+      "antlr4-python3-runtime": "licenses/antlr4-python3-runtime.LICENSE",
+      "ply": "licenses/ply.LICENSE",
+      "uvlparser": "licenses/uvlparser.LICENSE",
+      "python-sat": "licenses/python_sat-solvers.NOTICE"
+    }
+  }
+}

@@ -220,18 +220,13 @@
 {% endblock %}
 
 {% block scripts %}
-<!-- Icons and tooltips, which the generator draws and starts itself (see ui.js). -->
-<script src="{{ url_for('generator.assets', subfolder='js', filename='ui.js') }}"></script>
-<!-- Pyodide runtime — same pattern as the random generator's index.html. We
-     need it because the LLM page validates every candidate with flamapy. -->
-<script type="module">
-    import { loadPyodide } from "{{ url_for('generator.assets', subfolder='js', filename='pyodide/pyodide.mjs') }}";
-    window.loadPyodide = loadPyodide;
-</script>
-<script type="module" src="{{ url_for('generator.assets', subfolder='dist', filename='generator.bundle.js') }}"></script>
-{# CodeMirror + UVL mode — used by the "View" variant preview modal. #}
+{# The generator's bundles, in this order: icons and tooltips (ui.js); the
+   Pyodide runtime, the same as the random generator's, which validates
+   every candidate with flamapy; CodeMirror and the UVL mode of the "View"
+   dialog; and the page's controller, which drives the seed picker and the
+   WebLLM worker and reuses window.generatorRuntime. #}
+{{ feature_script('generator', 'ui') }}
+{{ feature_script('generator') }}
 {% include "generator/_codemirror_uvl.html" %}
-<!-- LLM page controller: orchestrates UVLRepo seed picker, WebLLM worker,
-     and reuses window.generatorRuntime for flamapy validation. -->
-<script src="{{ url_for('generator.assets', subfolder='js', filename='llm-page.js') }}"></script>
+{{ feature_script('generator', 'llm_page') }}
 {% endblock %}

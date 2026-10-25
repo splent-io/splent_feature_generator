@@ -3,9 +3,9 @@
 {% block title %}Generate random feature models{% endblock %}
 
 {% block head %}
-{# noUiSlider's own rules, from the copy the bundle imports (assets/vendor),
-   and the generator's (the stepper, the sliders, the result list). #}
-<link rel="stylesheet" href="{{ url_for('generator.assets', subfolder='vendor', filename='nouislider-15.8.1.min.css') }}">
+{# noUiSlider's own rules, from the copy the bundle imports (npm), and the
+   generator's (the stepper, the sliders, the result list). #}
+{{ feature_style('generator') }}
 <link rel="stylesheet" href="{{ url_for('generator.assets', subfolder='css', filename='generator.css') }}">
 {% endblock %}
 
@@ -109,18 +109,16 @@
 {% endblock %}
 
 {% block scripts %}
-<!-- Icons and tooltips, which the generator draws and starts itself (see ui.js). -->
-<script src="{{ url_for('generator.assets', subfolder='js', filename='ui.js') }}"></script>
-<!-- Wizard helpers (auto-clamp + probability groups). -->
-<script src="{{ url_for('generator.assets', subfolder='js', filename='wizard.js') }}"></script>
-<!-- SPA navigation: intercept step submits so Pyodide survives across steps. -->
-<script src="{{ url_for('generator.assets', subfolder='js', filename='wizard-spa.js') }}"></script>
-<!-- Pyodide runtime (persists for the whole wizard session, boots once, reused for every generation). -->
-<script type="module">
-    import { loadPyodide } from "{{ url_for('generator.js_asset', filename='pyodide/pyodide.mjs') }}";
-    window.loadPyodide = loadPyodide;
-</script>
-<script type="module" src="{{ url_for('generator.assets', subfolder='dist', filename='generator.bundle.js') }}"></script>
+{# The generator's bundles (frontend/package.json), modules that run in this
+   order once the page is parsed: icons and tooltips, which the generator
+   draws and starts itself (ui.js); the wizard helpers (auto-clamp,
+   probability groups); the in-place navigation that keeps Pyodide alive
+   across steps; and the runtime itself, which boots once and serves every
+   generation. #}
+{{ feature_script('generator', 'ui') }}
+{{ feature_script('generator', 'wizard') }}
+{{ feature_script('generator', 'wizard_spa') }}
+{{ feature_script('generator') }}
 {# CodeMirror + UVL mode — loaded once here (outside the wizard swap area)
    so SPA navigations between steps don't re-insert its <link>/<script>
    nodes on every step change. Needed by step6's "View" variant preview. #}

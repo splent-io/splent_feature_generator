@@ -19,8 +19,8 @@ the Jinja tags is checked as well.
 
 It reads templates/, assets/ and the Python modules, which drew the sidebar
 entry as markup, leaving out vendor/ (libraries the feature ships as they
-come), the built dist/, the Pyodide runtime in assets/js/pyodide/ and these
-tests, which name what they look for.
+come), the built dist/, which serves the Pyodide runtime in dist/pyodide/,
+and these tests, which name what they look for.
 """
 
 import re

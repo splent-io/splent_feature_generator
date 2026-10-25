@@ -1,17 +1,28 @@
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import noUiSlider from "nouislider";
+import "nouislider/dist/nouislider.css";
 
 // Generator runtime: Pyodide + required wheels + fmgen_wrapper.
 // Loaded ONCE per tab (cached on window.__generatorRuntime) and reused for every
 // generation. Started on import, so by the time the user reaches step 5 it is
 // usually ready. A modal gives the user visible feedback about what's happening.
 //
+// Pyodide's runtime, the wheels and fmgen_wrapper.py are served from
+// dist/pyodide/, beside this bundle: the build copies the runtime from npm
+// (frontend/webpack.extra.js), unmodified, and the wheels splent.vendored
+// declares in frontend/package.json, each checked against its sha256. The
+// runtime is imported where it is served, never bundled.
+//
 // python-sat is the one wheel with compiled code: the build Pyodide's own
-// package index lists for this runtime (pyodide/pyodide-lock.json names the
+// package index lists for this runtime (its pyodide-lock.json names the
 // same file and digest), installed like the rest. It is what "Ensure
-// satisfiable" asks, through flamapy's pysat metamodel; wheels.LICENSE has
-// the terms of the solvers compiled into it.
+// satisfiable" asks, through flamapy's pysat metamodel;
+// frontend/licenses/python_sat-solvers.NOTICE has the terms of the solvers
+// compiled into it.
+
+// dist/pyodide/, from the URL this bundle was loaded from.
+const PYODIDE = `${__webpack_public_path__}pyodide/`;
 
 const WHEELS = [
     "afmparser-1.0.3-py3-none-any.whl",
@@ -205,13 +216,10 @@ async function diagnoseWheelUrl(url) {
 // ─── Runtime boot ──────────────────────────────────────────────────────────
 
 async function bootRuntime() {
-    if (typeof window.loadPyodide !== "function") {
-        throw new Error("loadPyodide is not available. Make sure the page imports pyodide/pyodide.mjs before the generator bundle.");
-    }
-
     showModal();
     setModal({ title: "Preparing generator", msg: "Loading Python runtime…", subtle: "Pyodide 0.27", percent: 5 });
-    const pyodide = await window.loadPyodide({ indexURL: "/generator/js/pyodide" });
+    const { loadPyodide } = await import(/* webpackIgnore: true */ `${PYODIDE}pyodide.mjs`);
+    const pyodide = await loadPyodide({ indexURL: PYODIDE });
 
     setModal({ msg: "Preparing package manager…", percent: 10 });
     await pyodide.loadPackage("micropip");
@@ -220,7 +228,7 @@ async function bootRuntime() {
     setModal({ msg: "Installing Python packages…", percent: 15 });
     for (let i = 0; i < WHEELS.length; i++) {
         const wheel = WHEELS[i];
-        const wheelUrl = `/generator/js/${wheel}`;
+        const wheelUrl = `${PYODIDE}${wheel}`;
         pyodide.globals.set("wheel_url", wheelUrl);
         let lastErr = null;
         // One retry — most wheel install failures are transient (flaky network,
@@ -261,7 +269,7 @@ async function bootRuntime() {
     }
 
     setModal({ msg: "Loading generator wrapper…", subtle: "fmgen_wrapper.py", percent: 90 });
-    const wrapperSource = await (await fetch("/generator/js/fmgen_wrapper.py")).text();
+    const wrapperSource = await (await fetch(`${PYODIDE}fmgen_wrapper.py`)).text();
     await pyodide.runPythonAsync(wrapperSource);
 
     setModal({

@@ -1,8 +1,12 @@
 // llm-worker.js — Web Worker that runs WebLLM (LLM inference in WASM + WebGPU).
 //
-// Stays alive for the tab. Lazy-loads WebLLM from esm.run on first `init`,
-// then answers any number of `generate` requests. Three generation phases are
-// supported:
+// Stays alive for the tab, and answers any number of `generate` requests
+// once `init` loaded a model. WebLLM is bundled with it, from npm
+// (@mlc-ai/web-llm in frontend/package.json): the page starts this worker,
+// a module worker, only when it first needs it (llm-page.js), so nothing
+// of WebLLM loads before. The model's weights come from the hosts its
+// config names (Hugging Face, and the model library from GitHub), which
+// splent.csp lists. Three generation phases are supported:
 //   - features    (seed mode, infill): extend an existing UVL tree
 //   - constraints (seed mode, infill): append UVL cross-tree constraints
 //   - plan        (concept mode):      emit a JSON tree for a given domain
@@ -22,16 +26,13 @@
 //   features:    { phase, prefix, suffix, childIndent, temperature, seed, maxTokens }
 //   constraints: { phase, modelText, newFeatures,       temperature, seed, maxTokens }
 //   plan:        { phase, concept, targetFeatures, maxDepth, temperature, seed, maxTokens }
-//
-// Loaded as a module worker so we can use dynamic `import(...)`.
 
-let webllm = null;
+import * as webllm from "@mlc-ai/web-llm";
+
 let engine = null;
 let currentModel = null;
 
 async function loadWebllm() {
-    if (webllm) return webllm;
-    webllm = await import("https://esm.run/@mlc-ai/web-llm");
     return webllm;
 }
 
@@ -270,8 +271,8 @@ async function generate(payload) {
 
     // Earlier versions of this worker used
     //     request.response_format = { type: "json_object" }
-    // to get grammar-constrained JSON decoding. The WebLLM build pulled
-    // from esm.run throws
+    // to get grammar-constrained JSON decoding. The WebLLM build then
+    // pulled from esm.run threw
     //     BindingError: Cannot pass non-string to std::string
     //     at GrammarCompiler.CompileJSONSchema
     // inside xgrammar whenever that option is set, and because the error
