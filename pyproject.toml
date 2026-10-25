@@ -11,10 +11,6 @@ license = "GPL-3.0-or-later"
 license-files = ["COPYING"]
 
 dependencies = [
-    # shell(), which the pages extend, lives in the framework since 1.20.0,
-    # the site section the Generate models entry of the menu registry goes
-    # in arrived in 1.21.0, and feature_script, which draws the bundles from
-    # their manifest, in 1.28.0.
     "splent_framework>=1.28.0",
 ]
 
@@ -26,10 +22,6 @@ include-package-data = true
 where = ["src"]
 exclude = ["*.tests", "*.tests.*"]
 
-# What the build serves from assets/dist/pyodide/ beside the bundles, which
-# no pattern of MANIFEST.in takes: Pyodide's interpreter and standard
-# library, the wheels it installs (splent.vendored in frontend/package.json)
-# and the wrapper it runs.
 [tool.setuptools.package-data]
 "splent_io.splent_feature_generator" = [
     "assets/dist/pyodide/*.wasm",
@@ -41,13 +33,6 @@ exclude = ["*.tests", "*.tests.*"]
 [tool.splent]
 cli_version = "1.25.1"
 
-# ── Feature Contract (auto-generated) ────────────────────────────────────────
-# Run `splent feature:contract --write` to refresh it from the source.
-# A refresh keeps description, category, tags, env,
-# requires.features_manual (dependencies invisible to static analysis),
-# requires.features_optional (what the scan infers is added to it)
-# and provides.routes_manual (routes built from configuration at
-# registration time, which have no literal path to find in source).
 [tool.splent.contract]
 description = "Random and LLM-assisted UVL feature-model generator; models are built in the browser with Pyodide"
 archetype = "light"
@@ -86,18 +71,4 @@ csp      = { "script-src" = ["'wasm-unsafe-eval'"], "connect-src" = ["https://hu
 bundled  = { "@mlc-ai/web-llm" = "0.2.86 Apache-2.0", "codemirror" = "5.65.16 MIT", "file-saver" = "2.0.5 MIT", "jszip" = "3.10.1 (MIT OR GPL-3.0-or-later)", "nouislider" = "15.8.1 MIT", "pyodide" = "0.27.7 MPL-2.0", "webpack" = "5.112.2 MIT" }
 manifest_sha256 = "91af385676565634f424afc3183fef7fba905cfb90ed7ff1a2afbdab7deaf3e5"
 
-# ── Configuration ─────────────────────────────────────────────────────────────
-# What this feature reads from the environment, and what it falls back to.
-# One line per variable, the value being the default.
-#
-# This is where a default belongs, whether or not the feature ships a
-# container: docker/.env.example only exists for features that bring a
-# service, and a setting is not infrastructure. A product overrides any of
-# these in its own [tool.splent.config]; it never copies the ones it agrees
-# with. `splent product:env --merge` and `splent product:build` both read
-# this, so dev and deploy see the same values.
-#
-# Types map to what an env file can hold: true becomes "true", a list
-# becomes a comma separated string. Keys ending in _HOST_PORT get the
-# product's port offset, so two products can run at once.
 [tool.splent.config]
