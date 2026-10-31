@@ -429,3 +429,17 @@
 .uvl-preview .cm-uvl-op {
     color: #2563eb;
 }
+
+/* The status of the engine while it loads, in a corner, over nothing the
+   reader needs (scripts.js). */
+.gen-runtime-status {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1050;
+    width: min(20rem, calc(100vw - 2rem));
+}
+
+.gen-runtime-progress {
+    height: 0.4rem;
+}

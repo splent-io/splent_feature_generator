@@ -6,7 +6,7 @@ import "nouislider/dist/nouislider.css";
 // Generator runtime: Pyodide + required wheels + fmgen_wrapper.
 // Loaded ONCE per tab (cached on window.__generatorRuntime) and reused for every
 // generation. Started on import, so by the time the user reaches step 5 it is
-// usually ready. A modal gives the user visible feedback about what's happening.
+// usually ready. A panel in a corner says how far it is (see Status below).
 //
 // Pyodide's runtime, the wheels and fmgen_wrapper.py are served from
 // dist/pyodide/, beside this bundle: the build copies the runtime from npm
@@ -49,111 +49,75 @@ const WHEELS = [
     "werkzeug-3.1.3-py3-none-any.whl",
 ];
 
-// ─── Status modal ──────────────────────────────────────────────────────────
+// ─── Status of the engine ──────────────────────────────────────────────────
+//
+// The engine loads while the reader fills the steps, which need none of it:
+// a small panel in a corner says how far it is, and only Generate waits for
+// it (UXA-40). Ready, the panel says so and goes; failed, it stays with the
+// reason and a button that reloads the page. It is a status region, so a
+// screen reader hears it without being moved to it.
 
-let modalEl = null;
-let modalInstance = null;
+let panel = null;
 
-function ensureModal() {
-    if (modalEl) return modalEl;
-    modalEl = document.createElement("div");
-    modalEl.className = "modal fade";
-    modalEl.id = "generatorRuntimeModal";
-    modalEl.setAttribute("tabindex", "-1");
-    modalEl.setAttribute("aria-hidden", "true");
-    modalEl.innerHTML = `
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-body text-center py-5 px-4">
-                    <div id="genRuntimeIcon" class="mb-4">
-                        <div class="spinner-border text-primary" role="status" style="width: 3.5rem; height: 3.5rem;">
-                            <span class="visually-hidden">Loading…</span>
-                        </div>
-                    </div>
-                    <h3 id="genRuntimeTitle" class="fw-bold text-dark mb-2">Preparing generator</h3>
-                    <div id="genRuntimeMsg" class="text-muted fw-semibold fs-6 mb-4">Warming up the Python runtime…</div>
-                    <div class="progress gen-progress rounded-pill">
-                        <div id="genRuntimeBar" class="progress-bar bg-primary rounded-pill" role="progressbar" style="width: 0%;"></div>
-                    </div>
-                    <div id="genRuntimeSubtle" class="text-muted small fw-semibold mt-3">&nbsp;</div>
-                </div>
-            </div>
-        </div>
-    `;
-    document.body.appendChild(modalEl);
-    modalInstance = createModalInstance(modalEl);
-    return modalEl;
+function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
 }
 
-// The shell is expected to provide Bootstrap's Modal as window.bootstrap.
-// When it does not (a shell without the global, a bundle that failed to
-// load), the dialog is shown and hidden by hand instead. It only reports
-// progress, so a missing global must not stop the runtime from booting.
-function createModalInstance(el) {
-    const Modal = window.bootstrap && window.bootstrap.Modal;
-    if (Modal) return new Modal(el, { backdrop: "static", keyboard: false });
-    console.warn("window.bootstrap.Modal is missing; showing the generator status without it.");
-    el.setAttribute("role", "dialog");
-    el.setAttribute("aria-modal", "true");
-    return {
-        show() {
-            el.style.display = "block";
-            el.classList.add("show");
-            el.removeAttribute("aria-hidden");
-        },
-        hide() {
-            el.classList.remove("show");
-            el.style.display = "none";
-            el.setAttribute("aria-hidden", "true");
-        },
-    };
-}
-
-// The page's ui.js draws feather icons as SVG (see there). The bundle may
-// boot on a page without it, and then the dialog shows its text alone.
-function featherIcon(name) {
-    return window.generatorUi ? window.generatorUi.icon(name) : "";
+function ensurePanel() {
+    if (panel) return panel;
+    const root = element("div", "gen-runtime-status card shadow-sm");
+    root.id = "generatorRuntimeStatus";
+    root.setAttribute("role", "status");
+    root.setAttribute("aria-live", "polite");
+    const body = element("div", "card-body p-3");
+    const title = element("p", "fw-semibold small mb-1", "Preparing the generator");
+    const msg = element("p", "small text-muted mb-2", "");
+    const progress = element("div", "progress gen-runtime-progress");
+    progress.setAttribute("role", "progressbar");
+    progress.setAttribute("aria-label", "Preparing the generator");
+    progress.setAttribute("aria-valuemin", "0");
+    progress.setAttribute("aria-valuemax", "100");
+    const bar = element("div", "progress-bar");
+    progress.append(bar);
+    const subtle = element("p", "small text-muted mt-2 mb-0", "");
+    const reload = element("button", "btn btn-sm btn-light mt-2 d-none", "Reload the page");
+    reload.type = "button";
+    reload.addEventListener("click", () => window.location.reload());
+    body.append(title, msg, progress, subtle, reload);
+    root.append(body);
+    document.body.appendChild(root);
+    panel = { root, title, msg, progress, bar, subtle, reload };
+    return panel;
 }
 
 function setModal({ title, msg, subtle, percent, state }) {
-    ensureModal();
-    if (title !== undefined) modalEl.querySelector("#genRuntimeTitle").innerText = title;
-    if (msg   !== undefined) modalEl.querySelector("#genRuntimeMsg").innerText   = msg;
-    if (subtle !== undefined) modalEl.querySelector("#genRuntimeSubtle").innerText = subtle;
+    const p = ensurePanel();
+    if (title !== undefined) p.title.textContent = title;
+    if (msg !== undefined) p.msg.textContent = msg;
+    if (subtle !== undefined) p.subtle.textContent = subtle;
     if (percent !== undefined) {
-        const bar = modalEl.querySelector("#genRuntimeBar");
-        bar.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+        const value = Math.round(Math.max(0, Math.min(100, percent)));
+        p.bar.style.width = `${value}%`;
+        p.progress.setAttribute("aria-valuenow", String(value));
     }
     if (state) {
-        const icon = modalEl.querySelector("#genRuntimeIcon");
-        const bar  = modalEl.querySelector("#genRuntimeBar");
-        bar.classList.remove("bg-primary", "bg-success", "bg-danger");
-        if (state === "success") {
-            bar.classList.add("bg-success");
-            icon.innerHTML = `
-                <span class="gen-icon-tile gen-icon-tile-lg gen-icon-tile-success">${featherIcon("check-circle")}</span>`;
-        } else if (state === "error") {
-            bar.classList.add("bg-danger");
-            icon.innerHTML = `
-                <span class="gen-icon-tile gen-icon-tile-lg gen-icon-tile-danger">${featherIcon("x-circle")}</span>`;
-        } else {
-            bar.classList.add("bg-primary");
-            icon.innerHTML = `
-                <div class="spinner-border text-primary" role="status" style="width: 3.5rem; height: 3.5rem;">
-                    <span class="visually-hidden">Loading…</span>
-                </div>`;
-        }
+        p.bar.classList.toggle("bg-success", state === "success");
+        p.bar.classList.toggle("bg-danger", state === "error");
+        p.root.classList.toggle("border-danger", state === "error");
+        p.reload.classList.toggle("d-none", state !== "error");
+        if (state === "error") p.root.setAttribute("role", "alert");
     }
 }
 
 function showModal() {
-    ensureModal();
-    if (!modalEl.classList.contains("show")) modalInstance.show();
+    ensurePanel().root.classList.remove("d-none");
 }
 
 function hideModal(delay = 900) {
-    ensureModal();
-    setTimeout(() => modalInstance.hide(), delay);
+    setTimeout(() => ensurePanel().root.classList.add("d-none"), delay);
 }
 
 // ─── Error distillation ───────────────────────────────────────────────────
@@ -217,15 +181,15 @@ async function diagnoseWheelUrl(url) {
 
 async function bootRuntime() {
     showModal();
-    setModal({ title: "Preparing generator", msg: "Loading Python runtime…", subtle: "Pyodide 0.27", percent: 5 });
+    setModal({ title: "Preparing the generator", msg: "You can fill in the steps meanwhile.", subtle: "Starting", percent: 5 });
     const { loadPyodide } = await import(/* webpackIgnore: true */ `${PYODIDE}pyodide.mjs`);
     const pyodide = await loadPyodide({ indexURL: PYODIDE });
 
-    setModal({ msg: "Preparing package manager…", percent: 10 });
+    setModal({ subtle: "Starting", percent: 10 });
     await pyodide.loadPackage("micropip");
     await pyodide.loadPackage("packaging");
 
-    setModal({ msg: "Installing Python packages…", percent: 15 });
+    setModal({ subtle: `Loading part 1 of ${WHEELS.length}`, percent: 15 });
     for (let i = 0; i < WHEELS.length; i++) {
         const wheel = WHEELS[i];
         const wheelUrl = `${PYODIDE}${wheel}`;
@@ -262,24 +226,23 @@ async function bootRuntime() {
         }
         const done = i + 1;
         setModal({
-            // The name and version, without the three tags of the file name.
-            subtle: `${done} / ${WHEELS.length} · ${wheel.replace(/(-[^-]+){3}\.whl$/, "")}`,
+            subtle: `Loading part ${Math.min(done + 1, WHEELS.length)} of ${WHEELS.length}`,
             percent: 15 + (done / WHEELS.length) * 70,
         });
     }
 
-    setModal({ msg: "Loading generator wrapper…", subtle: "fmgen_wrapper.py", percent: 90 });
+    setModal({ subtle: "Almost ready", percent: 90 });
     const wrapperSource = await (await fetch(`${PYODIDE}fmgen_wrapper.py`)).text();
     await pyodide.runPythonAsync(wrapperSource);
 
     setModal({
-        title: "Generator ready",
-        msg: "You can configure and download your models.",
-        subtle: " ",
+        title: "The generator is ready",
+        msg: "",
+        subtle: "",
         percent: 100,
         state: "success",
     });
-    hideModal(900);
+    hideModal(2500);
     return pyodide;
 }
 
@@ -303,10 +266,11 @@ function withBootTimeout(promise) {
 if (!window.__generatorRuntime) {
     window.__generatorRuntime = withBootTimeout(bootRuntime()).catch((err) => {
         console.error("Generator runtime failed:", err);
+        // The technical reason goes to the console; the panel says what to do.
         setModal({
-            title: "Failed to load generator",
-            msg: String(err && err.message ? err.message : err),
-            subtle: "Reload the page to retry, or check the browser console.",
+            title: "The generator could not be prepared",
+            msg: "Check your connection and reload the page. The steps you filled in are kept.",
+            subtle: "",
             state: "error",
             percent: 100,
         });
