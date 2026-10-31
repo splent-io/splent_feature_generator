@@ -5,7 +5,7 @@
 
 {% block wizard_content %}
 <div class="alert alert-primary d-flex align-items-start mb-4">
-    <i class="gen-alert-icon" data-feather="package"></i>
+    {{ icon('package', size=24, class_='gen-alert-icon') }}
     <div class="small fw-semibold">
         Final touches before downloading. Optionally retry until every model is satisfiable and embed the feature/constraint counts in the filenames.
     </div>
@@ -26,7 +26,7 @@
                         and would keep the warning on screen whatever the inline
                         style says. syncWarning() below toggles the class. -#}
                     <div id="ensure_sat_warning" class="alert alert-warning d-flex d-none align-items-start py-3 mb-0">
-                        <i class="gen-alert-icon" data-feather="alert-triangle"></i>
+                        {{ icon('alert-triangle', size=24, class_='gen-alert-icon') }}
                         <div class="small">
                             <strong>Heads up:</strong> with large configurations this can take significantly longer — every model may retry up to 20&times; until the solver certifies it. A model still unsatisfiable after 20 tries is kept, and marked so. For a quick smoke-test, leave it off.
                         </div>
@@ -45,7 +45,7 @@
 
         <div class="text-center py-4">
             <span class="gen-icon-tile gen-icon-tile-lg gen-icon-tile-primary mb-4">
-                <i data-feather="cpu"></i>
+                {{ icon('cpu', size=24) }}
             </span>
 
             <h3 class="fw-bold text-dark mb-2">Ready to generate</h3>
@@ -54,7 +54,7 @@
             </div>
 
             <button type="button" id="generate-btn" class="btn btn-primary btn-lg">
-                <i class="align-middle me-1" data-feather="zap"></i>
+                {{ icon('zap', size=24, class_='align-middle me-1') }}
                 <span class="align-middle">Generate</span>
             </button>
         </div>
@@ -78,11 +78,11 @@
             <div id="gen-results" class="gen-results"></div>
             <div id="gen-actions" class="text-center mt-4" style="display: none;">
                 <button type="button" id="download-btn" class="btn btn-success btn-lg me-2">
-                    <i class="align-middle me-1" data-feather="download"></i>
+                    {{ icon('download', size=24, class_='align-middle me-1') }}
                     <span class="align-middle">Download ZIP</span>
                 </button>
                 <button type="button" id="regenerate-btn" class="btn btn-outline-primary btn-lg">
-                    <i class="align-middle me-1" data-feather="refresh-cw"></i>
+                    {{ icon('refresh-cw', size=24, class_='align-middle me-1') }}
                     <span class="align-middle">Regenerate</span>
                 </button>
             </div>
@@ -95,7 +95,7 @@
      re-runs this IIFE after every SPA swap. If this script lived inside
      the wizard_scripts block it would land outside the swap root and the
      click handler would disappear after any prev/next navigation. -->
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () {
     // Toggle the "takes longer" warning as the user flips the ensure-SAT
     // checkbox. The warning starts visible if the option is checked on

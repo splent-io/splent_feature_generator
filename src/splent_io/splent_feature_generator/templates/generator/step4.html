@@ -316,7 +316,7 @@
 {% endblock %}
 
 {% block wizard_scripts %}
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function run() {
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", run, { once: true });

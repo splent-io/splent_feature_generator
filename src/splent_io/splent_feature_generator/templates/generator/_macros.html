@@ -3,12 +3,11 @@
    (assets/css/generator.css). #}
 
 {#- The info mark beside a field. The tooltip sits on a focusable wrapper
-    and not on the icon, because feather swaps the <i> for an <svg> once
-    the page is parsed, and a keyboard reaches the wrapper too. ui.js and
+    and not on the icon, so a keyboard reaches the wrapper too. ui.js and
     wizard-spa.js start it. -#}
 {%- macro info(text) -%}
 <span class="gen-info" tabindex="0" role="img" aria-label="{{ text }}"
-      data-bs-toggle="tooltip" data-bs-placement="top" title="{{ text }}"><i data-feather="info"></i></span>
+      data-bs-toggle="tooltip" data-bs-placement="top" title="{{ text }}">{{ icon('info', size=24) }}</span>
 {%- endmacro %}
 
 {%- macro section(title, subtitle=None) -%}

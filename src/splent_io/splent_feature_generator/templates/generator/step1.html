@@ -5,7 +5,7 @@
 
 {% block wizard_content %}
 <div class="alert alert-primary d-flex align-items-start mb-4">
-    <i class="gen-alert-icon" data-feather="info"></i>
+    {{ icon('info', size=24, class_='gen-alert-icon') }}
     <div class="small fw-semibold">
         This first step is just the basics of the batch — how many models to produce, a seed for reproducibility, and a name prefix for the output files. Advanced options (language levels, tree shape, constraints, attributes, ensure-satisfiable, filename suffixes) come in later steps.
     </div>

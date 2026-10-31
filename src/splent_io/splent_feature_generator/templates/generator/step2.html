@@ -9,7 +9,7 @@
 {% endif %}
 
 <div class="alert alert-primary d-flex align-items-start mb-4">
-    <i class="gen-alert-icon" data-feather="layers"></i>
+    {{ icon('layers', size=24, class_='gen-alert-icon') }}
     <div class="small fw-semibold">
         Pick the UVL levels your models need. <strong>Boolean</strong> is always on — it's the base. <strong>Arithmetic</strong> unlocks numeric attributes, arithmetic constraints, feature cardinality and aggregates. <strong>Type</strong> unlocks typed attributes and string constraints. The later steps only show sections that apply to the levels you pick here.
     </div>
@@ -60,7 +60,7 @@
         </div>
 
         <div class="text-muted small mt-3">
-            <i class="gen-icon-sm align-text-bottom me-1" data-feather="info"></i>
+            {{ icon('info', size=24, class_='gen-icon-sm align-text-bottom me-1') }}
             You can always come back and change these — the wizard shows only the sections that apply.
         </div>
 
@@ -71,7 +71,7 @@
      re-executes it after every partial swap (prev/next). Otherwise the
      change handlers only attach on the very first page load and minor
      levels stop toggling visibility after any SPA navigation. -->
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function run() {
     function setMinorVisibility(inputId, visible) {
         const input = document.getElementById(inputId);

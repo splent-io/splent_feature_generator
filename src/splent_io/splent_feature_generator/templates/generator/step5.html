@@ -106,11 +106,11 @@
 
             <div class="d-flex gap-2 mb-3">
                 <button type="button" class="btn btn-sm btn-outline-primary" id="add-attribute-btn">
-                    <i class="align-middle" data-feather="plus"></i>
+                    {{ icon('plus', size=24, class_='align-middle') }}
                     <span class="align-middle">Add attribute</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-danger" id="delete-attribute-btn">
-                    <i class="align-middle" data-feather="minus"></i>
+                    {{ icon('minus', size=24, class_='align-middle') }}
                     <span class="align-middle">Remove last</span>
                 </button>
             </div>
@@ -128,7 +128,7 @@
      attribute would do nothing. The IIFE keeps its names out of the global
      scope, so running it again after a Previous and a Next does not
      redeclare them. -->
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function () {
     const randomCheckbox = document.getElementById('random_attributes');
     const randomSettings = document.getElementById('random-attributes-settings');

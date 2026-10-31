@@ -44,7 +44,7 @@
                     {% set state = 'current' if i == current_step else ('completed' if i < current_step else 'pending') %}
                     <li class="gen-stepper-item is-{{ state }}"{% if state == 'current' %} aria-current="step"{% endif %}>
                         <span class="gen-stepper-icon" aria-hidden="true">
-                            {%- if state == 'completed' %}<i data-feather="check"></i>{% else %}{{ i }}{% endif -%}
+                            {%- if state == 'completed' %}{{ icon('check', size=24) }}{% else %}{{ i }}{% endif -%}
                         </span>
                         <span class="gen-stepper-label">
                             <span class="visually-hidden">Step {{ i }}{% if state == 'completed' %}, done{% endif %}:</span>
@@ -82,7 +82,7 @@
                                 name="nav"
                                 value="prev"
                                 class="btn btn-lg btn-outline-primary">
-                            <i class="align-middle" data-feather="arrow-left"></i>
+                            {{ icon('arrow-left', size=24, class_='align-middle') }}
                             <span class="align-middle">Previous</span>
                         </button>
                         {% endif %}
@@ -94,7 +94,7 @@
                                 value="next"
                                 class="btn btn-lg btn-primary">
                             <span class="align-middle">Next</span>
-                            <i class="align-middle" data-feather="arrow-right"></i>
+                            {{ icon('arrow-right', size=24, class_='align-middle') }}
                         </button>
                         {% endif %}
                     </div>

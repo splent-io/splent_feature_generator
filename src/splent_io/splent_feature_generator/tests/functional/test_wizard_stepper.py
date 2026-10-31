@@ -45,7 +45,7 @@ def test_the_list_marks_the_steps_done_the_current_and_those_to_come(client, cur
 
     assert len(steps) == 6
     for i, step in enumerate(steps, start=1):
-        checked = 'data-feather="check"' in step["body"]
+        checked = "splent-icon-check" in step["body"]
         marked = 'aria-current="step"' in step["attrs"]
         if i < current:
             assert step["state"] == "completed"

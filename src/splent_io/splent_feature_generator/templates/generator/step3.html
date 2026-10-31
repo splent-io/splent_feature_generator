@@ -9,7 +9,7 @@
 {% endif %}
 
 <div class="alert alert-primary d-flex align-items-start mb-4">
-    <i class="gen-alert-icon" data-feather="git-branch"></i>
+    {{ icon('git-branch', size=24, class_='gen-alert-icon') }}
     <div class="small fw-semibold">
         Shape of the feature tree: how many features, how deep, and how often each kind of parent–child relation appears. The feature-cardinality and group-cardinality blocks only show if you enabled them in the previous step.
     </div>
@@ -170,7 +170,7 @@
 {% endblock %}
 
 {% block wizard_scripts %}
-<script>
+<script nonce="{{ csp_nonce() }}">
 (function run() {
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", run, { once: true });

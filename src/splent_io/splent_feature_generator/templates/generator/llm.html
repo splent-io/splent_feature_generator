@@ -27,13 +27,13 @@
      .d-flex utility ships with !important, which overrides inline style
      and was making the banner permanently visible with an empty body. -->
 <div id="llm_webgpu_banner" class="alert alert-danger d-none align-items-start mb-4">
-    <i class="gen-alert-icon" data-feather="shield-off"></i>
+    {{ icon('shield-off', size=24, class_='gen-alert-icon') }}
     <div class="flex-grow-1">
         <h4 class="alert-heading fw-bold mb-2">WebGPU is required</h4>
         <div id="llm_webgpu_banner_summary" class="small fw-semibold mb-3"></div>
         <div id="llm_webgpu_banner_steps" class="small mb-3"></div>
         <button type="button" id="llm_webgpu_recheck_btn" class="btn btn-sm btn-outline-danger">
-            <i class="align-middle me-1" data-feather="refresh-cw"></i>
+            {{ icon('refresh-cw', size=24, class_='align-middle me-1') }}
             <span class="align-middle">Re-check WebGPU support</span>
         </button>
     </div>
@@ -110,7 +110,7 @@
                         </div>
                     </div>
                     <div class="alert alert-info d-flex align-items-start small mb-0">
-                        <i class="gen-alert-icon" data-feather="info"></i>
+                        {{ icon('info', size=24, class_='gen-alert-icon') }}
                         <div>
                             The LLM produces a <strong>plan</strong> (JSON tree) and we render it to UVL deterministically, so the feature tree is guaranteed syntactically valid.
                             Constraints (if enabled below) go through a second LLM call and are validated one-by-one — any that break the model are dropped.
@@ -127,7 +127,7 @@
             <div class="card-header d-flex align-items-center">
                 <h3 class="h5 fw-bold text-dark mb-0 me-auto">2. Models</h3>
                 <button type="button" id="llm_refresh_cache_btn" class="btn btn-sm btn-outline-primary" title="Re-check IndexedDB for downloaded weights">
-                    <i class="align-middle me-1" data-feather="refresh-cw"></i>
+                    {{ icon('refresh-cw', size=24, class_='align-middle me-1') }}
                     <span class="align-middle">Refresh</span>
                 </button>
             </div>
@@ -192,7 +192,7 @@
                 </div>
 
                 <button type="button" id="llm_generate_btn" class="btn btn-primary mb-3" disabled>
-                    <i class="align-middle me-1" data-feather="zap"></i>
+                    {{ icon('zap', size=24, class_='align-middle me-1') }}
                     <span class="align-middle">Generate variants</span>
                 </button>
 
@@ -210,7 +210,7 @@
                 <div id="llm_results" class="mb-3"></div>
 
                 <button type="button" id="llm_download_btn" class="btn btn-success" disabled>
-                    <i class="align-middle me-1" data-feather="download"></i>
+                    {{ icon('download', size=24, class_='align-middle me-1') }}
                     <span class="align-middle">Download all variants as ZIP</span>
                 </button>
             </div>
