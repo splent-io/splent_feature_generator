@@ -11,14 +11,21 @@
     "use strict";
 
     const ROOT_SELECTOR = "#stepper_generator";
+    // The page's Content-Security-Policy nonce. A step fetched later carries
+    // its own response's nonce, which this page's policy does not know, so
+    // its scripts run again with this one.
+    const PAGE_NONCE = document.currentScript?.nonce
+        || document.querySelector("script[nonce]")?.nonce
+        || "";
 
     function reinit(root) {
         // Re-run any inline <script> that just got injected into the DOM.
         root.querySelectorAll("script").forEach((old) => {
             const replacement = document.createElement("script");
             for (const attr of old.attributes) {
-                replacement.setAttribute(attr.name, attr.value);
+                if (attr.name !== "nonce") replacement.setAttribute(attr.name, attr.value);
             }
+            if (PAGE_NONCE) replacement.nonce = PAGE_NONCE;
             replacement.text = old.textContent;
             old.replaceWith(replacement);
         });
