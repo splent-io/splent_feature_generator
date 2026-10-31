@@ -53,9 +53,9 @@ def test_generator_landing_shows_both_cards():
         )
         body = driver.find_element(By.TAG_NAME, "body").text
         assert "Random generator" in body
-        assert "LLM generator" in body
-        # The two cards advertise their status.
-        assert "Available" in body
+        assert "Language model generator" in body
+        # The cards say what they open, and the experimental one says so.
+        assert "Open the random generator" in body
         assert "Experimental" in body
     finally:
         close_driver(driver)

@@ -33,16 +33,13 @@
                     {{ icon('cpu', size=24) }}
                 </span>
                 <div class="flex-grow-1 gen-min-w-0">
-                    <div class="d-flex align-items-center gap-2 mb-1">
-                        <h2 class="fw-bold text-dark fs-4 mb-0">Random generator</h2>
-                        <span class="badge text-bg-success">Available</span>
-                    </div>
-                    <div class="text-body small fw-semibold">
-                        Random models from parameters — feature count, tree depth, constraint mix, attribute catalog, probabilities. Exports a ZIP. Runs entirely in your browser with Pyodide.
-                    </div>
+                    <h2 class="fw-bold text-dark fs-4 mb-1">Random generator</h2>
+                    <p class="text-body small mb-0">
+                        Builds random feature models from the numbers you choose, such as how many features, how deep the tree and which constraints. It runs in your browser, and you download the models as a ZIP.
+                    </p>
                 </div>
                 <span class="btn btn-primary flex-shrink-0">
-                    <span class="align-middle">Start</span>
+                    <span class="align-middle">Open the random generator</span>
                     {{ icon('arrow-right', size=24, class_='align-middle') }}
                 </span>
             </div>
@@ -57,15 +54,22 @@
                 </span>
                 <div class="flex-grow-1 gen-min-w-0">
                     <div class="d-flex align-items-center gap-2 mb-1">
-                        <h2 class="fw-bold text-dark fs-4 mb-0">LLM generator</h2>
+                        <h2 class="fw-bold text-dark fs-4 mb-0">Language model generator</h2>
                         <span class="badge text-bg-warning">Experimental</span>
                     </div>
-                    <div class="text-body small fw-semibold">
-                        <strong>From concept</strong> (type a domain) or <strong>from seed</strong> (pick a UVL from the hub). Open-weights LLM runs in your browser (WebLLM + WebGPU), flamapy validates every candidate — nothing leaves your machine.
-                    </div>
+                    <p class="text-body small mb-2">
+                        Writes feature models from an idea you describe, or from a model of the hub, with an open language model that runs in your browser. Each one is checked before you see it, and nothing leaves your computer.
+                    </p>
+                    {#- What it takes, said before entering (UXA-41). -#}
+                    <p class="small text-muted mb-0">
+                        {{ icon('info', size=14, class_='me-1') }}It needs a recent Chrome or Edge with WebGPU, and downloads a model of 1 to 5 GB the first time.
+                    </p>
+                    <p class="small text-danger fw-semibold mt-1 mb-0 d-none" data-webgpu-missing>
+                        {{ icon('triangle-alert', size=14, class_='me-1') }}This browser has no WebGPU, so this generator cannot run here.
+                    </p>
                 </div>
                 <span class="btn btn-warning flex-shrink-0">
-                    <span class="align-middle">Start</span>
+                    <span class="align-middle">Open the language model generator</span>
                     {{ icon('arrow-right', size=24, class_='align-middle') }}
                 </span>
             </div>
@@ -77,4 +81,10 @@
 {% block scripts %}
 {# Icons, which the generator draws itself (see ui.js). #}
 {{ feature_script('generator', 'ui') }}
+{#- Whether this browser can run the language model generator at all. -#}
+<script nonce="{{ csp_nonce() }}">
+    if (!("gpu" in navigator)) {
+        document.querySelectorAll("[data-webgpu-missing]").forEach((note) => note.classList.remove("d-none"));
+    }
+</script>
 {% endblock %}
