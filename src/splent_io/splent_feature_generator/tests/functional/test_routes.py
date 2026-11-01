@@ -60,6 +60,9 @@ def test_llm_page_drops_hub_search_without_explore_or_hubfile(
 
 
 _FROM_THE_PAGE = re.compile(rb'<(?:script|link)\b[^>]*(?:href|src)="(?P<url>[^"]+)"')
+# A link that names the page, its canonical or alternate address, asks
+# nothing of anyone.
+_NAMES_THE_PAGE = re.compile(rb'<link\b[^>]*rel="(?:canonical|alternate)"')
 
 
 @pytest.mark.parametrize("page", ["/generator/random/step1", "/generator/llm"])
@@ -69,7 +72,11 @@ def test_the_view_dialogs_codemirror_comes_from_the_feature(test_client, page):
     asks no other site for anything, and the feature serves both."""
     response = test_client.get(page)
     assert response.status_code == 200
-    urls = [m.group("url").decode() for m in _FROM_THE_PAGE.finditer(response.data)]
+    urls = [
+        m.group("url").decode()
+        for m in _FROM_THE_PAGE.finditer(response.data)
+        if not _NAMES_THE_PAGE.match(m.group(0))
+    ]
 
     editor = [url for url in urls if "uvl_editor" in url]
     assert sorted(url.split("?")[0] for url in editor) == [
