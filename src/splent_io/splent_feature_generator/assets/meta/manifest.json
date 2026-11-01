@@ -52,9 +52,9 @@
   },
   "files": {
     "generator.bundle.js": {
-      "size": 138503,
-      "sha256": "8fb79c359d3fa9109b0f2526e7fe5e2ba3dc3938b9446753020ee3e35574abac",
-      "sha384": "rWORkqnSTHZhlzH/NHDFZ2ta0b2V5zT2HaxFztMitV/0GiL8QZomrVj1bIbMHVuU"
+      "size": 137028,
+      "sha256": "035887b74d9447f3041a52fb64d224239e2f2598e3db8dedfdb8fb2d6de5f1af",
+      "sha384": "sOstNaASsilVK2MbEzJC+MpdGS7W8ndwdv2Ug3FWoZmegrgcNAxepHsmQMoHUYxP"
     },
     "generator.bundle.js.LICENSE.txt": {
       "size": 383,
@@ -247,9 +247,9 @@
       "sha384": "I2RY+ada5R4gNNTu/16LjBtPArCgC2dhCnIcq8kJJAD08IIb1M29igYP34ENGB6r"
     },
     "wizard_spa.bundle.js": {
-      "size": 2785,
-      "sha256": "3ec49dc49c2bac9e26b6f5366dd863f14484f2462e39e9b37934f8801e7dfd78",
-      "sha384": "xjM/J53lmePgilKQa0fsZ1KWmtGp6QsCAgJT0rnqbUxLsagdc2yPvBLHe0Fix9xR"
+      "size": 2902,
+      "sha256": "40b874405c3fab34b1cdac9d2465fb93f832e53e58d4ef78a3b071ec94490c2a",
+      "sha384": "agyQUhgqVdjzsS4Dj+3CCCdThUEBUKbcv5x2mfX6hpNELMwEF2r7yo7Ty7+yzOso"
     }
   },
   "bundled": [
