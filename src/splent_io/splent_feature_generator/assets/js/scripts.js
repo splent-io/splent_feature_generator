@@ -88,7 +88,12 @@ function ensurePanel() {
     reload.addEventListener("click", () => window.location.reload());
     body.append(title, msg, progress, subtle, reload);
     root.append(body);
-    document.body.appendChild(root);
+    // On the smallest phones no corner is free, so it goes in the page (generator.css).
+    if (window.matchMedia("(max-width: 360px)").matches) {
+        (document.querySelector("main") || document.body).prepend(root);
+    } else {
+        document.body.appendChild(root);
+    }
     panel = { root, title, msg, progress, bar, subtle, reload };
     return panel;
 }
