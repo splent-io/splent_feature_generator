@@ -28,7 +28,7 @@
         <!-- Random generator -->
         <a href="{{ url_for('generator.step1') }}"
            class="card gen-choice border shadow-sm text-decoration-none mb-0">
-            <div class="card-body d-flex align-items-center gap-4 p-4">
+            <div class="card-body d-flex flex-column flex-md-row align-items-md-center gap-3 gap-md-4 p-4">
                 <span class="gen-icon-tile gen-icon-tile-primary">
                     {{ icon('cpu', size=24) }}
                 </span>
@@ -38,7 +38,7 @@
                         Builds random feature models from the numbers you choose, such as how many features, how deep the tree and which constraints. It runs in your browser, and you download the models as a ZIP.
                     </p>
                 </div>
-                <span class="btn btn-primary flex-shrink-0">
+                <span class="btn btn-primary flex-shrink-0 text-wrap">
                     <span class="align-middle">Open the random generator</span>
                     {{ icon('arrow-right', size=24, class_='align-middle') }}
                 </span>
@@ -48,7 +48,7 @@
         <!-- LLM generator -->
         <a href="{{ url_for('generator.llm') }}"
            class="card gen-choice border shadow-sm text-decoration-none mb-0">
-            <div class="card-body d-flex align-items-center gap-4 p-4">
+            <div class="card-body d-flex flex-column flex-md-row align-items-md-center gap-3 gap-md-4 p-4">
                 <span class="gen-icon-tile gen-icon-tile-warning">
                     {{ icon('message-square', size=24) }}
                 </span>
@@ -68,7 +68,7 @@
                         {{ icon('triangle-alert', size=14, class_='me-1') }}This browser has no WebGPU, so this generator cannot run here.
                     </p>
                 </div>
-                <span class="btn btn-warning flex-shrink-0">
+                <span class="btn btn-warning flex-shrink-0 text-wrap">
                     <span class="align-middle">Open the language model generator</span>
                     {{ icon('arrow-right', size=24, class_='align-middle') }}
                 </span>

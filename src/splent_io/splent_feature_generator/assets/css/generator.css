@@ -430,12 +430,12 @@
     color: #2563eb;
 }
 
-/* The status of the engine while it loads, in a corner, over nothing the
-   reader needs (scripts.js). */
+/* The status of the engine while it loads, under the header on the right,
+   where it covers none of the wizard's buttons (scripts.js). */
 .gen-runtime-status {
     position: fixed;
+    top: 5rem;
     right: 1rem;
-    bottom: 1rem;
     z-index: 1050;
     width: min(20rem, calc(100vw - 2rem));
 }
