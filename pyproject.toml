@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_generator"
-version = "0.4.1"
+version = "0.4.2"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "GPL-3.0-or-later"
@@ -69,6 +69,6 @@ provides = {}
 consumes = {}
 csp      = { "script-src" = ["'wasm-unsafe-eval'"], "connect-src" = ["https://huggingface.co", "https://*.huggingface.co", "https://*.hf.co", "https://raw.githubusercontent.com"] }
 bundled  = { "@mlc-ai/web-llm" = "0.2.86 Apache-2.0", "codemirror" = "5.65.16 MIT", "file-saver" = "2.0.5 MIT", "jszip" = "3.10.1 (MIT OR GPL-3.0-or-later)", "nouislider" = "15.8.1 MIT", "pyodide" = "0.27.7 MPL-2.0", "webpack" = "5.112.2 MIT" }
-manifest_sha256 = "78d1d79257f0761f3aeee85955e38157f4aa81183d13305c1199b144eedacbfc"
+manifest_sha256 = "d27a033eabfed0ab6283ba360cf0f229ca442b31c5559e6d77037b4537afe5e2"
 
 [tool.splent.config]

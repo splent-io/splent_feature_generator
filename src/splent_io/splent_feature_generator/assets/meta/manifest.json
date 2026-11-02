@@ -52,9 +52,9 @@
   },
   "files": {
     "generator.bundle.js": {
-      "size": 137028,
-      "sha256": "035887b74d9447f3041a52fb64d224239e2f2598e3db8dedfdb8fb2d6de5f1af",
-      "sha384": "sOstNaASsilVK2MbEzJC+MpdGS7W8ndwdv2Ug3FWoZmegrgcNAxepHsmQMoHUYxP"
+      "size": 137135,
+      "sha256": "4ddc8acc005bccc05a38553d76fbd1fac50257a852d4a2684f85e89a8c7c043f",
+      "sha384": "CwAlKs0j6GweB5xfk9LwLGf2H/JtUxxpsJNYhoC/UY4+aT2QzNswWS3jbEIQfW1o"
     },
     "generator.bundle.js.LICENSE.txt": {
       "size": 383,
@@ -317,8 +317,8 @@
   },
   "globals": {},
   "toolchain": {
-    "image": "splent-frontend:2512a81640b5a8ea",
-    "context": "2512a81640b5a8ea1c02ca5c7235e885155c374d80ab86a3b338b6f268a9bf8b",
+    "image": "splent-frontend:dc5554335fc98f4f",
+    "context": "dc5554335fc98f4fa9cb2bb032e66b3f2d88e790bf12cf326e36154bce15bc1d",
     "node": "24.22.1",
     "npm": "11.19.1",
     "webpack": "5.112.2"
