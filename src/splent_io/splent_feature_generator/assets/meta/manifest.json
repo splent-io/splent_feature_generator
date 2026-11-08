@@ -53,8 +53,8 @@
   "files": {
     "generator.bundle.js": {
       "size": 137135,
-      "sha256": "4ddc8acc005bccc05a38553d76fbd1fac50257a852d4a2684f85e89a8c7c043f",
-      "sha384": "CwAlKs0j6GweB5xfk9LwLGf2H/JtUxxpsJNYhoC/UY4+aT2QzNswWS3jbEIQfW1o"
+      "sha256": "fe509931353e4659729c14a4309c7bece010bb89228b97420556229b59b613f1",
+      "sha384": "mo/bRsoQ4iqMynHopexcelVDc0dVY3cc5K/0AczKYb9NRgoUEcO3OslyD+Q8HIiR"
     },
     "generator.bundle.js.LICENSE.txt": {
       "size": 383,
@@ -101,40 +101,40 @@
       "sha256": "ceb2b53c009b1a107617fe700db0f4d41bb9fa24380932669e5631b0e1806aa3",
       "sha384": "2034juqRE3WGMgJ1sekeWyH+fg9es7Qu0c2zg+zGwAUBNBV89GT1yfIsXYrr5b7n"
     },
-    "pyodide/flamapy-2.5.0-py3-none-any.whl": {
-      "size": 12256,
-      "sha256": "2450a95a721d83f1ead5cec1f45c6d5b06651b5968e09a488f9692be0f1af522",
-      "sha384": "JchCQl70iM2ogsgIwto9DFPLAoU4inoBmocJg1n8UxmE6cOOcLQC68owSBTx0X4G"
+    "pyodide/flamapy-2.6.0-py3-none-any.whl": {
+      "size": 14242,
+      "sha256": "ecd298995534a73907746d9c63057d74b1d098a4378ef18bff28c3b523c1ea25",
+      "sha384": "n7kq8d97jV2KD0szgByfEfLHCE1teoZxVev5k7W855ttbjASCgqGJJEbstVNP/YO"
     },
-    "pyodide/flamapy_bdd-2.5.0-py3-none-any.whl": {
-      "size": 48310,
-      "sha256": "17be1fb726c799f448fea74124aeda2d6cfb0a7988ea1d56a5ba6555a031393e",
-      "sha384": "SBa8NG2dgFN9fE7tHoI+0Z7pL7klSYV/rHRAAJ09o3ZIi6PzPDyDSKjdj6PDKsTd"
+    "pyodide/flamapy_bdd-2.6.0-py3-none-any.whl": {
+      "size": 47855,
+      "sha256": "48ad7aec2f93e8278f44bc1c1a43e4fc8e5f414f2237aad310eae2e847dce7c6",
+      "sha384": "G/5PlWCg/6wMAtBEqGFH9yTqOP3AA8HWjCh9CzUmXzDVnRuOJrblNbVceXdpz+HW"
     },
-    "pyodide/flamapy_fm-2.5.0-py3-none-any.whl": {
-      "size": 77401,
-      "sha256": "58d8a2031e8399620b19d0c0d2a0b124624912feed6127146771d81f479aabe4",
-      "sha384": "cRTqr2MfSmJbFO5+7nMjPnXPmOhtkh/iKaLQRzdG3EbaRUlmpnDer2ZaQpTIzl4X"
+    "pyodide/flamapy_fm-2.6.0-py3-none-any.whl": {
+      "size": 88705,
+      "sha256": "7b7fd51f6b0554ba5de9e35e35f15702ffa92ad13ab18a70deeaa80236686c37",
+      "sha384": "qb4OeDEzE2cSRz658LNqlzNafnzkOtGsihzUS0FCrqmvZCGfVLK7YdIAQ9f6Ty69"
     },
-    "pyodide/flamapy_fw-2.5.0-py3-none-any.whl": {
-      "size": 33002,
-      "sha256": "367768ea83594ade32f3c31fdd4526bc5dbae354ea71614e231548bb75550e8a",
-      "sha384": "hf4M9SBYFvcnnyVdZericvM3jH4twdgFzTrTnpV58EcTRMvqWjTcTTtiqz/QLQ61"
+    "pyodide/flamapy_fw-2.6.0-py3-none-any.whl": {
+      "size": 40434,
+      "sha256": "a57c44a236488ffe68d231e2b78376d3645d4105fe67fd265a77ec8b26ac2a80",
+      "sha384": "UqRev8ZlAn5xuIHFF26LwfPO84sTpwTM9tIE7M69yhbLwgVVdG9AsgnIX47Lx2fz"
     },
-    "pyodide/flamapy_sat-2.5.0-py3-none-any.whl": {
-      "size": 44180,
-      "sha256": "895175d13cf3d86efcb5193e5f9b19253974852cd6050040a4f9b3f45b6dda67",
-      "sha384": "0CB/JELA/jEGQNbkiN45hR7luq5uZCZdBWFsjNNqLyzaLXTpIn0gtsl1uLgGL2xg"
+    "pyodide/flamapy_sat-2.6.0-py3-none-any.whl": {
+      "size": 53529,
+      "sha256": "f707afa58790ed43113c9e88b9ad24045451aa03f6cc78d9cbeee16b2878903d",
+      "sha384": "Mn7YfD6IpuEw//yYvj/NUaQtE5MxI8mRvtqZ4wJ917tUl251YZMQ4lniqXQpARFW"
     },
     "pyodide/flask-3.1.0-py3-none-any.whl": {
       "size": 102979,
       "sha256": "d667207822eb83f1c4b50949b1623c8fc8d51f2341d65f72e1a1815397551136",
       "sha384": "PSYHhjepPTLG4vkUTiFkRdgtgZ0ftluVzCe0Gag8kbyzmsRU+aSU0YZqoSRplMlp"
     },
-    "pyodide/fm_generator-0.0.3-py3-none-any.whl": {
-      "size": 24687,
-      "sha256": "3e41a0218241b903cdeea80c9b85db71c12a2ad88125cfcab4f550c1d5e42936",
-      "sha384": "3De7+8D9T6nv5xv+Jvzc8i4GWLjp3rJnjy0+c/4qvX2WkMU+Q+AaaJNGjXFCkh5Q"
+    "pyodide/fm_generator-0.0.4-py3-none-any.whl": {
+      "size": 24686,
+      "sha256": "b6d88bd9f9792231e11832dd7c6edf8f04838931f66b5e59d0e40cbc57edaaf5",
+      "sha384": "tHe/ga72srHv+tJpKnB3LigZzdBT2/sWH25FTAU188zGMvneOugp3Ni8dP6YjxFF"
     },
     "pyodide/fmgen_wrapper.py": {
       "size": 3129,
