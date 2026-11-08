@@ -1,25 +1,25 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:039cad38-f0cc-478d-844f-cf63213d9dd1",
+  "serialNumber": "urn:uuid:4b3d6607-9d2a-42ac-9ee6-ec9cc62cc1ee",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-02T20:11:20+00:00",
+    "timestamp": "2026-11-08T01:58:45+00:00",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "splent_cli",
-          "version": "1.54.0"
+          "version": "1.60.0"
         }
       ]
     },
     "component": {
       "type": "library",
-      "bom-ref": "pkg:pypi/splent_feature_generator@0.4.2",
+      "bom-ref": "pkg:pypi/splent_feature_generator@0.4.3",
       "name": "splent_feature_generator",
-      "version": "0.4.2",
-      "purl": "pkg:pypi/splent_feature_generator@0.4.2",
+      "version": "0.4.3",
+      "purl": "pkg:pypi/splent_feature_generator@0.4.3",
       "licenses": [
         {
           "license": {
@@ -295,9 +295,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "vendored:flamapy-bdd@2.5.0",
+      "bom-ref": "vendored:flamapy-bdd@2.6.0",
       "name": "flamapy-bdd",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "licenses": [
         {
           "license": {
@@ -314,15 +314,15 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "17be1fb726c799f448fea74124aeda2d6cfb0a7988ea1d56a5ba6555a031393e"
+          "content": "48ad7aec2f93e8278f44bc1c1a43e4fc8e5f414f2237aad310eae2e847dce7c6"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "vendored:flamapy-fm@2.5.0",
+      "bom-ref": "vendored:flamapy-fm@2.6.0",
       "name": "flamapy-fm",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "licenses": [
         {
           "license": {
@@ -339,15 +339,15 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "58d8a2031e8399620b19d0c0d2a0b124624912feed6127146771d81f479aabe4"
+          "content": "7b7fd51f6b0554ba5de9e35e35f15702ffa92ad13ab18a70deeaa80236686c37"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "vendored:flamapy-fw@2.5.0",
+      "bom-ref": "vendored:flamapy-fw@2.6.0",
       "name": "flamapy-fw",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "licenses": [
         {
           "license": {
@@ -364,15 +364,15 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "367768ea83594ade32f3c31fdd4526bc5dbae354ea71614e231548bb75550e8a"
+          "content": "a57c44a236488ffe68d231e2b78376d3645d4105fe67fd265a77ec8b26ac2a80"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "vendored:flamapy-sat@2.5.0",
+      "bom-ref": "vendored:flamapy-sat@2.6.0",
       "name": "flamapy-sat",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "licenses": [
         {
           "license": {
@@ -389,15 +389,15 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "895175d13cf3d86efcb5193e5f9b19253974852cd6050040a4f9b3f45b6dda67"
+          "content": "f707afa58790ed43113c9e88b9ad24045451aa03f6cc78d9cbeee16b2878903d"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "vendored:flamapy@2.5.0",
+      "bom-ref": "vendored:flamapy@2.6.0",
       "name": "flamapy",
-      "version": "2.5.0",
+      "version": "2.6.0",
       "licenses": [
         {
           "license": {
@@ -414,7 +414,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2450a95a721d83f1ead5cec1f45c6d5b06651b5968e09a488f9692be0f1af522"
+          "content": "ecd298995534a73907746d9c63057d74b1d098a4378ef18bff28c3b523c1ea25"
         }
       ]
     },
@@ -445,9 +445,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "vendored:fm_generator@0.0.3",
+      "bom-ref": "vendored:fm_generator@0.0.4",
       "name": "fm_generator",
-      "version": "0.0.3",
+      "version": "0.0.4",
       "licenses": [
         {
           "license": {
@@ -464,7 +464,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3e41a0218241b903cdeea80c9b85db71c12a2ad88125cfcab4f550c1d5e42936"
+          "content": "b6d88bd9f9792231e11832dd7c6edf8f04838931f66b5e59d0e40cbc57edaaf5"
         }
       ]
     },
