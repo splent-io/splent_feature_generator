@@ -3,7 +3,7 @@
 // This script glues three runtimes together to generate UVL feature
 // models in the browser:
 //
-//   1. UVLHub   — provides the SEED in seed mode. Uses the public
+//   1. The hub  — provides the SEED in seed mode. Uses the public
 //                 /api/v1/search endpoint (explore) and
 //                 /hubfiles/raw/<id>/<filename> (hubfile) to pull real UVL
 //                 files from the hub. No API key needed; these endpoints are
@@ -249,7 +249,7 @@
                 // skip the snippet line.
                 const snippet = extractSearchSnippet(h);
 
-                // The DOI field in ES is already a full uvlhub URL
+                // The DOI field in ES is already a full hub URL
                 // (http://host/doi/<doi>), not a bare DOI. Keep only the
                 // canonical "10.xxxx/..." portion for display so the pill
                 // stays compact; loadSeedFromHub uses the hubfile id,
@@ -2135,7 +2135,7 @@
 
     // Per-row download: a plain text blob save-as dialog, no dependencies
     // on the generator runtime's ZIP helpers. Mirrors the standard browser
-    // file download idiom used across uvlhub.
+    // file download idiom used across the hub.
     function downloadSingleVariant(filename, content) {
         const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
         const url = URL.createObjectURL(blob);

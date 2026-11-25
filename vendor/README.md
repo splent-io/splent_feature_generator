@@ -1,8 +1,8 @@
 # fm_generator (vendored)
 
-uvlhub's random UVL feature-model generator, kept in-tree. It came into
-uvlhub with the random wizard (monolith commit 1da2fce) and was rewritten
-there (7a58a6f). The feature never imports it at runtime: the browser
+The random UVL feature-model generator, kept in-tree. It came with the
+random wizard of the hub this feature was taken from, and was rewritten
+there. The feature never imports it at runtime: the browser
 installs `fm_generator-<version>-py3-none-any.whl`, which the feature keeps
 in `frontend/wheels/` and serves from `assets/dist/pyodide/`, into Pyodide
 and runs it there. This source is what that wheel is built from, and what
@@ -17,7 +17,7 @@ installed feature, which has no `vendor/`, skips them.
 
 A change to the source, or to anything the wheel carries (its metadata,
 its license), needs a new version in `pyproject.toml`, so that one file
-name always names one build. 0.0.1 is the build uvlhub 2.12.1 serves;
+name always names one build. 0.0.1 is the build that hub served before;
 0.0.2 is the first one built here. 0.0.3 says what the SAT solver found
 (`FmgeneratorModel.last_satisfiable`: True, False, or None when it was not
 asked or could not answer, where 0.0.2 counted a missing solver as
